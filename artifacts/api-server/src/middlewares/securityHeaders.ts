@@ -18,7 +18,11 @@ export function securityHeaders(
   }
 
   const fullPath = `${req.baseUrl}${req.path}`;
-  if (fullPath.startsWith("/api/auth") || fullPath.startsWith("/api/admin")) {
+  if (
+    fullPath.startsWith("/api/auth") ||
+    fullPath.startsWith("/api/admin") ||
+    fullPath.startsWith("/api/cron")
+  ) {
     res.setHeader("Cache-Control", "no-store");
   }
 

@@ -15,19 +15,30 @@ export async function seedAdminUser() {
 
     if (existing.count > 0) return;
 
-    const defaultEmail = process.env.ADMIN_EMAIL ?? "admin@bias.tech";
-    const defaultPassword = process.env.ADMIN_DEFAULT_PASSWORD ?? "Bias@2025!";
-    const passwordHash = await bcrypt.hash(defaultPassword, 12);
+    const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD;
+
+    if (!adminEmail || !adminPassword || adminPassword.trim().length === 0) {
+      logger.warn(
+        "Initial admin seeding skipped: ADMIN_EMAIL and ADMIN_DEFAULT_PASSWORD are not configured",
+      );
+      return;
+    }
+
+    const passwordHash = await bcrypt.hash(adminPassword, 12);
 
     await db.insert(adminUsersTable).values({
-      email: defaultEmail,
+      email: adminEmail,
       passwordHash,
       name: "Admin",
       role: "admin",
     });
 
-    logger.info({ email: defaultEmail }, "Default admin user seeded — change password immediately!");
+    logger.info("Initial admin user seeded");
   } catch (err) {
-    logger.error({ err }, "Failed to seed admin user");
+    logger.error(
+      { errName: err instanceof Error ? err.name : typeof err },
+      "Failed to seed admin user",
+    );
   }
 }

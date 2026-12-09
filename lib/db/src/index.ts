@@ -6,22 +6,30 @@ import { createMockDb } from "./mockDb";
 const { Pool } = pg;
 
 const isProduction = process.env.NODE_ENV === "production";
-const dbUrl = process.env.SUPABASE_DATABASE_URL || process.env.DATABASE_URL;
+const dbUrl = process.env.SUPABASE_DATABASE_URL?.trim() || process.env.DATABASE_URL?.trim();
+const poolConfig = dbUrl
+  ? {
+      connectionString: dbUrl,
+      max: process.env.VERCEL ? 5 : 10,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 10_000,
+    }
+  : null;
 
 let pool: pg.Pool | null = null;
 let db: NodePgDatabase<typeof schema>;
 
 if (isProduction) {
-  if (!dbUrl) {
+  if (!poolConfig) {
     throw new Error(
       "Database connection string is required when NODE_ENV=production. Set SUPABASE_DATABASE_URL or DATABASE_URL.",
     );
   }
-  pool = new Pool({ connectionString: dbUrl });
+  pool = new Pool(poolConfig);
   db = drizzle(pool, { schema });
-} else if (dbUrl) {
+} else if (poolConfig) {
   try {
-    pool = new Pool({ connectionString: dbUrl });
+    pool = new Pool(poolConfig);
     db = drizzle(pool, { schema });
   } catch (err) {
     console.warn("[Dev] Database connection failed — using in-memory store", err);

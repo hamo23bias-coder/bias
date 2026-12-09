@@ -118,8 +118,9 @@ function matchesCondition(row: Row, cond: unknown, colMap: Map<string, string>):
     return subResults.every(Boolean);
   }
 
-  // Leaf binary comparison: [column, StringChunk(" = "), Param(value)] or similar
+  // Leaf binary comparison: [column, StringChunk(" = "), Param(value)] or [columnA, StringChunk(" < "), columnB]
   let colProp: string | null = null;
+  let rightColProp: string | null = null;
   let op = "";
   let val: unknown = undefined;
   let hasVal = false;
@@ -127,7 +128,11 @@ function matchesCondition(row: Row, cond: unknown, colMap: Map<string, string>):
   for (const chunk of chunks) {
     if (!chunk || typeof chunk !== "object") continue;
     if ("name" in chunk && "table" in chunk) {
-      colProp = resolveProp(chunk, colMap);
+      if (!colProp) {
+        colProp = resolveProp(chunk, colMap);
+      } else {
+        rightColProp = resolveProp(chunk, colMap);
+      }
     } else if ("value" in chunk && Array.isArray((chunk as any).value)) {
       op += (chunk as { value: string[] }).value.join("");
     } else if ("value" in chunk && !Array.isArray((chunk as any).value)) {
@@ -139,6 +144,11 @@ function matchesCondition(row: Row, cond: unknown, colMap: Map<string, string>):
   if (!colProp) return true;
   const rowVal = row[colProp];
   const normOp = op.trim().toLowerCase();
+
+  if (!hasVal && rightColProp) {
+    val = row[rightColProp];
+    hasVal = true;
+  }
 
   if (!hasVal) {
     if (normOp.includes("is null")) return rowVal == null;
@@ -345,6 +355,40 @@ export function createMockDb() {
     update(table: Table) {
       const tableName = getTableName(table);
       const colMap = getColToPropMap(table);
+      const resolveUpdateField = (value: unknown, row: Row): unknown => {
+        if (!value || typeof value !== "object" || !("queryChunks" in value)) {
+          return value;
+        }
+        const chunks = (value as { queryChunks?: unknown[] }).queryChunks;
+        if (!Array.isArray(chunks)) return value;
+
+        let targetProp: string | null = null;
+        let exprText = "";
+        for (const chunk of chunks) {
+          if (!chunk || typeof chunk !== "object") continue;
+          if ("name" in chunk && "table" in chunk) {
+            targetProp = resolveProp(chunk, colMap);
+          } else if ("value" in chunk && Array.isArray((chunk as any).value)) {
+            exprText += (chunk as { value: string[] }).value.join("");
+          }
+        }
+        if (!targetProp) return value;
+        const current = Number(row[targetProp] ?? 0);
+        const normExpr = exprText.trim();
+        const addMatch = /\+\s*(\d+)/.exec(normExpr);
+        if (addMatch) {
+          return current + Number(addMatch[1]);
+        }
+        const subMatch = /-\s*(\d+)/.exec(normExpr);
+        if (subMatch) {
+          const nextVal = current - Number(subMatch[1]);
+          return normExpr.toUpperCase().includes("GREATEST")
+            ? Math.max(nextVal, 0)
+            : nextVal;
+        }
+        return value;
+      };
+
       return {
         set(updates: Row) {
           let whereCond: unknown = null;
@@ -354,7 +398,11 @@ export function createMockDb() {
             const now = new Date();
             for (const row of rows) {
               if (!whereCond || matchesCondition(row, whereCond, colMap)) {
-                Object.assign(row, updates, { updatedAt: now });
+                const resolved: Row = {};
+                for (const [k, v] of Object.entries(updates)) {
+                  resolved[k] = resolveUpdateField(v, row);
+                }
+                Object.assign(row, resolved, { updatedAt: now });
                 updated.push({ ...row });
               }
             }

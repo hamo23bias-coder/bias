@@ -1,11 +1,12 @@
 import { Router, type IRouter } from "express";
 import { db, apiKeysTable } from "@workspace/db";
-import { eq, and } from "drizzle-orm";
+import { eq, and, lt, sql } from "drizzle-orm";
 import { createHash, randomBytes } from "crypto";
 import {
   AiChatBody,
   CreateApiKeyBody,
   ApiKeyIdParams,
+  ALLOWED_AI_MODELS,
   type AiChatValidatedInput,
   type CreateApiKeyValidatedInput,
   type ApiKeyIdParamsValidatedInput,
@@ -17,7 +18,7 @@ import { validateRequest, getValidated } from "../middlewares/validate";
 
 const router: IRouter = Router();
 
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+const AI_REQUEST_TIMEOUT_MS = 15_000;
 
 function hashKey(key: string): string {
   return createHash("sha256").update(key).digest("hex");
@@ -25,6 +26,22 @@ function hashKey(key: string): string {
 
 function generateApiKey(): string {
   return "bias_" + randomBytes(32).toString("hex");
+}
+
+async function refundUsageSlot(keyId: number): Promise<void> {
+  try {
+    await db
+      .update(apiKeysTable)
+      .set({
+        usageCount: sql`GREATEST(${apiKeysTable.usageCount} - 1, 0)`,
+      })
+      .where(eq(apiKeysTable.id, keyId));
+  } catch (refundErr) {
+    logger.error(
+      { keyId, errName: refundErr instanceof Error ? refundErr.name : typeof refundErr },
+      "Failed to refund AI usage slot",
+    );
+  }
 }
 
 // POST /api/ai/chat — public endpoint, requires API key in body
@@ -37,34 +54,65 @@ router.post(
       body: { message, apiKey, model: selectedModel, systemPrompt },
     } = getValidated<AiChatValidatedInput>(res);
 
-    // Validate API key
-    const keyHash = hashKey(apiKey);
-    const [keyRecord] = await db
-      .select()
-      .from(apiKeysTable)
-      .where(and(eq(apiKeysTable.keyHash, keyHash), eq(apiKeysTable.active, true)));
-
-    if (!keyRecord) {
-      res.status(401).json({ error: "Invalid or inactive API key" });
+    if (!ALLOWED_AI_MODELS.includes(selectedModel)) {
+      res.status(400).json({ error: "Unsupported AI model" });
       return;
     }
 
-    if (keyRecord.usageCount >= keyRecord.usageLimit) {
+    const keyHash = hashKey(apiKey);
+
+    // Atomically verify active key + reserve 1 usage slot under usageLimit
+    const [reserved] = await db
+      .update(apiKeysTable)
+      .set({
+        usageCount: sql`${apiKeysTable.usageCount} + 1`,
+        lastUsedAt: new Date(),
+      })
+      .where(
+        and(
+          eq(apiKeysTable.keyHash, keyHash),
+          eq(apiKeysTable.active, true),
+          lt(apiKeysTable.usageCount, apiKeysTable.usageLimit),
+        ),
+      )
+      .returning({
+        id: apiKeysTable.id,
+        usageCount: apiKeysTable.usageCount,
+        usageLimit: apiKeysTable.usageLimit,
+      });
+
+    if (!reserved) {
+      const [existingKey] = await db
+        .select({
+          active: apiKeysTable.active,
+        })
+        .from(apiKeysTable)
+        .where(eq(apiKeysTable.keyHash, keyHash));
+
+      if (!existingKey || !existingKey.active) {
+        res.status(401).json({ error: "Invalid or inactive API key" });
+        return;
+      }
+
       res.status(429).json({ error: "Usage limit exceeded for this API key" });
       return;
     }
 
-    // Call OpenAI (or return mock if not configured)
+    const openAiApiKey = process.env.OPENAI_API_KEY?.trim();
     let reply = "";
 
-    if (OPENAI_API_KEY) {
+    if (openAiApiKey) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), AI_REQUEST_TIMEOUT_MS);
+
       try {
         const response = await fetch("https://api.openai.com/v1/chat/completions", {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${OPENAI_API_KEY}`,
+            Authorization: `Bearer ${openAiApiKey}`,
             "Content-Type": "application/json",
           },
+          signal: controller.signal,
           body: JSON.stringify({
             model: selectedModel,
             messages: [
@@ -75,37 +123,42 @@ router.post(
         });
 
         if (!response.ok) {
+          await refundUsageSlot(reserved.id);
           logger.error({ status: response.status }, "OpenAI API error");
-          res.status(500).json({ error: "AI service error" });
+          res.status(502).json({ error: "AI service error" });
           return;
         }
 
-        const data = (await response.json()) as { choices: { message: { content: string } }[] };
-        reply = data.choices[0]?.message?.content ?? "";
+        const data = (await response.json()) as {
+          choices?: { message?: { content?: string } }[];
+        };
+        reply = data?.choices?.[0]?.message?.content ?? "";
       } catch (err) {
-        logger.error({ err }, "OpenAI fetch failed");
-        res.status(500).json({ error: "AI service unavailable" });
+        await refundUsageSlot(reserved.id);
+        const isTimeout = err instanceof Error && err.name === "AbortError";
+        logger.error(
+          { errName: err instanceof Error ? err.name : typeof err, isTimeout },
+          "OpenAI request failed",
+        );
+        if (isTimeout) {
+          res.status(504).json({ error: "AI service timed out" });
+          return;
+        }
+        res.status(502).json({ error: "AI service unavailable" });
         return;
+      } finally {
+        clearTimeout(timeoutId);
       }
     } else {
       reply = `[Demo mode — OPENAI_API_KEY not set] You said: "${message}"`;
       logger.warn("OPENAI_API_KEY not configured, returning mock response");
     }
 
-    // Increment usage
-    await db
-      .update(apiKeysTable)
-      .set({
-        usageCount: keyRecord.usageCount + 1,
-        lastUsedAt: new Date(),
-      })
-      .where(eq(apiKeysTable.id, keyRecord.id));
-
     res.json({
       reply,
       model: selectedModel,
-      usageCount: keyRecord.usageCount + 1,
-      usageLimit: keyRecord.usageLimit,
+      usageCount: reserved.usageCount,
+      usageLimit: reserved.usageLimit,
     });
   },
 );

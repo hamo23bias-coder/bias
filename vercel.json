@@ -11,6 +11,12 @@
   "rewrites": [
     { "source": "/(.*)", "destination": "/api/index" }
   ],
+  "crons": [
+    {
+      "path": "/api/cron/follow-up",
+      "schedule": "0 9 * * *"
+    }
+  ],
   "env": {
     "NODE_ENV": "production"
   }

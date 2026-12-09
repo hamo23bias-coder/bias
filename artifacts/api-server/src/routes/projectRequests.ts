@@ -2,10 +2,11 @@ import { Router, type IRouter } from "express";
 import { db, projectRequestsTable } from "@workspace/db";
 import { SubmitProjectRequestBody, SubmitProjectRequestResponse } from "@workspace/api-zod";
 import { sendProjectRequestConfirmation, notifyAdminNewLead } from "../lib/email";
+import { projectRequestRateLimiter } from "../middlewares/rateLimit";
 
 const router: IRouter = Router();
 
-router.post("/project-requests", async (req, res): Promise<void> => {
+router.post("/project-requests", projectRequestRateLimiter, async (req, res): Promise<void> => {
   const parsed = SubmitProjectRequestBody.safeParse(req.body);
   if (!parsed.success) {
     req.log.warn({ errors: parsed.error.message }, "Invalid project request body");

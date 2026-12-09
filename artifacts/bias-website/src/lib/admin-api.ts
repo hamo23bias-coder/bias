@@ -15,17 +15,19 @@ export async function adminFetch<T = unknown>(
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(`/api${path}`, { ...options, headers });
+  const base = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
+  const res = await fetch(`${base}/api${path}`, { ...options, headers });
 
   if (res.status === 401) {
     localStorage.removeItem(TOKEN_KEY);
-    window.location.href = '/admin/login';
+    const basePath = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
+    window.location.href = `${basePath}/admin/login`;
     throw new Error('Unauthorized');
   }
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    throw new Error(err.message || `HTTP ${res.status}`);
+    throw new Error(err.error || err.message || `HTTP ${res.status}`);
   }
 
   const text = await res.text();

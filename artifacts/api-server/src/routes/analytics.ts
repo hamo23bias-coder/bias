@@ -1,80 +1,104 @@
 import { Router, type IRouter } from "express";
 import { db, pageViewsTable, projectRequestsTable } from "@workspace/db";
 import { gte, sql, desc, count } from "drizzle-orm";
-import { requireAuth, type AuthRequest } from "../middlewares/auth";
+import {
+  TrackPageViewBody,
+  GetAnalyticsQueryParams,
+  type TrackPageViewValidatedInput,
+  type GetAnalyticsQueryValidatedInput,
+} from "@workspace/api-zod";
+import { requireAuth, requireAdmin, type AuthRequest } from "../middlewares/auth";
+import { pageviewRateLimiter } from "../middlewares/rateLimit";
+import { validateRequest, getValidated } from "../middlewares/validate";
 
 const router: IRouter = Router();
 
 // POST /api/analytics/pageview
-router.post("/analytics/pageview", async (req, res): Promise<void> => {
-  const { path, referrer, sessionId } = req.body as {
-    path?: string;
-    referrer?: string | null;
-    sessionId?: string | null;
-  };
+router.post(
+  "/analytics/pageview",
+  pageviewRateLimiter,
+  validateRequest({ body: TrackPageViewBody }),
+  async (req, res): Promise<void> => {
+    const {
+      body: { path, referrer, sessionId },
+    } = getValidated<TrackPageViewValidatedInput>(res);
 
-  if (!path) {
-    res.status(400).json({ error: "path is required" });
-    return;
-  }
+    const ip =
+      (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ??
+      req.socket.remoteAddress ??
+      null;
+    const rawUserAgent = Array.isArray(req.headers["user-agent"])
+      ? req.headers["user-agent"][0]
+      : req.headers["user-agent"];
+    const userAgent =
+      typeof rawUserAgent === "string" && rawUserAgent.trim().length > 0
+        ? rawUserAgent.trim().slice(0, 512)
+        : null;
 
-  const ip = (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ?? req.socket.remoteAddress ?? null;
-  const userAgent = req.headers["user-agent"] ?? null;
+    await db.insert(pageViewsTable).values({
+      path,
+      referrer: referrer ?? null,
+      sessionId: sessionId ?? null,
+      ip,
+      userAgent,
+    });
 
-  await db.insert(pageViewsTable).values({
-    path,
-    referrer: referrer ?? null,
-    sessionId: sessionId ?? null,
-    ip,
-    userAgent,
-  });
-
-  res.status(201).json({ ok: true });
-});
+    res.status(201).json({ ok: true });
+  },
+);
 
 // GET /api/admin/analytics
-router.get("/admin/analytics", requireAuth, async (req: AuthRequest, res): Promise<void> => {
-  const days = parseInt((req.query.days as string) ?? "30", 10);
-  const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+router.get(
+  "/admin/analytics",
+  requireAuth,
+  requireAdmin,
+  validateRequest({ query: GetAnalyticsQueryParams }),
+  async (_req: AuthRequest, res): Promise<void> => {
+    const {
+      query: { days },
+    } = getValidated<never, GetAnalyticsQueryValidatedInput>(res);
 
-  // Total views in period
-  const [{ total }] = await db
-    .select({ total: count() })
-    .from(pageViewsTable)
-    .where(gte(pageViewsTable.createdAt, since));
+    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
-  // Unique paths
-  const pathRows = await db
-    .select({ path: pageViewsTable.path, cnt: count().as("cnt") })
-    .from(pageViewsTable)
-    .where(gte(pageViewsTable.createdAt, since))
-    .groupBy(pageViewsTable.path)
-    .orderBy(desc(sql`cnt`))
-    .limit(10);
+    // Total views in period
+    const [{ total }] = await db
+      .select({ total: count() })
+      .from(pageViewsTable)
+      .where(gte(pageViewsTable.createdAt, since));
 
-  // Total leads in period
-  const [{ leadsTotal }] = await db
-    .select({ leadsTotal: count() })
-    .from(projectRequestsTable)
-    .where(gte(projectRequestsTable.createdAt, since));
+    // Unique paths
+    const pathRows = await db
+      .select({ path: pageViewsTable.path, cnt: count().as("cnt") })
+      .from(pageViewsTable)
+      .where(gte(pageViewsTable.createdAt, since))
+      .groupBy(pageViewsTable.path)
+      .orderBy(desc(sql`cnt`))
+      .limit(10);
 
-  // Recent leads (last 7 days)
-  const recentSince = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-  const [{ recentLeads }] = await db
-    .select({ recentLeads: count() })
-    .from(projectRequestsTable)
-    .where(gte(projectRequestsTable.createdAt, recentSince));
+    // Total leads in period
+    const [{ leadsTotal }] = await db
+      .select({ leadsTotal: count() })
+      .from(projectRequestsTable)
+      .where(gte(projectRequestsTable.createdAt, since));
 
-  const conversionRate = total > 0 ? parseFloat(((leadsTotal / total) * 100).toFixed(2)) : 0;
+    // Recent leads (last 7 days)
+    const recentSince = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const [{ recentLeads }] = await db
+      .select({ recentLeads: count() })
+      .from(projectRequestsTable)
+      .where(gte(projectRequestsTable.createdAt, recentSince));
 
-  res.json({
-    totalViews: total,
-    uniquePaths: pathRows.length,
-    topPages: pathRows.map((r) => ({ path: r.path, count: r.cnt })),
-    conversionRate,
-    leadsCount: leadsTotal,
-    recentLeads,
-  });
-});
+    const conversionRate = total > 0 ? parseFloat(((leadsTotal / total) * 100).toFixed(2)) : 0;
+
+    res.json({
+      totalViews: total,
+      uniquePaths: pathRows.length,
+      topPages: pathRows.map((r) => ({ path: r.path, count: r.cnt })),
+      conversionRate,
+      leadsCount: leadsTotal,
+      recentLeads,
+    });
+  },
+);
 
 export default router;

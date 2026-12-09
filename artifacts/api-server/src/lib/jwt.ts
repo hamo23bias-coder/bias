@@ -1,7 +1,29 @@
+import { randomBytes } from "node:crypto";
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = process.env.JWT_SECRET ?? "bias-dev-secret-change-in-production";
 const JWT_EXPIRES_IN = "7d";
+
+export function resolveJwtSecret(): string {
+  const envSecret = process.env.JWT_SECRET?.trim();
+  const isProduction = process.env.NODE_ENV === "production";
+
+  if (isProduction) {
+    if (!envSecret) {
+      throw new Error(
+        "JWT_SECRET environment variable is required when NODE_ENV=production.",
+      );
+    }
+    return envSecret;
+  }
+
+  if (envSecret) {
+    return envSecret;
+  }
+
+  return randomBytes(32).toString("hex");
+}
+
+const JWT_SECRET = resolveJwtSecret();
 
 export interface JwtPayload {
   id: number;

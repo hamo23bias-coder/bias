@@ -2,21 +2,45 @@ openapi: 3.1.0
 info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
-  version: 0.1.0
-  description: API specification
+  version: 0.2.0
+  description: Bias Tech Platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: project-requests
+    description: Project request form submissions
+  - name: portfolio
+    description: Portfolio items
+  - name: auth
+    description: Admin authentication
+  - name: admin-leads
+    description: Admin lead management
+  - name: admin-portfolio
+    description: Admin portfolio CMS
+  - name: blog
+    description: Blog posts (public)
+  - name: admin-blog
+    description: Admin blog management
+  - name: analytics
+    description: Analytics tracking
+  - name: admin-analytics
+    description: Admin analytics dashboard
+  - name: ai
+    description: AI Studio API
+  - name: admin-api-keys
+    description: Admin API key management
+
+security: []
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +48,855 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── Public: project requests ──────────────────────────────────────────────
+  /project-requests:
+    post:
+      operationId: submitProjectRequest
+      tags: [project-requests]
+      summary: Submit a new project request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectRequestInput"
+      responses:
+        "201":
+          description: Project request submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectRequest"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  # ── Public: portfolio ─────────────────────────────────────────────────────
+  /portfolio:
+    get:
+      operationId: listPortfolioItems
+      tags: [portfolio]
+      summary: Get portfolio items
+      responses:
+        "200":
+          description: List of portfolio items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PortfolioItem"
+
+  # ── Auth ──────────────────────────────────────────────────────────────────
+  /auth/login:
+    post:
+      operationId: adminLogin
+      tags: [auth]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthToken"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current admin user
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUser"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  # ── Admin: leads ──────────────────────────────────────────────────────────
+  /admin/leads:
+    get:
+      operationId: listLeads
+      tags: [admin-leads]
+      summary: List all project request leads
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [new, contacted, closed]
+      responses:
+        "200":
+          description: List of leads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lead"
+
+  /admin/leads/{id}/status:
+    patch:
+      operationId: updateLeadStatus
+      tags: [admin-leads]
+      summary: Update lead status
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateLeadStatusInput"
+      responses:
+        "200":
+          description: Lead updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+        "404":
+          description: Lead not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  # ── Admin: portfolio CMS ──────────────────────────────────────────────────
+  /admin/portfolio:
+    post:
+      operationId: createPortfolioItem
+      tags: [admin-portfolio]
+      summary: Create a portfolio item
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PortfolioItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioItem"
+
+  /admin/portfolio/{id}:
+    put:
+      operationId: updatePortfolioItem
+      tags: [admin-portfolio]
+      summary: Update a portfolio item
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PortfolioItemInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioItem"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      operationId: deletePortfolioItem
+      tags: [admin-portfolio]
+      summary: Delete a portfolio item
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  # ── Public: blog ──────────────────────────────────────────────────────────
+  /blog:
+    get:
+      operationId: listBlogPosts
+      tags: [blog]
+      summary: List published blog posts
+      responses:
+        "200":
+          description: Published posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BlogPost"
+
+  /blog/{slug}:
+    get:
+      operationId: getBlogPost
+      tags: [blog]
+      summary: Get a single blog post by slug
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Blog post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  # ── Admin: blog ───────────────────────────────────────────────────────────
+  /admin/blog:
+    get:
+      operationId: listAllBlogPosts
+      tags: [admin-blog]
+      summary: List all blog posts (including drafts)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: All posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BlogPost"
+    post:
+      operationId: createBlogPost
+      tags: [admin-blog]
+      summary: Create a blog post
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlogPostInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+
+  /admin/blog/{id}:
+    put:
+      operationId: updateBlogPost
+      tags: [admin-blog]
+      summary: Update a blog post
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlogPostInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      operationId: deleteBlogPost
+      tags: [admin-blog]
+      summary: Delete a blog post
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  # ── Analytics ─────────────────────────────────────────────────────────────
+  /analytics/pageview:
+    post:
+      operationId: trackPageView
+      tags: [analytics]
+      summary: Track a page view
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PageViewInput"
+      responses:
+        "201":
+          description: Tracked
+
+  /admin/analytics:
+    get:
+      operationId: getAnalytics
+      tags: [admin-analytics]
+      summary: Get aggregated analytics
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: days
+          schema:
+            type: integer
+            default: 30
+      responses:
+        "200":
+          description: Analytics summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsSummary"
+
+  # ── AI Studio ─────────────────────────────────────────────────────────────
+  /ai/chat:
+    post:
+      operationId: aiChat
+      tags: [ai]
+      summary: Send a message to the AI model
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiChatInput"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiChatResult"
+        "401":
+          description: Invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  # ── Admin: API keys ───────────────────────────────────────────────────────
+  /admin/api-keys:
+    get:
+      operationId: listApiKeys
+      tags: [admin-api-keys]
+      summary: List all API keys
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: API keys list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiKeyRecord"
+    post:
+      operationId: createApiKey
+      tags: [admin-api-keys]
+      summary: Create a new API key
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateApiKeyInput"
+      responses:
+        "201":
+          description: API key created (key shown only once)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiKeyCreated"
+
+  /admin/api-keys/{id}:
+    delete:
+      operationId: revokeApiKey
+      tags: [admin-api-keys]
+      summary: Revoke an API key
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Revoked
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    ApiError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    # ── Project requests ──────────────────────────────────────────────────
+    ProjectRequestInput:
+      type: object
+      required: [name, email, projectType, industry, goal]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+        projectType:
+          type: string
+        industry:
+          type: string
+        budget:
+          type: ["string", "null"]
+        goal:
+          type: string
+          minLength: 1
+        phone:
+          type: ["string", "null"]
+
+    ProjectRequest:
+      type: object
+      required: [id, name, email, projectType, industry, goal, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        projectType:
+          type: string
+        industry:
+          type: string
+        budget:
+          type: ["string", "null"]
+        goal:
+          type: string
+        phone:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    # ── Leads ─────────────────────────────────────────────────────────────
+    Lead:
+      type: object
+      required: [id, name, email, projectType, industry, goal, status, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        projectType:
+          type: string
+        industry:
+          type: string
+        budget:
+          type: ["string", "null"]
+        goal:
+          type: string
+        phone:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [new, contacted, closed]
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    UpdateLeadStatusInput:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [new, contacted, closed]
+        notes:
+          type: ["string", "null"]
+
+    # ── Portfolio ─────────────────────────────────────────────────────────
+    PortfolioItem:
+      type: object
+      required: [id, title, description, category, tags, imageUrl, featured]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        imageUrl:
+          type: string
+        featured:
+          type: boolean
+        clientName:
+          type: ["string", "null"]
+        year:
+          type: ["integer", "null"]
+
+    PortfolioItemInput:
+      type: object
+      required: [title, description, category, tags, imageUrl, featured]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          minLength: 1
+        category:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        imageUrl:
+          type: string
+        featured:
+          type: boolean
+        clientName:
+          type: ["string", "null"]
+        year:
+          type: ["integer", "null"]
+
+    # ── Auth ──────────────────────────────────────────────────────────────
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    AuthToken:
+      type: object
+      required: [token, user]
+      properties:
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/AdminUser"
+
+    AdminUser:
+      type: object
+      required: [id, email, name, role]
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+
+    # ── Blog ──────────────────────────────────────────────────────────────
+    BlogPost:
+      type: object
+      required: [id, title, slug, excerpt, content, author, tags, published, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        excerpt:
+          type: string
+        content:
+          type: string
+        coverImageUrl:
+          type: ["string", "null"]
+        author:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        published:
+          type: boolean
+        publishedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+
+    BlogPostInput:
+      type: object
+      required: [title, slug, excerpt, content, author]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        slug:
+          type: string
+          minLength: 1
+        excerpt:
+          type: string
+        content:
+          type: string
+        coverImageUrl:
+          type: ["string", "null"]
+        author:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        published:
+          type: boolean
+
+    # ── Analytics ─────────────────────────────────────────────────────────
+    PageViewInput:
+      type: object
+      required: [path]
+      properties:
+        path:
+          type: string
+        referrer:
+          type: ["string", "null"]
+        sessionId:
+          type: ["string", "null"]
+
+    AnalyticsSummary:
+      type: object
+      required: [totalViews, uniquePaths, topPages, conversionRate, leadsCount, recentLeads]
+      properties:
+        totalViews:
+          type: integer
+        uniquePaths:
+          type: integer
+        topPages:
+          type: array
+          items:
+            type: object
+            required: [path, count]
+            properties:
+              path:
+                type: string
+              count:
+                type: integer
+        conversionRate:
+          type: number
+        leadsCount:
+          type: integer
+        recentLeads:
+          type: integer
+
+    # ── AI ────────────────────────────────────────────────────────────────
+    AiChatInput:
+      type: object
+      required: [message, apiKey]
+      properties:
+        message:
+          type: string
+          minLength: 1
+        apiKey:
+          type: string
+        model:
+          type: string
+          default: "gpt-4o-mini"
+        systemPrompt:
+          type: ["string", "null"]
+
+    AiChatResult:
+      type: object
+      required: [reply, model, usageCount, usageLimit]
+      properties:
+        reply:
+          type: string
+        model:
+          type: string
+        usageCount:
+          type: integer
+        usageLimit:
+          type: integer
+
+    # ── API keys ──────────────────────────────────────────────────────────
+    ApiKeyRecord:
+      type: object
+      required: [id, clientName, keyPrefix, usageCount, usageLimit, active, createdAt]
+      properties:
+        id:
+          type: integer
+        clientName:
+          type: string
+        keyPrefix:
+          type: string
+        usageCount:
+          type: integer
+        usageLimit:
+          type: integer
+        active:
+          type: boolean
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        lastUsedAt:
+          type: ["string", "null"]
+          format: date-time
+
+    CreateApiKeyInput:
+      type: object
+      required: [clientName]
+      properties:
+        clientName:
+          type: string
+          minLength: 1
+        usageLimit:
+          type: integer
+          default: 1000
+        notes:
+          type: ["string", "null"]
+
+    ApiKeyCreated:
+      type: object
+      required: [id, clientName, keyPrefix, key, usageLimit]
+      properties:
+        id:
+          type: integer
+        clientName:
+          type: string
+        keyPrefix:
+          type: string
+        key:
+          type: string
+          description: "Full API key — shown only once"
+        usageLimit:
+          type: integer

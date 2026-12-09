@@ -9,26 +9,30 @@ import { logger } from "./logger";
  */
 export function startCronJobs() {
   cron.schedule("0 * * * *", async () => {
-    logger.info("Running follow-up email cron");
+    try {
+      logger.info("Running follow-up email cron");
 
-    const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000);
+      const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000);
 
-    const staleLeads = await db
-      .select()
-      .from(projectRequestsTable)
-      .where(and(eq(projectRequestsTable.status, "new"), lt(projectRequestsTable.createdAt, cutoff)));
+      const staleLeads = await db
+        .select()
+        .from(projectRequestsTable)
+        .where(and(eq(projectRequestsTable.status, "new"), lt(projectRequestsTable.createdAt, cutoff)));
 
-    for (const lead of staleLeads) {
-      await sendFollowUpEmail(lead.email, lead.name, lead.id);
-      // Mark as contacted so we don't spam
-      await db
-        .update(projectRequestsTable)
-        .set({ status: "contacted" })
-        .where(eq(projectRequestsTable.id, lead.id));
-    }
+      for (const lead of staleLeads) {
+        await sendFollowUpEmail(lead.email, lead.name, lead.id);
+        // Mark as contacted so we don't spam
+        await db
+          .update(projectRequestsTable)
+          .set({ status: "contacted" })
+          .where(eq(projectRequestsTable.id, lead.id));
+      }
 
-    if (staleLeads.length > 0) {
-      logger.info({ count: staleLeads.length }, "Follow-up emails sent");
+      if (staleLeads.length > 0) {
+        logger.info({ count: staleLeads.length }, "Follow-up emails sent");
+      }
+    } catch (err) {
+      logger.error({ err }, "Error in follow-up email cron");
     }
   });
 

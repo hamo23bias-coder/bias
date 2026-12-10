@@ -1,7 +1,9 @@
 {
   "version": 2,
-  "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run typecheck:libs && pnpm --filter @workspace/api-server run build",
+  "framework": null,
+  "installCommand": "pnpm install --frozen-lockfile --prod=false",
+  "buildCommand": "pnpm run typecheck:libs && pnpm --filter @workspace/api-server run typecheck && pnpm --filter @workspace/bias-website run typecheck && pnpm --filter @workspace/api-server run build && pnpm --filter @workspace/bias-website run build",
+  "outputDirectory": "artifacts/bias-website/dist/public",
   "functions": {
     "api/index.mjs": {
       "maxDuration": 30,
@@ -9,7 +11,9 @@
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index" }
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/api", "destination": "/api/index" },
+    { "source": "/((?!api(?:/|$)|assets/).*)", "destination": "/index.html" }
   ],
   "crons": [
     {

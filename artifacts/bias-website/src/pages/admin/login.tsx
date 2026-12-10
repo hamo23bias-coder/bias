@@ -1,5 +1,5 @@
 import { useState, useEffect, FormEvent } from 'react';
-import { useLocation } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { useAdminAuth } from '@/lib/admin-auth';
 
 export default function AdminLogin() {
@@ -86,7 +86,7 @@ export default function AdminLogin() {
         </button>
 
         <p className="adm-login-back">
-          <a href="/" className="adm-back-link">← العودة للموقع</a>
+          <Link href="/" className="adm-back-link">← العودة للموقع</Link>
         </p>
       </form>
     </div>

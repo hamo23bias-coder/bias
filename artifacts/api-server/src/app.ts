@@ -52,6 +52,17 @@ function getAllowedOrigins(): Set<string> {
     }
   }
 
+  for (const vercelHost of [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]) {
+    const host = vercelHost?.trim().replace(/^https?:\/\//, "").replace(/\/+$/, "");
+    if (host) {
+      allowed.add(`https://${host}`);
+    }
+  }
+
   const extraOrigins = (process.env.CORS_ORIGINS ?? "")
     .split(",")
     .map((origin) => origin.trim().replace(/\/+$/, ""))

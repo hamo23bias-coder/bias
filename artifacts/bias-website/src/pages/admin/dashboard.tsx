@@ -3,11 +3,13 @@ import { AdminLayout, AdminPageHeader } from '@/components/admin/AdminLayout';
 import { api } from '@/lib/admin-api';
 
 interface AnalyticsSummary {
-  totalPageViews: number;
-  uniquePageViews: number;
-  totalLeads: number;
-  newLeads: number;
-  topPages: { path: string; views: number }[];
+  totalViews: number;
+  uniquePaths: number;
+  uniqueVisitors?: number;
+  leadsCount: number;
+  recentLeads: number;
+  conversionRate: number;
+  topPages: { path: string; count: number }[];
 }
 
 function KpiCard({ icon, value, label, trend, trendUp }: {
@@ -52,30 +54,30 @@ export default function AdminDashboard() {
           <div className="b-kpi-bar" style={{ marginBottom: '2rem' }}>
             <KpiCard
               icon={<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>}
-              value={analytics?.totalPageViews ?? 0}
+              value={analytics?.totalViews ?? 0}
               label="إجمالي مشاهدات الصفحات"
-              trend="هذا الشهر"
+              trend="آخر 30 يوماً"
               trendUp
             />
             <KpiCard
-              icon={<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>}
-              value={analytics?.uniquePageViews ?? 0}
-              label="زيارات فريدة"
-              trend="جلسات مختلفة"
+              icon={<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>}
+              value={analytics?.uniquePaths ?? 0}
+              label="المسارات الفريدة"
+              trend="صفحات مُزارة"
               trendUp
             />
             <KpiCard
               icon={<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.1-.45c.91.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>}
-              value={analytics?.totalLeads ?? 0}
+              value={analytics?.leadsCount ?? 0}
               label="إجمالي الطلبات"
               trend="كل الوقت"
             />
             <KpiCard
               icon={<svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>}
-              value={analytics?.newLeads ?? 0}
+              value={analytics?.recentLeads ?? 0}
               label="طلبات جديدة"
-              trend="بانتظار الرد"
-              trendUp={(analytics?.newLeads ?? 0) > 0}
+              trend="آخر 7 أيام"
+              trendUp={(analytics?.recentLeads ?? 0) > 0}
             />
           </div>
 
@@ -84,6 +86,11 @@ export default function AdminDashboard() {
             <div className="adm-card">
               <div className="adm-card-header">
                 <span className="adm-card-title">أكثر الصفحات زيارةً</span>
+                {typeof analytics?.uniqueVisitors === 'number' && (
+                  <span style={{ fontSize: '0.78rem', color: 'var(--muted-light)' }}>
+                    جلسات فريدة (30 يوماً): <strong style={{ color: 'var(--text-bright)' }}>{analytics.uniqueVisitors}</strong>
+                  </span>
+                )}
               </div>
               <table className="adm-table">
                 <thead>
@@ -102,9 +109,9 @@ export default function AdminDashboard() {
                         <div className="adm-bar-wrap">
                           <div
                             className="adm-bar-fill"
-                            style={{ width: `${Math.round((p.views / (analytics.topPages[0]?.views || 1)) * 100)}%` }}
+                            style={{ width: `${Math.round((p.count / (analytics.topPages[0]?.count || 1)) * 100)}%` }}
                           />
-                          <span className="adm-bar-val">{p.views}</span>
+                          <span className="adm-bar-val">{p.count}</span>
                         </div>
                       </td>
                     </tr>

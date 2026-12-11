@@ -15,7 +15,7 @@ interface BlogPost {
   createdAt: string;
 }
 
-type FormData = Omit<BlogPost, 'id' | 'createdAt' | 'publishedAt'> & { tags: string };
+type FormData = Omit<BlogPost, 'id' | 'createdAt' | 'publishedAt' | 'tags'> & { tags: string };
 
 const EMPTY: FormData = {
   title: '', slug: '', excerpt: '', content: '',

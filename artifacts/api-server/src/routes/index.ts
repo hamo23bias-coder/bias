@@ -8,6 +8,7 @@ import adminPortfolioRouter from "./adminPortfolio";
 import blogRouter from "./blog";
 import analyticsRouter from "./analytics";
 import aiStudioRouter from "./aiStudio";
+import cronRouter from "./cron";
 
 const router: IRouter = Router();
 
@@ -20,5 +21,6 @@ router.use(adminPortfolioRouter);
 router.use(blogRouter);
 router.use(analyticsRouter);
 router.use(aiStudioRouter);
+router.use(cronRouter);
 
 export default router;

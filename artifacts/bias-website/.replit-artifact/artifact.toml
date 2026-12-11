@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Bias — Tech Platform"
+version = "1.0.0"
+id = "artifacts/bias-website"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21299
+
+[services.development]
+run = "pnpm --filter @workspace/bias-website run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bias-website", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/bias-website/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21299"
+BASE_PATH = "/"

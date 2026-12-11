@@ -4,13 +4,19 @@ import { db, adminUsersTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { signToken } from "../lib/jwt";
 import { requireAuth, type AuthRequest } from "../middlewares/auth";
+import { loginRateLimiter } from "../middlewares/rateLimit";
 
 const router: IRouter = Router();
 
 // POST /api/auth/login
-router.post("/auth/login", async (req, res): Promise<void> => {
-  const { email, password } = req.body as { email?: string; password?: string };
-  if (!email || !password) {
+router.post("/auth/login", loginRateLimiter, async (req, res): Promise<void> => {
+  const { email, password } = req.body as { email?: unknown; password?: unknown };
+  if (
+    typeof email !== "string" ||
+    typeof password !== "string" ||
+    !email.trim() ||
+    !password
+  ) {
     res.status(400).json({ error: "Email and password are required" });
     return;
   }
@@ -18,9 +24,9 @@ router.post("/auth/login", async (req, res): Promise<void> => {
   const [user] = await db
     .select()
     .from(adminUsersTable)
-    .where(eq(adminUsersTable.email, email.toLowerCase()));
+    .where(eq(adminUsersTable.email, email.trim().toLowerCase()));
 
-  if (!user) {
+  if (!user || ["inactive", "disabled", "suspended"].includes(user.role.toLowerCase())) {
     res.status(401).json({ error: "Invalid credentials" });
     return;
   }

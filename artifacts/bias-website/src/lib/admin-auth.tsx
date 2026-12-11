@@ -33,27 +33,33 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
   // Verify token on mount
   useEffect(() => {
     if (!token) { setLoading(false); return; }
-    fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
+    const base = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
+    fetch(`${base}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } })
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(data => setUser(data))
+      .then(data => setUser(data?.user ?? data))
       .catch(() => logout())
       .finally(() => setLoading(false));
   }, [token, logout]);
 
   const login = useCallback(async (email: string, password: string) => {
-    const r = await fetch('/api/auth/login', {
+    const base = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
+    const r = await fetch(`${base}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
     });
     if (!r.ok) {
       const err = await r.json().catch(() => ({}));
-      throw new Error(err.message || 'بيانات الدخول غير صحيحة');
+      throw new Error(err.error || err.message || 'بيانات الدخول غير صحيحة');
     }
     const data = await r.json();
+    const adminUser = data.user ?? data.admin ?? null;
+    if (!data?.token || !adminUser) {
+      throw new Error('استجابة تسجيل الدخول غير صالحة');
+    }
     localStorage.setItem(TOKEN_KEY, data.token);
     setToken(data.token);
-    setUser(data.admin);
+    setUser(adminUser);
   }, []);
 
   return <AuthContext.Provider value={{ user, token, loading, login, logout }}>{children}</AuthContext.Provider>;

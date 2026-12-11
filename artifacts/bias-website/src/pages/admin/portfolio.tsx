@@ -16,7 +16,7 @@ interface PortfolioItem {
   createdAt: string;
 }
 
-type FormData = Omit<PortfolioItem, 'id' | 'createdAt'> & { tags: string };
+type FormData = Omit<PortfolioItem, 'id' | 'createdAt' | 'tags'> & { tags: string };
 
 const EMPTY: FormData = {
   title: '', description: '', category: 'web', tags: '',
@@ -33,7 +33,7 @@ export default function AdminPortfolio() {
   const [error, setError] = useState('');
 
   const fetchItems = () =>
-    api.get<PortfolioItem[]>('/admin/portfolio')
+    api.get<PortfolioItem[]>('/portfolio')
       .then(setItems)
       .catch(console.error)
       .finally(() => setLoading(false));

@@ -6,6 +6,7 @@ import { Route, Switch, Router as WouterRouter, Redirect, useLocation } from 'wo
 import { I18nProvider } from '@/lib/i18n';
 import { AdminAuthProvider, useAdminAuth } from '@/lib/admin-auth';
 import { PageViewTracker } from '@/components/PageViewTracker';
+import { BiasAssistantWidget } from '@/components/BiasAssistantWidget';
 
 // Public Pages
 import Home from '@/pages/home';
@@ -13,6 +14,8 @@ import Services from '@/pages/services';
 import AIStudio from '@/pages/ai-studio';
 import Work from '@/pages/work';
 import StartProject from '@/pages/start-project';
+import MarketingHub from '@/pages/marketing';
+import MarketingServiceDetail from '@/pages/marketing/service-detail';
 
 // Admin Pages
 import AdminLogin from '@/pages/admin/login';
@@ -51,6 +54,8 @@ function Router() {
       <Route path="/ai-studio" component={AIStudio} />
       <Route path="/work" component={Work} />
       <Route path="/start-project" component={StartProject} />
+      <Route path="/marketing" component={MarketingHub} />
+      <Route path="/marketing/:slug" component={MarketingServiceDetail} />
 
       {/* Admin auth */}
       <Route path="/admin/login" component={AdminLogin} />
@@ -86,6 +91,7 @@ function App() {
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
               <PageViewTracker />
               <Router />
+              <BiasAssistantWidget />
             </WouterRouter>
             <Toaster />
           </TooltipProvider>

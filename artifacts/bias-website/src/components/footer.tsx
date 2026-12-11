@@ -23,6 +23,7 @@ export function Footer() {
             <li><a onClick={() => navigate('/')}>{lang === 'ar' ? 'الرئيسية' : 'Home'}</a></li>
             <li><a onClick={() => navigate('/services')}>{t('nav_services')}</a></li>
             <li><a onClick={() => navigate('/ai-studio')}>{t('nav_ai')}</a></li>
+            <li><a onClick={() => { navigate('/marketing'); window.scrollTo({ top: 0 }); }} style={{ color: '#FF6B35', fontWeight: 700 }}>{lang === 'ar' ? 'بياس ماركتنج (التسويق)' : 'Bias Marketing'}</a></li>
             <li><a onClick={() => navigate('/work')}>{t('nav_work')}</a></li>
             <li><a onClick={() => navigate('/start-project')}>{t('nav_cta')}</a></li>
           </ul>

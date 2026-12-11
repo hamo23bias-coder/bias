@@ -12,6 +12,32 @@ interface AnalyticsSummary {
   topPages: { path: string; count: number }[];
 }
 
+interface AiLeadPriority {
+  leadId: number;
+  clientLabel: string;
+  priority: 'high' | 'medium' | 'low' | string;
+  recommendedDivision: string;
+  conciseSummaryAr: string;
+  suggestedNextStepAr: string;
+}
+
+interface AdminAiInsights {
+  generatedAt: string;
+  periodDays: number;
+  emptyData?: boolean;
+  executiveSummary: string;
+  divisionDemand: {
+    biasTechCount: number;
+    biasMarketingCount: number;
+    aiStudioCount: number;
+    aiAssistantLeadCount: number;
+    insightAr: string;
+  };
+  topCampaignAndPageSignals: string[];
+  recommendedActions: string[];
+  leadPriorities: AiLeadPriority[];
+}
+
 function KpiCard({ icon, value, label, trend, trendUp }: {
   icon: React.ReactNode; value: string | number; label: string; trend?: string; trendUp?: boolean;
 }) {
@@ -34,6 +60,9 @@ function KpiCard({ icon, value, label, trend, trendUp }: {
 export default function AdminDashboard() {
   const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null);
   const [loading, setLoading] = useState(true);
+  const [insights, setInsights] = useState<AdminAiInsights | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState('');
 
   useEffect(() => {
     api.get<AnalyticsSummary>('/admin/analytics')
@@ -42,9 +71,40 @@ export default function AdminDashboard() {
       .finally(() => setLoading(false));
   }, []);
 
+  const runAiInsights = async () => {
+    setAiLoading(true);
+    setAiError('');
+    try {
+      const data = await api.post<AdminAiInsights>('/admin/ai/insights', { days: 30 });
+      setInsights(data);
+    } catch (err) {
+      setAiError(
+        err instanceof Error
+          ? err.message
+          : 'تعذر تشغيل تحليل الذكاء الاصطناعي حالياً.',
+      );
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
   return (
     <AdminLayout>
-      <AdminPageHeader title="لوحة التحكم" subtitle="نظرة عامة على أداء الموقع" />
+      <AdminPageHeader
+        title="لوحة التحكم"
+        subtitle="نظرة عامة على أداء الموقع"
+        action={
+          <button
+            type="button"
+            onClick={runAiInsights}
+            disabled={aiLoading}
+            className="b-btn-main"
+            style={{ padding: '0.6rem 1.2rem', fontSize: '0.82rem' }}
+          >
+            {aiLoading ? 'جاري التحليل بـ Gemini...' : 'توليد تقرير ذكاء الأعمال (AI BI)'}
+          </button>
+        }
+      />
 
       {loading ? (
         <div className="adm-spinner-wrap"><div className="adm-loading-spinner" /></div>
@@ -80,6 +140,128 @@ export default function AdminDashboard() {
               trendUp={(analytics?.recentLeads ?? 0) > 0}
             />
           </div>
+
+          {/* Admin AI Business Intelligence Panel (On-Demand) */}
+          {(aiError || insights) && (
+            <div className="adm-card" style={{ marginBottom: '2rem', padding: '1.5rem' }} dir="rtl">
+              <div className="adm-card-header" style={{ padding: '0 0 1rem', marginBottom: '1rem' }}>
+                <span className="adm-card-title">تحليل ذكاء الأعمال بالذكاء الاصطناعي (Gemini BI — للقراءة والاستشارة فقط)</span>
+                {insights && (
+                  <span style={{ fontSize: '0.72rem', color: 'var(--muted-light)' }}>
+                    آخر تحليل: {new Date(insights.generatedAt).toLocaleString('ar-SA')}
+                  </span>
+                )}
+              </div>
+
+              {aiError ? (
+                <div style={{ color: '#fca5a5', fontSize: '0.86rem' }}>{aiError}</div>
+              ) : insights && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                  <div
+                    style={{
+                      padding: '0.75rem 1rem',
+                      borderRadius: '10px',
+                      background: 'rgba(245, 158, 11, 0.08)',
+                      border: '1px solid rgba(245, 158, 11, 0.28)',
+                      color: '#fde68a',
+                      fontSize: '0.78rem',
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    تنبيه سياسة البيانات: إذا كان مفتاح Gemini على خطة Free Tier مجانية الاستخدام، فقد تخضع المدخلات والمخرجات لمراجعة Google أو تُستخدم لتحسين خدماتها. (تم استبعاد البريد الإلكتروني ورقم الهاتف تلقائياً من التحليل، وللخصوصية التعاقدية الكاملة استخدم خطة Paid Tier).
+                  </div>
+                  <p style={{ color: 'var(--text-bright)', fontSize: '0.92rem', lineHeight: 1.8 }}>
+                    {insights.executiveSummary}
+                  </p>
+
+                  {/* Division demand distribution */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
+                    <div style={{ padding: '0.85rem', borderRadius: '10px', background: 'rgba(56,102,255,0.08)', border: '1px solid rgba(56,102,255,0.2)' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--muted-light)' }}>Bias Development</div>
+                      <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--neon-blue-light)' }}>{insights.divisionDemand.biasTechCount}</div>
+                    </div>
+                    <div style={{ padding: '0.85rem', borderRadius: '10px', background: 'rgba(255,107,53,0.1)', border: '1px solid rgba(255,107,53,0.25)' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--muted-light)' }}>Bias Marketing</div>
+                      <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#FF6B35' }}>{insights.divisionDemand.biasMarketingCount}</div>
+                    </div>
+                    <div style={{ padding: '0.85rem', borderRadius: '10px', background: 'rgba(0,210,255,0.08)', border: '1px solid rgba(0,210,255,0.22)' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--muted-light)' }}>AI Studio</div>
+                      <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--neon-cyan)' }}>{insights.divisionDemand.aiStudioCount}</div>
+                    </div>
+                    <div style={{ padding: '0.85rem', borderRadius: '10px', background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.22)' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--muted-light)' }}>طلبات عبر المساعد الذكي</div>
+                      <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--green)' }}>{insights.divisionDemand.aiAssistantLeadCount}</div>
+                    </div>
+                  </div>
+
+                  <div style={{ fontSize: '0.83rem', color: 'var(--muted-light)' }}>
+                    {insights.divisionDemand.insightAr}
+                  </div>
+
+                  {insights.topCampaignAndPageSignals.length > 0 && (
+                    <div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--neon-cyan)', marginBottom: '0.5rem' }}>
+                        إشارات الصفحات والحملات:
+                      </div>
+                      <ul style={{ margin: 0, paddingInlineStart: '1.25rem', color: 'var(--text-color)', fontSize: '0.84rem', lineHeight: 1.8 }}>
+                        {insights.topCampaignAndPageSignals.map((sig, idx) => (
+                          <li key={idx}>{sig}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {insights.leadPriorities.length > 0 && (
+                    <div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--neon-cyan)', marginBottom: '0.5rem' }}>
+                        ترتيب أولوية المتابعة المقترح (توصية استشارية للفريق):
+                      </div>
+                      <table className="adm-table">
+                        <thead>
+                          <tr>
+                            <th>العميل</th>
+                            <th>الأولوية</th>
+                            <th>القسم الأنسب</th>
+                            <th>الملخص والخطوة المقترحة</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {insights.leadPriorities.map((lp) => (
+                            <tr key={lp.leadId}>
+                              <td><strong style={{ color: 'var(--text-bright)' }}>{lp.clientLabel}</strong></td>
+                              <td>
+                                <span className={`adm-badge ${lp.priority === 'high' ? 'adm-badge-orange' : lp.priority === 'medium' ? 'adm-badge-blue' : 'adm-badge-green'}`}>
+                                  {lp.priority === 'high' ? 'عالية' : lp.priority === 'medium' ? 'متوسطة' : 'عادية'}
+                                </span>
+                              </td>
+                              <td>{lp.recommendedDivision}</td>
+                              <td style={{ fontSize: '0.8rem', lineHeight: 1.6 }}>
+                                <div>{lp.conciseSummaryAr}</div>
+                                <div style={{ color: 'var(--neon-cyan-light)', marginTop: '0.2rem' }}>{lp.suggestedNextStepAr}</div>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {insights.recommendedActions.length > 0 && (
+                    <div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--green)', marginBottom: '0.4rem' }}>
+                        توصيات تشغيلية:
+                      </div>
+                      <ul style={{ margin: 0, paddingInlineStart: '1.25rem', color: 'var(--text-color)', fontSize: '0.84rem', lineHeight: 1.8 }}>
+                        {insights.recommendedActions.map((act, idx) => (
+                          <li key={idx}>{act}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Top Pages */}
           {analytics?.topPages && analytics.topPages.length > 0 && (

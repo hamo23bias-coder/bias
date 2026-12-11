@@ -82,7 +82,7 @@ const allServices = [
 ];
 
 export default function Services() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [, navigate] = useLocation();
 
   useEffect(() => {
@@ -115,6 +115,59 @@ export default function Services() {
                 <div className="b-svc-pct">{t(svc.pctKey)}</div>
               </div>
             ))}
+          </div>
+
+          {/* ── BIAS MARKETING CROSS-DIVISION CALLOUT ── */}
+          <div
+            style={{
+              marginTop: '3.5rem',
+              background: '#171717',
+              border: '1px solid rgba(255, 107, 53, 0.4)',
+              borderRadius: 20,
+              padding: '2rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1.5rem',
+            }}
+          >
+            <div style={{ maxWidth: 640 }}>
+              <div style={{ fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.12em', color: '#FF6B35', marginBottom: '0.4rem' }}>
+                BIAS / MARKETING
+              </div>
+              <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#F5F5F5', marginBottom: '0.45rem' }}>
+                {lang === 'ar'
+                  ? 'هل تبحث عن نمو تسويقي ومحتوى وإعلانات ممولة لمنتجك التقني؟'
+                  : 'Looking for Growth, Content, SEO & Paid Acquisition for Your Product?'}
+              </h3>
+              <p style={{ fontSize: '0.9rem', color: '#C8C8C8', lineHeight: 1.75 }}>
+                {lang === 'ar'
+                  ? 'تصفح 12 خدمة تسويقية متخصصة ضمن قسم Bias Marketing — مبنية لتتكامل مع مشاريع الويب والذكاء الاصطناعي.'
+                  : 'Explore 12 dedicated digital marketing services inside Bias Marketing—engineered to pair with web builds and AI automation.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                navigate('/marketing');
+                window.scrollTo({ top: 0 });
+              }}
+              style={{
+                backgroundColor: '#FF6B35',
+                color: '#171717',
+                fontWeight: 800,
+                fontSize: '0.9rem',
+                padding: '0.85rem 1.6rem',
+                borderRadius: 10,
+                border: 'none',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+                flexShrink: 0,
+              }}
+            >
+              {lang === 'ar' ? 'دخول قسم Bias Marketing' : 'Explore Bias Marketing'}
+            </button>
           </div>
 
           <div style={{ marginTop: '5rem', textAlign: 'center' }}>

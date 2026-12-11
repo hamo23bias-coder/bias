@@ -173,9 +173,28 @@ export default function AiStudio() {
               ? 'تواصل معنا لنناقش مشروعكم ونضع خطة عمل واضحة خلال 48 ساعة.'
               : 'Reach out and we\'ll discuss your project and put together a clear action plan within 48 hours.'}
           </p>
-          <button className="b-btn-main" onClick={() => navigate('/start-project')}>
-            {t('nav_cta')}
-          </button>
+          <div style={{ display: 'flex', gap: '0.9rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="b-btn-main"
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent('bias:open-assistant', {
+                    detail: {
+                      prompt: isAr
+                        ? 'أريد بناء حل ذكاء اصطناعي أو وكيل AI مخصص لشركتي، كيف نبدأ؟'
+                        : 'I want to build a custom AI agent or RAG system for my business—where should we start?',
+                    },
+                  }),
+                )
+              }
+            >
+              {isAr ? 'جرّب مستشار Bias الذكي الآن' : 'Try Live Bias AI Advisor'}
+            </button>
+            <button className="b-btn-ghost" onClick={() => navigate('/start-project')}>
+              {t('nav_cta')}
+            </button>
+          </div>
         </div>
       </section>
     </Layout>

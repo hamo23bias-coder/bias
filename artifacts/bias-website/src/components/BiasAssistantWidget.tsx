@@ -260,7 +260,12 @@ export function BiasAssistantWidget() {
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        if (errData.code === 'AI_NOT_CONFIGURED') {
+        if (
+          errData.code === 'AI_NOT_CONFIGURED' ||
+          errData.code === 'GEMINI_API_KEY_MISSING' ||
+          errData.code === 'GEMINI_API_KEY_INVALID' ||
+          errData.code === 'GEMINI_API_KEY_RESTRICTED'
+        ) {
           setStatus({ available: false });
         }
         throw new Error(

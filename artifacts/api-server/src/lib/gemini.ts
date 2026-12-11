@@ -6,6 +6,9 @@ export const GEMINI_MODEL = "gemini-4-hydrogen" as const;
 export { ThinkingLevel, Type, type FunctionDeclaration };
 
 export type GeminiErrorCode =
+  | "GEMINI_API_KEY_MISSING"
+  | "GEMINI_API_KEY_INVALID"
+  | "GEMINI_API_KEY_RESTRICTED"
   | "AI_NOT_CONFIGURED"
   | "AI_QUOTA_EXCEEDED"
   | "AI_MODEL_UNAVAILABLE"
@@ -41,26 +44,58 @@ export class GeminiServiceError extends Error {
   }
 }
 
+const PLACEHOLDER_KEY_PATTERNS = [
+  /^MY_GEMINI_API_KEY$/i,
+  /^YOUR_GEMINI_API_KEY$/i,
+  /^YOUR_API_KEY$/i,
+  /^GEMINI_API_KEY$/i,
+  /^PLACEHOLDER$/i,
+  /^CHANGE_ME$/i,
+];
+
+export function isPlaceholderGeminiKey(key: string): boolean {
+  const trimmed = key.trim();
+  if (!trimmed) return false;
+  return PLACEHOLDER_KEY_PATTERNS.some((re) => re.test(trimmed));
+}
+
 export function getGeminiApiKey(): string {
   return process.env.GEMINI_API_KEY?.trim() ?? "";
 }
 
+export function getGeminiKeyDiagnostic(): {
+  status: "missing" | "placeholder" | "configured";
+  configured: boolean;
+  keyLength: number;
+} {
+  const raw = getGeminiApiKey();
+  if (!raw) {
+    return { status: "missing", configured: false, keyLength: 0 };
+  }
+  if (isPlaceholderGeminiKey(raw)) {
+    return { status: "placeholder", configured: false, keyLength: raw.length };
+  }
+  return { status: "configured", configured: true, keyLength: raw.length };
+}
+
 export function isGeminiConfigured(): boolean {
-  return getGeminiApiKey().length > 0;
+  return getGeminiKeyDiagnostic().configured;
 }
 
 export function createGeminiClient(): GoogleGenAI {
-  const apiKey = getGeminiApiKey();
-  if (!apiKey) {
+  const diag = getGeminiKeyDiagnostic();
+  if (!diag.configured) {
     throw new GeminiServiceError(
-      "AI_NOT_CONFIGURED",
+      "GEMINI_API_KEY_MISSING",
       503,
-      "Gemini API key is not configured on the server.",
+      diag.status === "placeholder"
+        ? "GEMINI_API_KEY on the server process is still set to a placeholder value rather than an active secret."
+        : "GEMINI_API_KEY is missing or empty on the server.",
     );
   }
 
   return new GoogleGenAI({
-    apiKey,
+    apiKey: getGeminiApiKey(),
     httpOptions: {
       headers: {
         "User-Agent": "aistudio-build",
@@ -107,19 +142,38 @@ export function classifyGeminiError(err: unknown): GeminiServiceError {
   }
 
   if (
-    upstreamStatus === 401 ||
     upstreamStatus === 403 ||
-    lower.includes("api key") ||
-    lower.includes("api_key_invalid") ||
     lower.includes("permission_denied") ||
+    lower.includes("api_key_service_blocked") ||
+    lower.includes("api_key_ip_address_blocked") ||
+    lower.includes("api_key_http_referrer_blocked") ||
+    lower.includes("api_key_android_app_blocked") ||
+    lower.includes("api_key_ios_app_blocked") ||
+    lower.includes("has not been used in project") ||
+    lower.includes("requests to this api") ||
+    lower.includes("restricted")
+  ) {
+    return new GeminiServiceError(
+      "GEMINI_API_KEY_RESTRICTED",
+      503,
+      "Server Gemini API key is restricted (Generative Language API disabled or blocked by API/IP/referrer restrictions).",
+      { upstreamStatus: upstreamStatus ?? 403, upstreamReason },
+    );
+  }
+
+  if (
+    upstreamStatus === 401 ||
+    lower.includes("api_key_invalid") ||
+    lower.includes("api key not valid") ||
+    lower.includes("api key") ||
     lower.includes("unauthorized") ||
     lower.includes("401")
   ) {
     return new GeminiServiceError(
-      "AI_NOT_CONFIGURED",
+      "GEMINI_API_KEY_INVALID",
       503,
-      "Server Gemini credentials are invalid, restricted, or missing.",
-      { upstreamStatus, upstreamReason },
+      "Server Gemini API key was rejected as invalid by Google Gemini API.",
+      { upstreamStatus: upstreamStatus ?? 400, upstreamReason },
     );
   }
 

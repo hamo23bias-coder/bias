@@ -319,8 +319,8 @@ router.post(
     if (!isGeminiConfigured()) {
       res.status(503).json({
         error:
-          "Live AI responses require GEMINI_API_KEY to be configured on the server. Meanwhile you can submit a consultation request directly.",
-        code: "AI_NOT_CONFIGURED",
+          "Live AI responses require an active GEMINI_API_KEY on the server. Meanwhile you can submit a consultation request directly.",
+        code: "GEMINI_API_KEY_MISSING",
       });
       return;
     }

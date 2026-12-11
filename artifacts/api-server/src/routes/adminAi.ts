@@ -10,6 +10,7 @@ import {
   Type,
   classifyGeminiError,
   createGeminiClient,
+  getGeminiKeyDiagnostic,
   isGeminiConfigured,
   withTimeout,
 } from "../lib/gemini";
@@ -34,24 +35,28 @@ const adminInsightsBodySchema = z
   .optional();
 
 // GET /api/admin/ai/health
-// Zero-generation-token diagnostic checking model availability and server quota counters.
+// Zero-generation-token diagnostic by default; pass ?probe=generate for a minimal ThinkingLevel.LOW generation check.
 router.get(
   "/admin/ai/health",
   requireAuth,
   requireAdmin,
-  async (_req: AuthRequest, res: Response): Promise<void> => {
+  async (req: AuthRequest, res: Response): Promise<void> => {
     const publicDaily = getDailyQuotaStatus("public");
     const adminDaily = getDailyQuotaStatus("admin");
     const cooldown = checkQuotaCooldown();
     const costCeiling = calculateTheoreticalMaxDailyCost();
     const dataPolicyNotice = GEMINI_4_HYDROGEN_PRICING.freeTier;
+    const keyDiag = getGeminiKeyDiagnostic();
+    const runGenerateProbe = req.query.probe === "generate";
 
-    if (!isGeminiConfigured()) {
+    if (!keyDiag.configured) {
       res.json({
         configured: false,
+        keyStatus: keyDiag.status,
+        keyLength: keyDiag.keyLength,
         model: GEMINI_MODEL,
         modelVerified: false,
-        errorCode: "AI_NOT_CONFIGURED",
+        errorCode: "GEMINI_API_KEY_MISSING",
         dailyQuota: { public: publicDaily, admin: adminDaily },
         theoreticalPaidCostCeiling: costCeiling,
         dataPolicyNotice,
@@ -66,8 +71,47 @@ router.get(
         ai.models.get({ model: GEMINI_MODEL }),
         10_000,
       );
+
+      let generationProbe:
+        | {
+            verified: boolean;
+            thinkingLevel: string;
+            usageMetadata?: unknown;
+            errorCode?: string;
+            upstreamReason?: string;
+          }
+        | undefined;
+
+      if (runGenerateProbe) {
+        try {
+          const gen = await withTimeout(
+            ai.models.generateContent({
+              model: GEMINI_MODEL,
+              contents: "Reply with exactly: OK",
+              config: { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },
+            }),
+            15_000,
+          );
+          generationProbe = {
+            verified: Boolean(gen.text && gen.text.trim().length > 0),
+            thinkingLevel: ThinkingLevel.LOW,
+            usageMetadata: gen.usageMetadata ?? undefined,
+          };
+        } catch (probeErr) {
+          const classifiedProbe = classifyGeminiError(probeErr);
+          generationProbe = {
+            verified: false,
+            thinkingLevel: ThinkingLevel.LOW,
+            errorCode: classifiedProbe.code,
+            upstreamReason: classifiedProbe.upstreamReason,
+          };
+        }
+      }
+
       res.json({
         configured: true,
+        keyStatus: keyDiag.status,
+        keyLength: keyDiag.keyLength,
         model: GEMINI_MODEL,
         modelVerified: true,
         displayName: modelMeta.displayName ?? GEMINI_MODEL,
@@ -75,6 +119,7 @@ router.get(
         outputTokenLimit: modelMeta.outputTokenLimit ?? null,
         supportedActions: modelMeta.supportedActions ?? [],
         thinkingLevel: ThinkingLevel.LOW,
+        ...(generationProbe ? { generationProbe } : {}),
         dailyQuota: { public: publicDaily, admin: adminDaily },
         theoreticalPaidCostCeiling: costCeiling,
         dataPolicyNotice,
@@ -84,6 +129,8 @@ router.get(
       const classified = classifyGeminiError(err);
       res.json({
         configured: true,
+        keyStatus: keyDiag.status,
+        keyLength: keyDiag.keyLength,
         model: GEMINI_MODEL,
         modelVerified: false,
         errorCode: classified.code,
@@ -115,8 +162,8 @@ router.post(
 
     if (!isGeminiConfigured()) {
       res.status(503).json({
-        code: "AI_NOT_CONFIGURED",
-        error: "GEMINI_API_KEY is not configured on the server.",
+        code: "GEMINI_API_KEY_MISSING",
+        error: "GEMINI_API_KEY is missing or still set to a placeholder value on the server.",
       });
       return;
     }

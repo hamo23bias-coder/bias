@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import { db, pageViewsTable, projectRequestsTable } from "@workspace/db";
-import { gte, sql, desc, count } from "drizzle-orm";
+import { gte, sql, desc, count, countDistinct } from "drizzle-orm";
 import {
   TrackPageViewBody,
   GetAnalyticsQueryParams,
@@ -60,13 +60,17 @@ router.get(
 
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
-    // Total views in period
-    const [{ total }] = await db
-      .select({ total: count() })
+    // Total views, distinct visited paths, and distinct session visitors in period
+    const [{ total, uniquePaths, uniqueVisitors }] = await db
+      .select({
+        total: count(),
+        uniquePaths: countDistinct(pageViewsTable.path),
+        uniqueVisitors: countDistinct(pageViewsTable.sessionId),
+      })
       .from(pageViewsTable)
       .where(gte(pageViewsTable.createdAt, since));
 
-    // Unique paths
+    // Top 10 pages in period
     const pathRows = await db
       .select({ path: pageViewsTable.path, cnt: count().as("cnt") })
       .from(pageViewsTable)
@@ -92,7 +96,8 @@ router.get(
 
     res.json({
       totalViews: total,
-      uniquePaths: pathRows.length,
+      uniquePaths,
+      uniqueVisitors,
       topPages: pathRows.map((r) => ({ path: r.path, count: r.cnt })),
       conversionRate,
       leadsCount: leadsTotal,

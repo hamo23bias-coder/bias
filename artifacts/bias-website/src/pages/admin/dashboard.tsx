@@ -5,6 +5,7 @@ import { api } from '@/lib/admin-api';
 interface AnalyticsSummary {
   totalViews: number;
   uniquePaths: number;
+  uniqueVisitors?: number;
   leadsCount: number;
   recentLeads: number;
   conversionRate: number;
@@ -55,14 +56,14 @@ export default function AdminDashboard() {
               icon={<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>}
               value={analytics?.totalViews ?? 0}
               label="إجمالي مشاهدات الصفحات"
-              trend="هذا الشهر"
+              trend="آخر 30 يوماً"
               trendUp
             />
             <KpiCard
-              icon={<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>}
+              icon={<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>}
               value={analytics?.uniquePaths ?? 0}
-              label="زيارات فريدة"
-              trend="مسارات مختلفة"
+              label="المسارات الفريدة"
+              trend="صفحات مُزارة"
               trendUp
             />
             <KpiCard
@@ -85,6 +86,11 @@ export default function AdminDashboard() {
             <div className="adm-card">
               <div className="adm-card-header">
                 <span className="adm-card-title">أكثر الصفحات زيارةً</span>
+                {typeof analytics?.uniqueVisitors === 'number' && (
+                  <span style={{ fontSize: '0.78rem', color: 'var(--muted-light)' }}>
+                    جلسات فريدة (30 يوماً): <strong style={{ color: 'var(--text-bright)' }}>{analytics.uniqueVisitors}</strong>
+                  </span>
+                )}
               </div>
               <table className="adm-table">
                 <thead>

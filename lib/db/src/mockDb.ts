@@ -207,6 +207,39 @@ function makeThenable<T>(executor: () => Promise<T>) {
   };
 }
 
+function evaluateAggregate(sel: unknown, rows: Row[], colMap: Map<string, string>): unknown {
+  if (!sel || typeof sel !== "object" || !("queryChunks" in sel)) {
+    const prop = resolveProp(sel, colMap);
+    return prop ? rows[0]?.[prop] : rows.length;
+  }
+  const chunks = (sel as { queryChunks?: unknown[] }).queryChunks;
+  if (!Array.isArray(chunks)) return rows.length;
+
+  let text = "";
+  let targetProp: string | null = null;
+  for (const ch of chunks) {
+    if (!ch || typeof ch !== "object") continue;
+    if ("value" in ch && Array.isArray((ch as any).value)) {
+      text += (ch as { value: string[] }).value.join("").toLowerCase();
+    } else if ("name" in ch && "table" in ch) {
+      targetProp = resolveProp(ch, colMap);
+    }
+  }
+
+  if (text.includes("count") && text.includes("distinct") && targetProp) {
+    const distinct = new Set<unknown>();
+    for (const r of rows) {
+      const val = r[targetProp];
+      if (val !== null && val !== undefined) {
+        distinct.add(val);
+      }
+    }
+    return distinct.size;
+  }
+
+  return rows.length;
+}
+
 export function createMockDb() {
   return {
     select(fields?: Record<string, unknown>) {
@@ -267,8 +300,7 @@ export function createMockDb() {
               if (isAggregate) {
                 const out: Row = {};
                 for (const [alias, sel] of Object.entries(fields)) {
-                  const prop = resolveProp(sel, colMap);
-                  out[alias] = prop ? rows[0]?.[prop] : rows.length;
+                  out[alias] = evaluateAggregate(sel, rows, colMap);
                 }
                 return [out];
               }

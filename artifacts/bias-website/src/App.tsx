@@ -5,6 +5,7 @@ import NotFound from '@/pages/not-found';
 import { Route, Switch, Router as WouterRouter, Redirect, useLocation } from 'wouter';
 import { I18nProvider } from '@/lib/i18n';
 import { AdminAuthProvider, useAdminAuth } from '@/lib/admin-auth';
+import { PageViewTracker } from '@/components/PageViewTracker';
 
 // Public Pages
 import Home from '@/pages/home';
@@ -83,6 +84,7 @@ function App() {
         <I18nProvider>
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+              <PageViewTracker />
               <Router />
             </WouterRouter>
             <Toaster />

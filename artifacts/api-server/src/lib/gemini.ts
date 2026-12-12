@@ -16,11 +16,17 @@ export type GeminiErrorCode =
   | "AI_UPSTREAM_ERROR";
 
 export function sanitizeUpstreamMessage(raw: string): string {
-  return raw
+  let sanitized = raw
     .replace(/AIza[0-9A-Za-z_-]{10,}/g, "[REDACTED_KEY]")
     .replace(/Bearer\s+[^\s]+/gi, "Bearer [REDACTED]")
-    .replace(/([?&]key=)[^&\s]+/gi, "$1[REDACTED]")
-    .slice(0, 300);
+    .replace(/([?&]key=)[^&\s]+/gi, "$1[REDACTED]");
+
+  const activeKey = process.env.GEMINI_API_KEY?.trim();
+  if (activeKey && activeKey.length >= 8) {
+    sanitized = sanitized.split(activeKey).join("[REDACTED_KEY]");
+  }
+
+  return sanitized.slice(0, 300);
 }
 
 export class GeminiServiceError extends Error {

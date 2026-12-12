@@ -1,0 +1,8 @@
+{
+  "name": "Bias — Tech Platform",
+  "description": "Bias.tech — AI Systems, Data Analytics, Web & Mobile Software Engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

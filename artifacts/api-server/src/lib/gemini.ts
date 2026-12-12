@@ -115,9 +115,26 @@ export function classifyGeminiError(err: unknown): GeminiServiceError {
     return err;
   }
 
-  const errObj = err && typeof err === "object" ? (err as { status?: unknown; message?: unknown }) : {};
+  const errObj =
+    err && typeof err === "object"
+      ? (err as { status?: unknown; message?: unknown; cause?: unknown; code?: unknown })
+      : {};
+  const causeObj =
+    errObj.cause && typeof errObj.cause === "object"
+      ? (errObj.cause as { code?: unknown; message?: unknown })
+      : {};
   const upstreamStatus = typeof errObj.status === "number" ? errObj.status : undefined;
-  const rawMsg = err instanceof Error ? err.message : typeof errObj.message === "string" ? errObj.message : String(err ?? "");
+  const baseMsg =
+    err instanceof Error
+      ? err.message
+      : typeof errObj.message === "string"
+        ? errObj.message
+        : String(err ?? "");
+  const causePart =
+    typeof causeObj.code === "string" || typeof causeObj.message === "string"
+      ? ` (${[causeObj.code, causeObj.message].filter(Boolean).join(": ")})`
+      : "";
+  const rawMsg = `${baseMsg}${causePart}`.trim();
   const upstreamReason = sanitizeUpstreamMessage(rawMsg);
   const lower = rawMsg.toLowerCase();
 
@@ -198,6 +215,67 @@ export function classifyGeminiError(err: unknown): GeminiServiceError {
     "Unable to reach AI service right now. Please try again shortly.",
     { upstreamStatus, upstreamReason },
   );
+}
+
+export function isRetryableGeminiError(err: unknown): boolean {
+  const classified = classifyGeminiError(err);
+  if (classified.code !== "AI_UPSTREAM_ERROR" && classified.code !== "AI_TIMEOUT") {
+    return false;
+  }
+
+  const status = classified.upstreamStatus;
+  if (typeof status === "number") {
+    // Only retry transient server/gateway errors; never retry 4xx client errors
+    return status === 500 || status === 502 || status === 503 || status === 504;
+  }
+
+  const reason = (classified.upstreamReason ?? "").toLowerCase();
+  return (
+    reason.includes("unavailable") ||
+    reason.includes("internal") ||
+    reason.includes("overloaded") ||
+    reason.includes("fetch failed") ||
+    reason.includes("econnreset") ||
+    reason.includes("econnrefused") ||
+    reason.includes("etimedout") ||
+    reason.includes("eai_again") ||
+    reason.includes("enotfound") ||
+    reason.includes("socket hang up") ||
+    reason.includes("other side closed") ||
+    reason.includes("und_err") ||
+    reason.includes("timed out") ||
+    reason.includes("network")
+  );
+}
+
+export async function withGeminiRetry<T>(
+  fn: (attempt: number) => Promise<T>,
+  options?: {
+    maxAttempts?: number;
+    baseDelayMs?: number;
+    canRetry?: (err: unknown, attempt: number) => boolean;
+  },
+): Promise<T> {
+  const maxAttempts = options?.maxAttempts ?? 3;
+  const baseDelayMs = options?.baseDelayMs ?? 350;
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn(attempt);
+    } catch (err) {
+      lastError = err;
+      const allowedByCaller = options?.canRetry ? options.canRetry(err, attempt) : true;
+      if (attempt >= maxAttempts || !allowedByCaller || !isRetryableGeminiError(err)) {
+        throw err;
+      }
+      const jitter = Math.floor(Math.random() * 120);
+      const delayMs = baseDelayMs * Math.pow(2, attempt - 1) + jitter;
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+
+  throw lastError;
 }
 
 export async function withTimeout<T>(promise: Promise<T>, timeoutMs = 20_000): Promise<T> {

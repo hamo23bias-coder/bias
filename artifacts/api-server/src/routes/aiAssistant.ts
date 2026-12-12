@@ -10,6 +10,7 @@ import {
   classifyGeminiError,
   createGeminiClient,
   isGeminiConfigured,
+  withGeminiRetry,
   withTimeout,
   type FunctionDeclaration,
 } from "../lib/gemini";
@@ -402,7 +403,10 @@ router.post(
       return;
     }
 
-    const trimmedMessages = budget.trimmedMessages;
+    const trimmedMessages = [...budget.trimmedMessages];
+    while (trimmedMessages.length > 1 && trimmedMessages[0]?.role !== "user") {
+      trimmedMessages.shift();
+    }
 
     // Convert conversation turns to Gemini Content format, attaching optional image only to last user turn
     const contents = trimmedMessages.map((msg, idx) => {
@@ -422,6 +426,14 @@ router.post(
 
       return { role, parts };
     });
+
+    let clientDisconnected = false;
+    const onResClose = () => {
+      if (!res.writableFinished) {
+        clientDisconnected = true;
+      }
+    };
+    res.on("close", onResClose);
 
     try {
       const ai = createGeminiClient();
@@ -446,26 +458,63 @@ router.post(
         res.flushHeaders?.();
 
         let fullText = "";
-        const collectedCalls: Array<{ name?: string; args?: Record<string, unknown> }> = [];
+        let emittedAnyDelta = false;
+        let collectedCalls: Array<{ name?: string; args?: Record<string, unknown> }> = [];
 
-        const stream = await withTimeout(
-          ai.models.generateContentStream({
-            model: GEMINI_MODEL,
-            contents,
-            config: requestConfig,
-          }),
-          22_000,
+        await withGeminiRetry(
+          async () => {
+            fullText = "";
+            collectedCalls = [];
+            const controller = new AbortController();
+            const abortOnDisconnect = () => {
+              if (!res.writableFinished) {
+                controller.abort();
+              }
+            };
+            res.once("close", abortOnDisconnect);
+
+            try {
+              await withTimeout(
+                (async () => {
+                  const stream = await ai.models.generateContentStream({
+                    model: GEMINI_MODEL,
+                    contents,
+                    config: {
+                      ...requestConfig,
+                      abortSignal: controller.signal,
+                    },
+                  });
+
+                  for await (const chunk of stream) {
+                    if (res.writableEnded || clientDisconnected) break;
+                    if (chunk.text) {
+                      emittedAnyDelta = true;
+                      fullText += chunk.text;
+                      writeSseEvent(res, "delta", { text: chunk.text });
+                    }
+                    if (Array.isArray(chunk.functionCalls) && chunk.functionCalls.length > 0) {
+                      collectedCalls.push(...chunk.functionCalls);
+                    }
+                  }
+                })(),
+                24_000,
+              );
+            } catch (streamErr) {
+              controller.abort();
+              throw streamErr;
+            } finally {
+              res.off("close", abortOnDisconnect);
+            }
+          },
+          {
+            maxAttempts: 3,
+            baseDelayMs: 350,
+            canRetry: () => !emittedAnyDelta && !res.writableEnded && !clientDisconnected,
+          },
         );
 
-        for await (const chunk of stream) {
-          if (res.writableEnded) break;
-          if (chunk.text) {
-            fullText += chunk.text;
-            writeSseEvent(res, "delta", { text: chunk.text });
-          }
-          if (Array.isArray(chunk.functionCalls) && chunk.functionCalls.length > 0) {
-            collectedCalls.push(...chunk.functionCalls);
-          }
+        if (res.writableEnded || clientDisconnected) {
+          return;
         }
 
         const { recommendations, leadDraft } = processToolCalls(collectedCalls);
@@ -489,13 +538,17 @@ router.post(
         return;
       }
 
-      const response = await withTimeout(
-        ai.models.generateContent({
-          model: GEMINI_MODEL,
-          contents,
-          config: requestConfig,
-        }),
-        22_000,
+      const response = await withGeminiRetry(
+        () =>
+          withTimeout(
+            ai.models.generateContent({
+              model: GEMINI_MODEL,
+              contents,
+              config: requestConfig,
+            }),
+            22_000,
+          ),
+        { maxAttempts: 3, baseDelayMs: 350 },
       );
 
       const { recommendations, leadDraft } = processToolCalls(response.functionCalls);
@@ -550,6 +603,8 @@ router.post(
             }
           : {}),
       });
+    } finally {
+      res.off("close", onResClose);
     }
   },
 );

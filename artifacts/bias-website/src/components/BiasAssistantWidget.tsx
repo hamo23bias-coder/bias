@@ -208,9 +208,11 @@ export function BiasAssistantWidget() {
     }
   };
 
+  const isAssistantOffline = status !== null && !status.available;
+
   const sendMessage = async (overrideText?: string) => {
     const trimmed = (overrideText ?? input).trim();
-    if (!trimmed || isStreaming) return;
+    if (!trimmed || isStreaming || isAssistantOffline) return;
 
     setUploadError('');
     setLeadSubmitError('');
@@ -917,7 +919,7 @@ export function BiasAssistantWidget() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                disabled={isStreaming}
+                disabled={isStreaming || isAssistantOffline}
                 title={isAr ? 'إرفاق لقطة شاشة أو تصميم لتحليله' : 'Attach screenshot or mockup'}
                 aria-label={isAr ? 'إرفاق صورة' : 'Attach image'}
                 className="p-2.5 rounded-xl border border-white/15 text-slate-300 hover:text-white hover:bg-white/5 disabled:opacity-50 cursor-pointer shrink-0"
@@ -929,19 +931,23 @@ export function BiasAssistantWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                disabled={isStreaming}
+                disabled={isStreaming || isAssistantOffline}
                 maxLength={1500}
                 placeholder={
-                  isAr
-                    ? 'اكتب سؤالك أو صف مشروعك...'
-                    : 'Ask anything or describe your project...'
+                  isAssistantOffline
+                    ? isAr
+                      ? 'المستشار الذكي غير متاح مؤقتاً — استخدم الأزرار أعلاه'
+                      : 'AI Advisor unavailable — use options above'
+                    : isAr
+                      ? 'اكتب سؤالك أو صف مشروعك...'
+                      : 'Ask anything or describe your project...'
                 }
-                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-white placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-white/35"
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-white placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-white/35 disabled:opacity-60"
               />
 
               <button
                 type="submit"
-                disabled={isStreaming || !input.trim()}
+                disabled={isStreaming || isAssistantOffline || !input.trim()}
                 aria-label={isAr ? 'إرسال' : 'Send'}
                 className="p-2.5 rounded-xl font-bold disabled:opacity-45 cursor-pointer shrink-0"
                 style={{

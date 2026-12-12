@@ -15,8 +15,24 @@ app.set("trust proxy", 1);
 app.use("/api", securityHeaders);
 
 app.use(
+  "/api",
   pinoHttp({
     logger,
+    customLogLevel(_req, res, err) {
+      if (err || res.statusCode >= 500) {
+        return res.statusCode === 503 && !err ? "warn" : "error";
+      }
+      if (res.statusCode >= 400) {
+        return "warn";
+      }
+      return "info";
+    },
+    customErrorMessage(_req, res, err) {
+      if (res.statusCode === 503 && !err) {
+        return "service temporarily unavailable";
+      }
+      return err ? `request failed: ${err.message}` : "request failed";
+    },
     serializers: {
       req(req) {
         return {

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "PORT=3000 ./scripts/node_modules/.bin/tsx artifacts/api-server/src/dev-aistudio.ts",
     "start": "NODE_ENV=production PORT=${PORT:-3000} ./scripts/node_modules/.bin/tsx artifacts/api-server/src/dev-aistudio.ts",
-    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
+    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*|bun/*) ;; *) echo \"Use pnpm or bun instead\" >&2; exit 1 ;; esac'",
     "build": "tsc --build && corepack pnpm --filter @workspace/api-server --filter @workspace/bias-website --filter scripts run typecheck && corepack pnpm --filter @workspace/api-server --filter @workspace/bias-website run build",
     "typecheck:libs": "tsc --build",
     "typecheck": "tsc --build && corepack pnpm --filter @workspace/api-server --filter @workspace/bias-website --filter scripts run typecheck"

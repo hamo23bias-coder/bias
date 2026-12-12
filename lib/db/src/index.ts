@@ -6,6 +6,7 @@ import { createMockDb } from "./mockDb";
 const { Pool } = pg;
 
 const isProduction = process.env.NODE_ENV === "production";
+const isVercel = process.env.VERCEL === "1" || Boolean(process.env.VERCEL_ENV);
 const dbUrl = process.env.SUPABASE_DATABASE_URL?.trim() || process.env.DATABASE_URL?.trim();
 const poolConfig = dbUrl
   ? {
@@ -19,10 +20,10 @@ const poolConfig = dbUrl
 let pool: pg.Pool | null = null;
 let db: NodePgDatabase<typeof schema>;
 
-if (isProduction) {
+if (isProduction && isVercel) {
   if (!poolConfig) {
     throw new Error(
-      "Database connection string is required when NODE_ENV=production. Set SUPABASE_DATABASE_URL or DATABASE_URL.",
+      "Database connection string is required on Vercel when NODE_ENV=production. Set SUPABASE_DATABASE_URL or DATABASE_URL.",
     );
   }
   pool = new Pool(poolConfig);
@@ -32,11 +33,15 @@ if (isProduction) {
     pool = new Pool(poolConfig);
     db = drizzle(pool, { schema });
   } catch (err) {
-    console.warn("[Dev] Database connection failed — using in-memory store", err);
+    console.warn("[Server] Database connection failed — using in-memory store", err);
     db = createMockDb() as unknown as NodePgDatabase<typeof schema>;
   }
 } else {
-  console.warn("[Dev] DATABASE_URL not set — using in-memory store");
+  console.warn(
+    isProduction
+      ? "[CloudRun] DATABASE_URL not set — using ephemeral in-memory store"
+      : "[Dev] DATABASE_URL not set — using in-memory store",
+  );
   db = createMockDb() as unknown as NodePgDatabase<typeof schema>;
 }
 

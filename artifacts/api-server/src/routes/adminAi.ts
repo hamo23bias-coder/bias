@@ -12,6 +12,7 @@ import {
   createGeminiClient,
   getGeminiKeyDiagnostic,
   isGeminiConfigured,
+  withGeminiRetry,
   withTimeout,
 } from "../lib/gemini";
 import {
@@ -277,13 +278,15 @@ router.post(
       });
 
       const ai = createGeminiClient();
-      const response = await withTimeout(
-        ai.models.generateContent({
-          model: GEMINI_MODEL,
-          contents: [
-            "حلّل بيانات الأداء والعملاء المحتملين التالية لمنصة Bias.tech وأقسامها (Bias Development وBias AI Studio وBias Marketing) وأنتج تقريراً تنفيذياً دقيقاً باللغة العربية.",
-            boundedBi.boundedDatasetJson,
-          ].join("\n\n"),
+      const response = await withGeminiRetry(
+        () =>
+          withTimeout(
+            ai.models.generateContent({
+              model: GEMINI_MODEL,
+              contents: [
+                "حلّل بيانات الأداء والعملاء المحتملين التالية لمنصة Bias.tech وأقسامها (Bias Development وBias AI Studio وBias Marketing) وأنتج تقريراً تنفيذياً دقيقاً باللغة العربية.",
+                boundedBi.boundedDatasetJson,
+              ].join("\n\n"),
           config: {
             systemInstruction,
             thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
@@ -356,7 +359,9 @@ router.post(
             },
           },
         }),
-        24_000,
+            24_000,
+          ),
+        { maxAttempts: 3, baseDelayMs: 350 },
       );
 
       const rawText = response.text?.trim();

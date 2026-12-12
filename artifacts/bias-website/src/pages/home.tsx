@@ -356,6 +356,131 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── BIAS MARKETING DIVISION HIGHLIGHT ── */}
+      <section
+        className="b-section"
+        style={{
+          background: '#171717',
+          borderTop: '1px solid rgba(255,107,53,0.28)',
+          borderBottom: '1px solid rgba(255,107,53,0.28)',
+        }}
+      >
+        <div className="b-container">
+          <div
+            style={{
+              background: '#292929',
+              border: '1px solid rgba(255,107,53,0.35)',
+              borderRadius: 20,
+              padding: 'clamp(1.75rem, 4vw, 3rem)',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '2rem',
+              alignItems: 'center',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  fontSize: '0.78rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  color: '#FF6B35',
+                  marginBottom: '0.7rem',
+                }}
+              >
+                BIAS / MARKETING
+              </div>
+              <h2
+                style={{
+                  fontSize: 'clamp(1.55rem, 3vw, 2.35rem)',
+                  fontWeight: 900,
+                  color: '#F5F5F5',
+                  lineHeight: 1.2,
+                  marginBottom: '0.9rem',
+                }}
+              >
+                {lang === 'ar'
+                  ? 'قسم التسويق الرقمي المتكامل — من الاستراتيجية إلى الأتمتة بالذكاء الاصطناعي'
+                  : 'Digital Marketing Division — From Brand Strategy to AI Growth Automation'}
+              </h2>
+              <p style={{ color: '#D4D4D4', fontSize: '0.95rem', lineHeight: 1.85, maxWidth: 560 }}>
+                {lang === 'ar'
+                  ? '12 خدمة تسويقية متخصصة تشمل إدارة التواصل الاجتماعي، الإعلانات الممولة، SEO، صناعة المحتوى، الفيديو والبودكاست، التحليلات، وربط الحملات بمساعدات Bias الذكية.'
+                  : '12 specialized marketing services spanning social media, paid acquisition, SEO, content & video production, podcasts, analytics, and AI workflow automation.'}
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
+                {(lang === 'ar'
+                  ? ['استراتيجية التسويق', 'الإعلانات الممولة', 'تحسين محركات البحث', 'التسويق بالـ AI والأتمتة']
+                  : ['Marketing Strategy', 'Paid Advertising', 'SEO & Search', 'AI Marketing Automation']
+                ).map((item, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      background: '#171717',
+                      border: '1px solid rgba(245,245,245,0.1)',
+                      borderRadius: 10,
+                      padding: '0.7rem 0.9rem',
+                      fontSize: '0.82rem',
+                      fontWeight: 700,
+                      color: '#F5F5F5',
+                    }}
+                  >
+                    <span style={{ color: '#FF6B35', marginInlineEnd: '0.4rem' }}>0{idx + 1}.</span>
+                    {item}
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.4rem' }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate('/marketing');
+                    window.scrollTo({ top: 0 });
+                  }}
+                  style={{
+                    backgroundColor: '#FF6B35',
+                    color: '#171717',
+                    fontWeight: 800,
+                    fontSize: '0.9rem',
+                    padding: '0.8rem 1.5rem',
+                    borderRadius: 10,
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  {lang === 'ar' ? 'استكشف Bias Marketing' : 'Explore Bias Marketing'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate('/marketing/ai-marketing-automation');
+                    window.scrollTo({ top: 0 });
+                  }}
+                  style={{
+                    backgroundColor: 'transparent',
+                    color: '#F5F5F5',
+                    fontWeight: 700,
+                    fontSize: '0.88rem',
+                    padding: '0.8rem 1.3rem',
+                    borderRadius: 10,
+                    border: '1px solid rgba(245,245,245,0.22)',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  {lang === 'ar' ? 'أتمتة التسويق بالـ AI' : 'AI Marketing Track'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA ── */}
       <section className="b-section" style={{ background: 'var(--navy-900)', textAlign: 'center' }}>
         <div className="b-container">

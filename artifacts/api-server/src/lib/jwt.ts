@@ -6,11 +6,12 @@ const JWT_EXPIRES_IN = "7d";
 export function resolveJwtSecret(): string {
   const envSecret = process.env.JWT_SECRET?.trim();
   const isProduction = process.env.NODE_ENV === "production";
+  const isVercel = process.env.VERCEL === "1" || Boolean(process.env.VERCEL_ENV);
 
-  if (isProduction) {
+  if (isProduction && isVercel) {
     if (!envSecret) {
       throw new Error(
-        "JWT_SECRET environment variable is required when NODE_ENV=production.",
+        "JWT_SECRET environment variable is required on Vercel when NODE_ENV=production.",
       );
     }
     return envSecret;

@@ -148,9 +148,31 @@ export default function Work() {
             <h3 style={{ fontSize: 'clamp(1.5rem,3vw,2rem)', fontWeight: 900, color: 'var(--text-bright)', marginBottom: '1.2rem', letterSpacing: '-0.03em' }}>
               {isAr ? 'مشروعكم القادم هنا' : 'Your Next Project Starts Here'}
             </h3>
-            <button className="b-btn-main" onClick={() => navigate('/start-project')}>
-              {t('nav_cta')}
-            </button>
+            <div style={{ display: 'flex', gap: '0.9rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button className="b-btn-main" onClick={() => navigate('/start-project')}>
+                {t('nav_cta')}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  navigate('/marketing');
+                  window.scrollTo({ top: 0 });
+                }}
+                style={{
+                  backgroundColor: '#171717',
+                  color: '#FF6B35',
+                  border: '1px solid rgba(255, 107, 53, 0.45)',
+                  borderRadius: 'var(--radius-old-md)',
+                  padding: '0.85rem 1.7rem',
+                  fontSize: '0.88rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                }}
+              >
+                {isAr ? 'استكشف قسم التسويق (Bias Marketing)' : 'Explore Bias Marketing'}
+              </button>
+            </div>
           </div>
         </div>
       </section>

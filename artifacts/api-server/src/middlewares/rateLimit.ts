@@ -57,3 +57,24 @@ export const pageviewRateLimiter = createRateLimiter({
   limit: 60,
   message: "Too many requests. Please try again later.",
 });
+
+// Protect Gemini API quota from spam or automated flooding on public assistant
+export const aiAssistantRateLimiter = createRateLimiter({
+  windowMs: 60 * 1000, // 1 minute
+  limit: 15,
+  message: "Too many AI assistant requests. Please wait a moment before sending another message.",
+});
+
+// Per-IP daily request ceiling on public assistant to protect Free Tier RPD
+export const aiAssistantDailyLimiter = createRateLimiter({
+  windowMs: 24 * 60 * 60 * 1000, // 24 hours
+  limit: 40,
+  message: "Daily AI assistant request limit reached for this device. Please try again tomorrow or contact our team directly.",
+});
+
+// Protect on-demand admin BI insights endpoint
+export const adminAiRateLimiter = createRateLimiter({
+  windowMs: 5 * 60 * 1000, // 5 minutes
+  limit: 10,
+  message: "Too many AI insights analyses requested. Please wait a few minutes.",
+});

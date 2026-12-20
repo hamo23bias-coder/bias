@@ -1,39 +1,65 @@
 import { Router, type IRouter } from "express";
 import { db, projectRequestsTable } from "@workspace/db";
-import { SubmitProjectRequestBody, SubmitProjectRequestResponse } from "@workspace/api-zod";
+import { z, SubmitProjectRequestBody, SubmitProjectRequestResponse } from "@workspace/api-zod";
 import { sendProjectRequestConfirmation, notifyAdminNewLead } from "../lib/email";
 import { projectRequestRateLimiter } from "../middlewares/rateLimit";
+import { validateRequest, getValidated } from "../middlewares/validate";
 
 const router: IRouter = Router();
 
-router.post("/project-requests", projectRequestRateLimiter, async (req, res): Promise<void> => {
-  const parsed = SubmitProjectRequestBody.safeParse(req.body);
-  if (!parsed.success) {
-    req.log.warn({ errors: parsed.error.message }, "Invalid project request body");
-    res.status(400).json({ error: parsed.error.message });
-    return;
+const EMAIL_AWAIT_TIMEOUT_MS = 6_000;
+
+type SubmitProjectRequestInput = z.infer<typeof SubmitProjectRequestBody>;
+
+async function dispatchProjectEmails(
+  leadId: number,
+  name: string,
+  email: string,
+  projectType: string,
+): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      Promise.allSettled([
+        sendProjectRequestConfirmation(email, name, projectType),
+        notifyAdminNewLead(leadId, name, email, projectType),
+      ]),
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, EMAIL_AWAIT_TIMEOUT_MS);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
   }
+}
 
-  const [record] = await db
-    .insert(projectRequestsTable)
-    .values({
-      name: parsed.data.name,
-      email: parsed.data.email,
-      projectType: parsed.data.projectType,
-      industry: parsed.data.industry,
-      budget: parsed.data.budget ?? null,
-      goal: parsed.data.goal,
-      phone: parsed.data.phone ?? null,
-    })
-    .returning();
+router.post(
+  "/project-requests",
+  projectRequestRateLimiter,
+  validateRequest({ body: SubmitProjectRequestBody }),
+  async (req, res): Promise<void> => {
+    const { body } = getValidated<SubmitProjectRequestInput>(res);
 
-  req.log.info({ id: record.id, email: record.email }, "Project request submitted");
+    const [record] = await db
+      .insert(projectRequestsTable)
+      .values({
+        name: body.name,
+        email: body.email,
+        projectType: body.projectType,
+        industry: body.industry,
+        budget: body.budget ?? null,
+        goal: body.goal,
+        phone: body.phone ?? null,
+      })
+      .returning();
 
-  // Fire-and-forget emails
-  void sendProjectRequestConfirmation(record.email, record.name, record.projectType);
-  void notifyAdminNewLead(record.id, record.name, record.email, record.projectType);
+    req.log.info({ id: record.id, projectType: record.projectType }, "Project request submitted");
 
-  res.status(201).json(SubmitProjectRequestResponse.parse(record));
-});
+    // Await emails (bounded by timeout) so serverless runtimes do not freeze before delivery
+    await dispatchProjectEmails(record.id, record.name, record.email, record.projectType);
+
+    res.status(201).json(SubmitProjectRequestResponse.parse(record));
+  },
+);
 
 export default router;

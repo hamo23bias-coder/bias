@@ -1,17 +1,31 @@
 import { randomBytes } from "node:crypto";
+import type { CookieOptions } from "express";
 import jwt from "jsonwebtoken";
 
-const JWT_EXPIRES_IN = "7d";
+const JWT_EXPIRES_IN = "24h";
+const SESSION_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+export const ADMIN_COOKIE_NAME = "bias_admin_session";
+
+export function getAdminCookieOptions(): CookieOptions {
+  const isProduction = process.env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: "strict",
+    path: "/api",
+    maxAge: SESSION_MAX_AGE_MS,
+  };
+}
 
 export function resolveJwtSecret(): string {
   const envSecret = process.env.JWT_SECRET?.trim();
   const isProduction = process.env.NODE_ENV === "production";
-  const isVercel = process.env.VERCEL === "1" || Boolean(process.env.VERCEL_ENV);
 
-  if (isProduction && isVercel) {
+  if (isProduction) {
     if (!envSecret) {
       throw new Error(
-        "JWT_SECRET environment variable is required on Vercel when NODE_ENV=production.",
+        "JWT_SECRET environment variable is required when NODE_ENV=production.",
       );
     }
     return envSecret;

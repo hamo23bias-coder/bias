@@ -60,6 +60,33 @@ router.post(
     }
 
     const keyHash = hashKey(apiKey);
+    const openAiApiKey = process.env.OPENAI_API_KEY?.trim();
+
+    // In demo mode (no OPENAI_API_KEY), verify key status without consuming usage quota
+    if (!openAiApiKey) {
+      const [existingKey] = await db
+        .select({
+          active: apiKeysTable.active,
+          usageCount: apiKeysTable.usageCount,
+          usageLimit: apiKeysTable.usageLimit,
+        })
+        .from(apiKeysTable)
+        .where(eq(apiKeysTable.keyHash, keyHash));
+
+      if (!existingKey || !existingKey.active) {
+        res.status(401).json({ error: "Invalid or inactive API key" });
+        return;
+      }
+
+      logger.warn("OPENAI_API_KEY not configured, returning mock response without charging usage");
+      res.json({
+        reply: `[Demo mode — OPENAI_API_KEY not set] You said: "${message}"`,
+        model: selectedModel,
+        usageCount: existingKey.usageCount,
+        usageLimit: existingKey.usageLimit,
+      });
+      return;
+    }
 
     // Atomically verify active key + reserve 1 usage slot under usageLimit
     const [reserved] = await db
@@ -98,60 +125,53 @@ router.post(
       return;
     }
 
-    const openAiApiKey = process.env.OPENAI_API_KEY?.trim();
     let reply = "";
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), AI_REQUEST_TIMEOUT_MS);
 
-    if (openAiApiKey) {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), AI_REQUEST_TIMEOUT_MS);
+    try {
+      const response = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${openAiApiKey}`,
+          "Content-Type": "application/json",
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          model: selectedModel,
+          messages: [
+            ...(systemPrompt ? [{ role: "system", content: systemPrompt }] : []),
+            { role: "user", content: message },
+          ],
+        }),
+      });
 
-      try {
-        const response = await fetch("https://api.openai.com/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${openAiApiKey}`,
-            "Content-Type": "application/json",
-          },
-          signal: controller.signal,
-          body: JSON.stringify({
-            model: selectedModel,
-            messages: [
-              ...(systemPrompt ? [{ role: "system", content: systemPrompt }] : []),
-              { role: "user", content: message },
-            ],
-          }),
-        });
-
-        if (!response.ok) {
-          await refundUsageSlot(reserved.id);
-          logger.error({ status: response.status }, "OpenAI API error");
-          res.status(502).json({ error: "AI service error" });
-          return;
-        }
-
-        const data = (await response.json()) as {
-          choices?: { message?: { content?: string } }[];
-        };
-        reply = data?.choices?.[0]?.message?.content ?? "";
-      } catch (err) {
+      if (!response.ok) {
         await refundUsageSlot(reserved.id);
-        const isTimeout = err instanceof Error && err.name === "AbortError";
-        logger.error(
-          { errName: err instanceof Error ? err.name : typeof err, isTimeout },
-          "OpenAI request failed",
-        );
-        if (isTimeout) {
-          res.status(504).json({ error: "AI service timed out" });
-          return;
-        }
-        res.status(502).json({ error: "AI service unavailable" });
+        logger.error({ status: response.status }, "OpenAI API error");
+        res.status(502).json({ error: "AI service error" });
         return;
-      } finally {
-        clearTimeout(timeoutId);
       }
-    } else {
-      reply = `[Demo mode — OPENAI_API_KEY not set] You said: "${message}"`;
-      logger.warn("OPENAI_API_KEY not configured, returning mock response");
+
+      const data = (await response.json()) as {
+        choices?: { message?: { content?: string } }[];
+      };
+      reply = data?.choices?.[0]?.message?.content ?? "";
+    } catch (err) {
+      await refundUsageSlot(reserved.id);
+      const isTimeout = err instanceof Error && err.name === "AbortError";
+      logger.error(
+        { errName: err instanceof Error ? err.name : typeof err, isTimeout },
+        "OpenAI request failed",
+      );
+      if (isTimeout) {
+        res.status(504).json({ error: "AI service timed out" });
+        return;
+      }
+      res.status(502).json({ error: "AI service unavailable" });
+      return;
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     res.json({

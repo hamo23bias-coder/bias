@@ -116,7 +116,7 @@ export function MarketingLayout({
               aria-label="Bias Marketing Home"
             >
               <img
-                src={`${import.meta.env.BASE_URL}logo-b.png`}
+                src={`${import.meta.env.BASE_URL}logo-b.webp`}
                 alt=""
                 style={{ width: 30, height: 30, objectFit: 'contain', marginInlineEnd: '-6px' }}
               />
@@ -243,7 +243,7 @@ export function MarketingLayout({
             <div>
               <div className="bm-brand" style={{ marginBottom: '1rem' }}>
                 <img
-                  src={`${import.meta.env.BASE_URL}logo-b.png`}
+                  src={`${import.meta.env.BASE_URL}logo-b.webp`}
                   alt=""
                   style={{ width: 28, height: 28, objectFit: 'contain', marginInlineEnd: '-5px' }}
                 />

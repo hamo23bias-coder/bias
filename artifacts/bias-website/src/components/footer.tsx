@@ -11,7 +11,7 @@ export function Footer() {
       <div className="b-footer-inner">
         <div>
           <div className="b-footer-logo">
-            <img src={`${import.meta.env.BASE_URL}logo-b.png`} alt="Bias" className="b-logo-img" style={{ marginInlineEnd: '-8px' }} />
+            <img src={`${import.meta.env.BASE_URL}logo-b.webp`} alt="Bias" width={36} height={36} loading="lazy" className="b-logo-img" style={{ marginInlineEnd: '-8px' }} />
             <span>ias</span>
           </div>
           <p className="b-footer-desc">{t('footer_desc')}</p>

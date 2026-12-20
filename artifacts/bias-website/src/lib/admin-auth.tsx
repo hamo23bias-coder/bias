@@ -1,7 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 
-const TOKEN_KEY = 'bias_admin_token';
-
 export interface AdminUser {
   id: number;
   email: string;
@@ -11,40 +9,57 @@ export interface AdminUser {
 
 interface AuthCtx {
   user: AdminUser | null;
-  token: string | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthCtx | null>(null);
 
+function getApiBase(): string {
+  return (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
+}
+
 export function AdminAuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY));
   const [user, setUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const logout = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
-    setToken(null);
-    setUser(null);
+  const logout = useCallback(async () => {
+    try {
+      await fetch(`${getApiBase()}/api/auth/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+    } catch {
+      // Clear local auth state even if network request fails
+    } finally {
+      setUser(null);
+    }
   }, []);
 
-  // Verify token on mount
+  // Verify HttpOnly session cookie on mount (zero tokens stored in localStorage)
   useEffect(() => {
-    if (!token) { setLoading(false); return; }
-    const base = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
-    fetch(`${base}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(data => setUser(data?.user ?? data))
-      .catch(() => logout())
-      .finally(() => setLoading(false));
-  }, [token, logout]);
+    let active = true;
+    fetch(`${getApiBase()}/api/auth/me`, { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        if (active) setUser(data?.user ?? data);
+      })
+      .catch(() => {
+        if (active) setUser(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const login = useCallback(async (email: string, password: string) => {
-    const base = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
-    const r = await fetch(`${base}/api/auth/login`, {
+    const r = await fetch(`${getApiBase()}/api/auth/login`, {
       method: 'POST',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
     });
@@ -54,15 +69,17 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     }
     const data = await r.json();
     const adminUser = data.user ?? data.admin ?? null;
-    if (!data?.token || !adminUser) {
+    if (!adminUser) {
       throw new Error('استجابة تسجيل الدخول غير صالحة');
     }
-    localStorage.setItem(TOKEN_KEY, data.token);
-    setToken(data.token);
     setUser(adminUser);
   }, []);
 
-  return <AuthContext.Provider value={{ user, token, loading, login, logout }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user, loading, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAdminAuth() {

@@ -1,7 +1,12 @@
-import { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import { useI18n } from '@/lib/i18n';
 import { useLocation } from 'wouter';
+import {
+  AnimatedCounter,
+  EASE_PREMIUM,
+  SpotlightCard,
+} from '@/components/motion/MotionPrimitives';
 
 const aiCapabilities = [
   {
@@ -66,28 +71,31 @@ export default function AiStudio() {
   const [, navigate] = useLocation();
   const isAr = lang === 'ar';
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll('.b-reveal').forEach(el => obs.observe(el));
-    return () => obs.disconnect();
-  }, []);
-
   return (
     <Layout>
       {/* Hero */}
       <section className="b-section" style={{ background: 'var(--navy-900)', paddingTop: '10rem', minHeight: '60vh', display: 'flex', alignItems: 'center' }}>
         <div className="b-container">
-          <div className="b-sec-eyebrow">{t('ai_eyebrow')}</div>
-          <h1 className="b-sec-title" style={{ fontSize: 'clamp(2rem,4vw,3.5rem)' }}>
-            <span className="b-grad-text">{t('ai_title')}</span>
-          </h1>
-          <p className="b-sec-subtitle" style={{ maxWidth: 620 }}>{t('ai_subtitle')}</p>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: EASE_PREMIUM }}
+          >
+            <div className="b-sec-eyebrow">{t('ai_eyebrow')}</div>
+            <h1 className="b-sec-title" style={{ fontSize: 'clamp(2rem,4vw,3.5rem)' }}>
+              <span className="b-grad-text">{t('ai_title')}</span>
+            </h1>
+            <p className="b-sec-subtitle" style={{ maxWidth: 620 }}>{t('ai_subtitle')}</p>
+          </motion.div>
 
           {/* Big AI hero card */}
-          <div className="b-ai-hero-card b-reveal" style={{ marginTop: '3rem' }}>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: EASE_PREMIUM }}
+            style={{ marginTop: '3rem' }}
+          >
+            <SpotlightCard className="b-ai-hero-card" spotlightColor="rgba(0, 210, 255, 0.16)" maxTilt={2}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
               <div style={{ width: 64, height: 64, background: 'var(--glow-blue)', border: '1px solid rgba(56,102,255,0.2)', borderRadius: 'var(--radius-old-lg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <svg viewBox="0 0 24 24" style={{ width: 32, height: 32, stroke: 'var(--neon-cyan)', strokeWidth: 1.5, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' }}>
@@ -117,7 +125,8 @@ export default function AiStudio() {
                 </div>
               ))}
             </div>
-          </div>
+            </SpotlightCard>
+          </motion.div>
         </div>
       </section>
 
@@ -128,16 +137,30 @@ export default function AiStudio() {
           <h2 className="b-sec-title">{isAr ? 'ما نبنيه لكم' : 'What We Build for You'}</h2>
           <div className="b-svc-grid">
             {aiCapabilities.map((cap, i) => (
-              <div key={i} className={`b-svc-card b-reveal b-reveal-d${i % 3}`}>
-                <div className="b-svc-num">{cap.num}</div>
-                <div className="b-svc-icon">{cap.icon}</div>
-                <div className="b-svc-name">{isAr ? cap.name_ar : cap.name_en}</div>
-                <div className="b-svc-tools">{isAr ? cap.desc_ar : cap.desc_en}</div>
-                <div className="b-svc-bar-track">
-                  <div className="b-svc-bar-fill" style={{ width: `${cap.pct * 100}%` }} />
-                </div>
-                <div className="b-svc-pct">{isAr ? cap.pct_ar : cap.pct_en}</div>
-              </div>
+              <motion.div
+                key={cap.num}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: i * 0.08, ease: EASE_PREMIUM }}
+              >
+                <SpotlightCard className="b-svc-card" spotlightColor="rgba(0, 210, 255, 0.18)" maxTilt={4}>
+                  <div className="b-svc-num">{cap.num}</div>
+                  <div className="b-svc-icon">{cap.icon}</div>
+                  <div className="b-svc-name">{isAr ? cap.name_ar : cap.name_en}</div>
+                  <div className="b-svc-tools">{isAr ? cap.desc_ar : cap.desc_en}</div>
+                  <div className="b-svc-bar-track">
+                    <motion.div
+                      className="b-svc-bar-fill"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${cap.pct * 100}%` }}
+                      viewport={{ once: true, amount: 0.35 }}
+                      transition={{ duration: 0.85, delay: 0.15, ease: EASE_PREMIUM }}
+                    />
+                  </div>
+                  <div className="b-svc-pct">{isAr ? cap.pct_ar : cap.pct_en}</div>
+                </SpotlightCard>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -150,15 +173,25 @@ export default function AiStudio() {
           <h2 className="b-sec-title b-grad-text">{isAr ? 'أرقام تتكلم' : 'Numbers That Speak'}</h2>
           <div className="b-trust-grid">
             {[
-              { num: '94.7', suffix: '%', label: isAr ? 'أعلى دقة نموذج' : 'Top Model Accuracy' },
-              { num: '20+', suffix: '', label: isAr ? 'نموذج AI مُطوَّر' : 'AI Models Built' },
-              { num: '5', suffix: '+', label: isAr ? 'لغة مدعومة' : 'Languages Supported' },
-              { num: '100%', suffix: '', label: isAr ? 'مشاريع مُسلَّمة في وقتها' : 'On-Time Delivery' },
+              { num: 94.7, decimals: 1, suffix: '%', label: isAr ? 'أعلى دقة نموذج' : 'Top Model Accuracy' },
+              { num: 20, decimals: 0, suffix: '+', label: isAr ? 'نموذج AI مُطوَّر' : 'AI Models Built' },
+              { num: 5, decimals: 0, suffix: '+', label: isAr ? 'لغة مدعومة' : 'Languages Supported' },
+              { num: 100, decimals: 0, suffix: '%', label: isAr ? 'مشاريع مُسلَّمة في وقتها' : 'On-Time Delivery' },
             ].map((item, i) => (
-              <div key={i} className={`b-trust-item b-reveal b-reveal-d${i}`}>
-                <div className="b-trust-num">{item.num}<span>{item.suffix}</span></div>
+              <motion.div
+                key={i}
+                className="b-trust-item"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.5, delay: i * 0.08, ease: EASE_PREMIUM }}
+              >
+                <div className="b-trust-num">
+                  <AnimatedCounter value={item.num} decimals={item.decimals} duration={1.3} />
+                  <span>{item.suffix}</span>
+                </div>
                 <div className="b-trust-label">{item.label}</div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

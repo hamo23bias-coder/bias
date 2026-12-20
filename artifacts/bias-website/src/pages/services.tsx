@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import { useI18n } from '@/lib/i18n';
 import { useLocation } from 'wouter';
+import { EASE_PREMIUM, SpotlightCard } from '@/components/motion/MotionPrimitives';
 
 const allServices = [
   {
@@ -85,40 +86,53 @@ export default function Services() {
   const { t, lang } = useI18n();
   const [, navigate] = useLocation();
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll('.b-reveal').forEach(el => obs.observe(el));
-    return () => obs.disconnect();
-  }, []);
-
   return (
     <Layout>
       <section className="b-section" style={{ background: 'var(--navy-800)', paddingTop: '10rem' }}>
         <div className="b-container">
-          <div className="b-sec-eyebrow">{t('svc_eyebrow')}</div>
-          <h2 className="b-sec-title b-grad-text">{t('svc_title')}</h2>
-          <p className="b-sec-subtitle">{t('svc_subtitle')}</p>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: EASE_PREMIUM }}
+          >
+            <div className="b-sec-eyebrow">{t('svc_eyebrow')}</div>
+            <h2 className="b-sec-title b-grad-text">{t('svc_title')}</h2>
+            <p className="b-sec-subtitle">{t('svc_subtitle')}</p>
+          </motion.div>
 
           <div className="b-svc-grid">
             {allServices.map((svc, i) => (
-              <div key={i} className={`b-svc-card b-reveal b-reveal-d${i % 3}`}>
-                <div className="b-svc-num">{svc.num}</div>
-                <div className="b-svc-icon">{svc.icon}</div>
-                <div className="b-svc-name">{t(svc.nameKey)}</div>
-                <div className="b-svc-tools">{t(svc.toolsKey)}</div>
-                <div className="b-svc-bar-track">
-                  <div className="b-svc-bar-fill" style={{ width: `${svc.pct * 100}%` }} />
-                </div>
-                <div className="b-svc-pct">{t(svc.pctKey)}</div>
-              </div>
+              <motion.div
+                key={svc.num}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.48, delay: (i % 3) * 0.07, ease: EASE_PREMIUM }}
+              >
+                <SpotlightCard className="b-svc-card" spotlightColor="rgba(56, 102, 255, 0.18)" maxTilt={4}>
+                  <div className="b-svc-num">{svc.num}</div>
+                  <div className="b-svc-icon">{svc.icon}</div>
+                  <div className="b-svc-name">{t(svc.nameKey)}</div>
+                  <div className="b-svc-tools">{t(svc.toolsKey)}</div>
+                  <div className="b-svc-bar-track">
+                    <motion.div
+                      className="b-svc-bar-fill"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${svc.pct * 100}%` }}
+                      viewport={{ once: true, amount: 0.35 }}
+                      transition={{ duration: 0.85, delay: 0.12, ease: EASE_PREMIUM }}
+                    />
+                  </div>
+                  <div className="b-svc-pct">{t(svc.pctKey)}</div>
+                </SpotlightCard>
+              </motion.div>
             ))}
           </div>
 
           {/* ── BIAS MARKETING CROSS-DIVISION CALLOUT ── */}
-          <div
+          <SpotlightCard
+            spotlightColor="rgba(255, 107, 53, 0.16)"
+            maxTilt={2}
             style={{
               marginTop: '3.5rem',
               background: '#171717',
@@ -168,7 +182,7 @@ export default function Services() {
             >
               {lang === 'ar' ? 'دخول قسم Bias Marketing' : 'Explore Bias Marketing'}
             </button>
-          </div>
+          </SpotlightCard>
 
           <div style={{ marginTop: '5rem', textAlign: 'center' }}>
             <div className="b-sec-eyebrow" style={{ justifyContent: 'center' }}>

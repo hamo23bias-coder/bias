@@ -2,6 +2,11 @@ import { motion } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import { useI18n } from '@/lib/i18n';
 import { useLocation } from 'wouter';
+import {
+  AnimatedCounter,
+  ParallaxFrame,
+  SpotlightCard,
+} from '@/components/motion/MotionPrimitives';
 
 const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
@@ -17,25 +22,25 @@ const kpiData = [
     icon: (
       <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
     ),
-    value: '50', suffix: '+', labelKey: 'stat_projects' as const, trend: '+12%', trendType: 'up',
+    value: 50, decimals: 0, suffix: '+', labelKey: 'stat_projects' as const, trend: '+12%', trendType: 'up',
   },
   {
     icon: (
       <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     ),
-    value: '35', suffix: '+', labelKey: 'stat_clients' as const, trend: '+8%', trendType: 'up',
+    value: 35, decimals: 0, suffix: '+', labelKey: 'stat_clients' as const, trend: '+8%', trendType: 'up',
   },
   {
     icon: (
       <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
     ),
-    value: '94.7', suffix: '%', labelKey: 'trust_accuracy' as const, trend: '+2.3%', trendType: 'up',
+    value: 94.7, decimals: 1, suffix: '%', labelKey: 'trust_accuracy' as const, trend: '+2.3%', trendType: 'up',
   },
   {
     icon: (
       <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
     ),
-    value: '98', suffix: '%', labelKey: 'stat_satisfaction' as const, trend: 'Stable', trendType: 'neutral',
+    value: 98, decimals: 0, suffix: '%', labelKey: 'stat_satisfaction' as const, trend: 'Stable', trendType: 'neutral',
   },
 ];
 
@@ -166,15 +171,15 @@ export default function Home() {
 
           <div className="b-hero-stats">
             <div className="b-stat-item">
-              <div className="b-stat-n">50<span>+</span></div>
+              <div className="b-stat-n"><AnimatedCounter value={50} duration={1.2} /><span>+</span></div>
               <div className="b-stat-l">{t('stat_projects')}</div>
             </div>
             <div className="b-stat-item">
-              <div className="b-stat-n">35<span>+</span></div>
+              <div className="b-stat-n"><AnimatedCounter value={35} duration={1.25} /><span>+</span></div>
               <div className="b-stat-l">{t('stat_clients')}</div>
             </div>
             <div className="b-stat-item">
-              <div className="b-stat-n">98<span>%</span></div>
+              <div className="b-stat-n"><AnimatedCounter value={98} duration={1.35} /><span>%</span></div>
               <div className="b-stat-l">{t('stat_satisfaction')}</div>
             </div>
           </div>
@@ -186,7 +191,8 @@ export default function Home() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.15, ease: EASE_SMOOTH }}
         >
-          <div className="b-dashboard-wrapper">
+          <ParallaxFrame offset={24}>
+            <div className="b-dashboard-wrapper">
             <img
               src={`${import.meta.env.BASE_URL}dashboard.webp`}
               alt={lang === 'ar' ? 'معاينة لوحة تحليلات بياس' : 'Bias Analytics Dashboard Preview'}
@@ -224,7 +230,8 @@ export default function Home() {
               <div className="b-badge-value">94.7%</div>
               <div className="b-badge-trend">{lang === 'ar' ? 'نموذج AI' : 'Model'}</div>
             </motion.div>
-          </div>
+            </div>
+          </ParallaxFrame>
         </motion.div>
       </section>
 
@@ -244,17 +251,20 @@ export default function Home() {
             {kpiData.map((k, i) => (
               <motion.div
                 key={i}
-                className="b-kpi-card"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease: EASE_SMOOTH }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
               >
-                <div className="b-kpi-icon">{k.icon}</div>
-                <div className="b-kpi-value">{k.value}<span>{k.suffix}</span></div>
-                <div className="b-kpi-label">{t(k.labelKey)}</div>
-                <span className={`b-kpi-trend ${k.trendType}`}>{k.trend}</span>
+                <SpotlightCard className="b-kpi-card" spotlightColor="rgba(0, 210, 255, 0.16)" maxTilt={4}>
+                  <div className="b-kpi-icon">{k.icon}</div>
+                  <div className="b-kpi-value">
+                    <AnimatedCounter value={k.value} decimals={k.decimals} duration={1.3} />
+                    <span>{k.suffix}</span>
+                  </div>
+                  <div className="b-kpi-label">{t(k.labelKey)}</div>
+                  <span className={`b-kpi-trend ${k.trendType}`}>{k.trend}</span>
+                </SpotlightCard>
               </motion.div>
             ))}
           </div>
@@ -271,27 +281,27 @@ export default function Home() {
             {services4.map((svc, i) => (
               <motion.div
                 key={i}
-                className="b-svc-card"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.55, delay: i * 0.08, ease: EASE_SMOOTH }}
-                whileHover={{ y: -5, transition: { duration: 0.22 } }}
               >
-                <div className="b-svc-num">{svc.num}</div>
-                <div className="b-svc-icon">{svc.icon}</div>
-                <div className="b-svc-name">{t(svc.nameKey)}</div>
-                <div className="b-svc-tools">{t(svc.toolsKey)}</div>
-                <div className="b-svc-bar-track">
-                  <motion.div
-                    className="b-svc-bar-fill"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${svc.pct * 100}%` }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.85, delay: 0.15 + i * 0.08, ease: EASE_SMOOTH }}
-                  />
-                </div>
-                <div className="b-svc-pct">{t(svc.pctKey)}</div>
+                <SpotlightCard className="b-svc-card" spotlightColor="rgba(56, 102, 255, 0.18)" maxTilt={4.5}>
+                  <div className="b-svc-num">{svc.num}</div>
+                  <div className="b-svc-icon">{svc.icon}</div>
+                  <div className="b-svc-name">{t(svc.nameKey)}</div>
+                  <div className="b-svc-tools">{t(svc.toolsKey)}</div>
+                  <div className="b-svc-bar-track">
+                    <motion.div
+                      className="b-svc-bar-fill"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${svc.pct * 100}%` }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.85, delay: 0.15 + i * 0.08, ease: EASE_SMOOTH }}
+                    />
+                  </div>
+                  <div className="b-svc-pct">{t(svc.pctKey)}</div>
+                </SpotlightCard>
               </motion.div>
             ))}
           </div>
@@ -378,29 +388,29 @@ export default function Home() {
             {caseStudies.map((c, i) => (
               <motion.div
                 key={i}
-                className="b-case-card"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.55, delay: i * 0.1, ease: EASE_SMOOTH }}
-                whileHover={{ y: -5, transition: { duration: 0.22 } }}
               >
-                <div className="b-case-thumb">
-                  <div className="b-thumb-pattern" />
-                  <div className="b-thumb-glow" />
-                  {c.icon}
-                </div>
-                <div className="b-case-body">
-                  <div className="b-case-tags">
-                    {c.tags.map(tag => <span key={tag} className="b-case-tag">{tag}</span>)}
+                <SpotlightCard className="b-case-card" spotlightColor="rgba(0, 210, 255, 0.15)" maxTilt={4}>
+                  <div className="b-case-thumb">
+                    <div className="b-thumb-pattern" />
+                    <div className="b-thumb-glow" />
+                    {c.icon}
                   </div>
-                  <div className="b-case-name">{t(c.nameKey)}</div>
-                  <div className="b-case-desc">{lang === 'ar' ? c.desc_ar : c.desc_en}</div>
-                  <div className="b-case-footer">
-                    <span className="b-case-link" onClick={() => navigate('/work')}>{t('case_view')}</span>
-                    <span className="b-case-link" onClick={() => navigate('/services')}>{t('case_tech')}</span>
+                  <div className="b-case-body">
+                    <div className="b-case-tags">
+                      {c.tags.map(tag => <span key={tag} className="b-case-tag">{tag}</span>)}
+                    </div>
+                    <div className="b-case-name">{t(c.nameKey)}</div>
+                    <div className="b-case-desc">{lang === 'ar' ? c.desc_ar : c.desc_en}</div>
+                    <div className="b-case-footer">
+                      <span className="b-case-link" onClick={() => navigate('/work')}>{t('case_view')}</span>
+                      <span className="b-case-link" onClick={() => navigate('/services')}>{t('case_tech')}</span>
+                    </div>
                   </div>
-                </div>
+                </SpotlightCard>
               </motion.div>
             ))}
           </div>
@@ -459,10 +469,10 @@ export default function Home() {
           <h2 className="b-sec-title b-grad-text">{t('trust_title')}</h2>
           <div className="b-trust-grid">
             {[
-              { num: '50', suffix: '+', key: 'trust_projects' as const },
-              { num: '35', suffix: '+', key: 'trust_clients' as const },
-              { num: '94.7', suffix: '%', key: 'trust_accuracy' as const },
-              { num: '98', suffix: '%', key: 'trust_satisfaction' as const },
+              { num: 50, decimals: 0, suffix: '+', key: 'trust_projects' as const },
+              { num: 35, decimals: 0, suffix: '+', key: 'trust_clients' as const },
+              { num: 94.7, decimals: 1, suffix: '%', key: 'trust_accuracy' as const },
+              { num: 98, decimals: 0, suffix: '%', key: 'trust_satisfaction' as const },
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -472,7 +482,10 @@ export default function Home() {
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease: EASE_SMOOTH }}
               >
-                <div className="b-trust-num">{item.num}<span>{item.suffix}</span></div>
+                <div className="b-trust-num">
+                  <AnimatedCounter value={item.num} decimals={item.decimals} duration={1.35} />
+                  <span>{item.suffix}</span>
+                </div>
                 <div className="b-trust-label">{t(item.key)}</div>
               </motion.div>
             ))}
@@ -482,33 +495,37 @@ export default function Home() {
 
       {/* ── BIAS MARKETING DIVISION HIGHLIGHT ── */}
       <section
-        className="b-section"
+        className="b-section bm-ambient-stage"
         style={{
           background: '#171717',
           borderTop: '1px solid rgba(255,107,53,0.28)',
           borderBottom: '1px solid rgba(255,107,53,0.28)',
         }}
       >
+        <div className="bm-orb bm-orb--primary" aria-hidden="true" />
+        <div className="bm-orb bm-orb--secondary" aria-hidden="true" />
         <div className="b-container">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: EASE_SMOOTH }}
+          <SpotlightCard
+            spotlightColor="rgba(255, 107, 53, 0.16)"
+            maxTilt={1.8}
             style={{
               background: '#292929',
-              border: '1px solid rgba(255,107,53,0.35)',
+              border: '1px solid rgba(255,107,53,0.38)',
               borderRadius: 20,
               padding: 'clamp(1.75rem, 4vw, 3rem)',
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
               gap: '2rem',
               alignItems: 'center',
+              boxShadow: '0 24px 64px rgba(0,0,0,0.42)',
             }}
           >
             <div>
               <div
                 style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
                   fontSize: '0.78rem',
                   fontWeight: 800,
                   letterSpacing: '0.14em',
@@ -517,7 +534,8 @@ export default function Home() {
                   marginBottom: '0.7rem',
                 }}
               >
-                BIAS / MARKETING
+                <span className="bm-pulse-dot" />
+                <span>BIAS / MARKETING</span>
               </div>
               <h2
                 style={{
@@ -609,7 +627,7 @@ export default function Home() {
                 </motion.button>
               </div>
             </div>
-          </motion.div>
+          </SpotlightCard>
         </div>
       </section>
 

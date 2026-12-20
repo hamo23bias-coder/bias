@@ -1533,6 +1533,21 @@ html[lang="en"] .bm-root {
   gap: 0.65rem;
 }
 
+.bm-header-cta {
+  display: none !important;
+}
+.bm-mobile-menu-trigger {
+  display: inline-flex !important;
+}
+@media (min-width: 768px) {
+  .bm-header-cta {
+    display: inline-flex !important;
+  }
+  .bm-mobile-menu-trigger {
+    display: none !important;
+  }
+}
+
 .bm-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -1743,6 +1758,345 @@ html[lang="en"] .bm-root {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   PREMIUM MOTION, SPOTLIGHT, PARALLAX & TICKER SYSTEM
+   ═══════════════════════════════════════════════════ */
+
+.b-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform-origin: 0% 50%;
+  z-index: 650;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.35);
+}
+
+html[dir="rtl"] .b-scroll-progress {
+  transform-origin: 100% 50%;
+}
+
+/* Cursor-reactive spotlight card */
+.b-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  --spot-color: rgba(0, 210, 255, 0.14);
+  will-change: transform;
+}
+
+.b-spotlight-card > *:not(.b-spotlight-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.b-spotlight-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--spot-opacity);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    var(--spot-color),
+    transparent 62%
+  );
+}
+
+/* Kinetic infinite ticker ribbon */
+@keyframes bTickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes bTickerScrollRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.b-ticker {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding-block: 0.95rem;
+  user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.b-ticker--marketing {
+  background: linear-gradient(90deg, #1b1512 0%, #241914 50%, #1b1512 100%);
+  border-top: 1px solid rgba(255, 107, 53, 0.25);
+  border-bottom: 1px solid rgba(255, 107, 53, 0.25);
+}
+
+.b-ticker--tech {
+  background: rgba(11, 20, 42, 0.85);
+  border-top: 1px solid rgba(56, 102, 255, 0.2);
+  border-bottom: 1px solid rgba(56, 102, 255, 0.2);
+}
+
+.b-ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 2.25rem;
+  animation: bTickerScroll 28s linear infinite;
+  will-change: transform;
+}
+
+html[dir="rtl"] .b-ticker-track {
+  animation-name: bTickerScrollRtl;
+}
+
+.b-ticker:hover .b-ticker-track {
+  animation-play-state: paused;
+}
+
+.b-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.b-ticker--marketing .b-ticker-item {
+  color: #f5f5f5;
+}
+
+.b-ticker--tech .b-ticker-item {
+  color: var(--neon-cyan-light);
+}
+
+.b-ticker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.b-ticker--marketing .b-ticker-dot {
+  background: #ff6b35;
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.8);
+}
+
+.b-ticker--tech .b-ticker-dot {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.75);
+}
+
+/* Marketing ambient studio glow orbs */
+@keyframes bmAmbientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.08);
+    opacity: 0.72;
+  }
+}
+
+.bm-ambient-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.bm-ambient-stage > .bm-container {
+  position: relative;
+  z-index: 2;
+}
+
+.bm-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(88px);
+  pointer-events: none;
+  z-index: 0;
+  animation: bmAmbientFloat 12s ease-in-out infinite;
+}
+
+.bm-orb--primary {
+  width: 440px;
+  height: 440px;
+  top: -140px;
+  inset-inline-end: -120px;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.28) 0%, rgba(255, 107, 53, 0) 70%);
+}
+
+.bm-orb--secondary {
+  width: 360px;
+  height: 360px;
+  bottom: -160px;
+  inset-inline-start: -100px;
+  background: radial-gradient(circle, rgba(255, 159, 90, 0.16) 0%, rgba(255, 107, 53, 0) 72%);
+  animation-delay: -5s;
+}
+
+/* Marketing button sheen & live hover */
+.bm-btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+.bm-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.bm-btn-primary:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+.bm-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(255, 107, 53, 0.32);
+}
+
+.bm-track-pill {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+}
+
+.bm-track-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.bm-service-card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.bm-service-card-hover:hover {
+  border-color: rgba(255, 107, 53, 0.55) !important;
+  box-shadow: 0 18px 42px rgba(23, 23, 23, 0.12);
+}
+
+.bm-showcase-img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bm-showcase-img-wrap:hover .bm-showcase-img {
+  transform: scale(1.045);
+}
+
+/* Home hero ambient pulse glow */
+@keyframes bHeroAura {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate3d(-14px, 16px, 0) scale(1.06);
+  }
+}
+
+.b-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.b-hero::before {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  inset-inline-start: -140px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(56, 102, 255, 0.2) 0%, rgba(0, 210, 255, 0.08) 42%, transparent 72%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+  animation: bHeroAura 11s ease-in-out infinite;
+}
+
+.b-hero::after {
+  content: '';
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  bottom: -140px;
+  inset-inline-end: -120px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.16) 0%, rgba(56, 102, 255, 0.06) 45%, transparent 72%);
+  filter: blur(75px);
+  pointer-events: none;
+  z-index: 0;
+  animation: bHeroAura 13s ease-in-out infinite reverse;
+}
+
+.b-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Marketing pulse badge dot */
+@keyframes bmPulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.65;
+  }
+}
+
+.bm-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #ff6b35;
+  box-shadow: 0 0 12px rgba(255, 107, 53, 0.85);
+  display: inline-block;
+  animation: bmPulseDot 2.1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-ticker-track,
+  .bm-orb,
+  .b-hero::before,
+  .b-hero::after,
+  .bm-pulse-dot {
+    animation: none !important;
+  }
+  .b-spotlight-glow {
+    display: none;
+  }
+  .bm-btn-primary::after {
+    display: none;
   }
 }
 

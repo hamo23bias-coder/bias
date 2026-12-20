@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import { Globe, Menu, X, ArrowUpRight, MessageCircle, PhoneCall } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { MARKETING_CONTACT, MARKETING_SERVICES } from '@/data/marketingData';
+import { ScrollProgressBar } from '@/components/motion/MotionPrimitives';
 
 interface MarketingLayoutProps {
   children: ReactNode;
@@ -101,6 +102,7 @@ export function MarketingLayout({
 
   return (
     <div className="bm-root" dir={isRTL ? 'rtl' : 'ltr'}>
+      <ScrollProgressBar variant="marketing" />
       <header className="bm-header">
         <div className="bm-container">
           <div className="bm-header-inner">
@@ -156,7 +158,7 @@ export function MarketingLayout({
               <button
                 type="button"
                 onClick={handleBookConsultation}
-                className="bm-btn-primary hidden md:inline-flex"
+                className="bm-btn-primary bm-header-cta"
               >
                 {isAr ? 'احجز استشارة' : 'Book Consultation'}
               </button>
@@ -164,7 +166,7 @@ export function MarketingLayout({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="bm-lang-btn md:hidden"
+                className="bm-lang-btn bm-mobile-menu-trigger"
                 aria-expanded={mobileMenuOpen}
                 aria-label={isAr ? 'فتح القائمة' : 'Toggle menu'}
               >

@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import { useI18n } from '@/lib/i18n';
 import { useLocation } from 'wouter';
+import { EASE_PREMIUM, SpotlightCard } from '@/components/motion/MotionPrimitives';
 
 const FALLBACK_PROJECTS = [
   {
@@ -70,78 +72,87 @@ export default function Work() {
 
   const filtered = activeFilter === 'All' ? projects : projects.filter(p => p.category === activeFilter);
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll('.b-reveal').forEach(el => obs.observe(el));
-    return () => obs.disconnect();
-  }, [activeFilter, lang]);
-
   const filterLabel = (cat: string) => isAr ? (CATEGORY_AR[cat] ?? cat) : cat;
 
   return (
     <Layout>
       <section className="b-section" style={{ background: 'var(--navy-900)', paddingTop: '10rem' }}>
         <div className="b-container">
-          <div className="b-sec-eyebrow">{t('work_eyebrow')}</div>
-          <h1 className="b-sec-title"><span className="b-grad-text">{t('work_title')}</span></h1>
-          <p className="b-sec-subtitle">{t('work_subtitle')}</p>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: EASE_PREMIUM }}
+          >
+            <div className="b-sec-eyebrow">{t('work_eyebrow')}</div>
+            <h1 className="b-sec-title"><span className="b-grad-text">{t('work_title')}</span></h1>
+            <p className="b-sec-subtitle">{t('work_subtitle')}</p>
+          </motion.div>
 
           {/* Filter bar */}
           <div className="b-filter-bar">
             {CATEGORIES.map(cat => (
-              <button
+              <motion.button
                 key={cat}
+                whileTap={{ scale: 0.96 }}
                 className={`b-filter-btn${activeFilter === cat ? ' active' : ''}`}
                 onClick={() => setActiveFilter(cat)}
               >
                 {filterLabel(cat)}
-              </button>
+              </motion.button>
             ))}
           </div>
 
           {/* Case grid */}
-          <div className="b-case-grid">
-            {filtered.map((project, i) => (
-              <div key={project.id} className={`b-case-card b-reveal b-reveal-d${i % 3}`}>
-                <div className="b-case-thumb">
-                  <div className="b-thumb-pattern" />
-                  <div className="b-thumb-glow" />
-                  {project.icon}
-                  {project.featured && (
-                    <div style={{
-                      position: 'absolute', top: 12, right: 12,
-                      background: 'var(--accent-gradient)',
-                      padding: '0.15rem 0.5rem',
-                      borderRadius: 'var(--radius-old-sm)',
-                      fontSize: '0.58rem', fontWeight: 700, color: '#fff',
-                      letterSpacing: '0.06em',
-                    }}>
-                      {isAr ? 'مميز' : 'FEATURED'}
+          <motion.div layout className="b-case-grid">
+            <AnimatePresence mode="popLayout">
+              {filtered.map((project, i) => (
+                <motion.div
+                  layout
+                  key={project.id}
+                  initial={{ opacity: 0, scale: 0.95, y: 18 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.35, delay: Math.min(i * 0.04, 0.2), ease: EASE_PREMIUM }}
+                >
+                  <SpotlightCard className="b-case-card" spotlightColor="rgba(0, 210, 255, 0.16)" maxTilt={4} style={{ height: '100%' }}>
+                    <div className="b-case-thumb">
+                      <div className="b-thumb-pattern" />
+                      <div className="b-thumb-glow" />
+                      {project.icon}
+                      {project.featured && (
+                        <div style={{
+                          position: 'absolute', top: 12, insetInlineEnd: 12,
+                          background: 'var(--accent-gradient)',
+                          padding: '0.15rem 0.5rem',
+                          borderRadius: 'var(--radius-old-sm)',
+                          fontSize: '0.58rem', fontWeight: 700, color: '#fff',
+                          letterSpacing: '0.06em',
+                        }}>
+                          {isAr ? 'مميز' : 'FEATURED'}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-                <div className="b-case-body">
-                  <div className="b-case-tags">
-                    {project.tags.map((tag: string) => (
-                      <span key={tag} className="b-case-tag">{tag}</span>
-                    ))}
-                  </div>
-                  <div className="b-case-name">{isAr ? project.title_ar : project.title_en}</div>
-                  <div className="b-case-desc">{isAr ? project.desc_ar : project.desc_en}</div>
-                  <div style={{ marginTop: '0.8rem', fontSize: '0.65rem', color: 'var(--muted-color)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                    {isAr ? (CATEGORY_AR[project.category] ?? project.category) : project.category} · {project.year}
-                  </div>
-                  <div className="b-case-footer">
-                    <span className="b-case-link" onClick={() => navigate('/start-project')}>{t('case_view')}</span>
-                    <span className="b-case-link">{t('case_tech')}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                    <div className="b-case-body">
+                      <div className="b-case-tags">
+                        {project.tags.map((tag: string) => (
+                          <span key={tag} className="b-case-tag">{tag}</span>
+                        ))}
+                      </div>
+                      <div className="b-case-name">{isAr ? project.title_ar : project.title_en}</div>
+                      <div className="b-case-desc">{isAr ? project.desc_ar : project.desc_en}</div>
+                      <div style={{ marginTop: '0.8rem', fontSize: '0.65rem', color: 'var(--muted-color)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                        {isAr ? (CATEGORY_AR[project.category] ?? project.category) : project.category} · {project.year}
+                      </div>
+                      <div className="b-case-footer">
+                        <span className="b-case-link" onClick={() => navigate('/start-project')}>{t('case_view')}</span>
+                        <span className="b-case-link" onClick={() => navigate('/services')}>{t('case_tech')}</span>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
 
           {/* CTA */}
           <div style={{ textAlign: 'center', marginTop: '5rem' }}>

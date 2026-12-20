@@ -18,8 +18,11 @@ import {
 import { MarketingLayout } from '@/components/marketing/MarketingLayout';
 import { MarketingLeadForm } from '@/components/marketing/MarketingLeadForm';
 import { MarketingIcon } from '@/components/marketing/MarketingIcon';
+import { SampleDeliverablePreview } from '@/components/marketing/SampleDeliverablePreview';
 import {
   EASE_PREMIUM,
+  MagneticButton,
+  MaskedRevealText,
   ParallaxFrame,
   SpotlightCard,
 } from '@/components/motion/MotionPrimitives';
@@ -172,7 +175,7 @@ export default function MarketingServiceDetail() {
               </div>
 
               <h1 className="bm-h1" style={{ color: '#F5F5F5', marginBottom: '1rem' }}>
-                {service.title[lang]}
+                <MaskedRevealText as="div">{service.title[lang]}</MaskedRevealText>
               </h1>
 
               <p style={{ fontSize: '1.08rem', color: '#E2E2E2', lineHeight: 1.75, marginBottom: '1.25rem' }}>
@@ -197,16 +200,17 @@ export default function MarketingServiceDetail() {
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.97 }}
-                  onClick={jumpToForm}
-                  className="bm-btn-primary"
-                  style={{ minHeight: 48, paddingInline: '1.5rem' }}
-                >
-                  <span>{isAr ? 'اطلب استشارة لهذه الخدمة' : 'Book Consultation for This Service'}</span>
-                  <ArrowIcon size={17} />
-                </motion.button>
+                <MagneticButton>
+                  <button
+                    type="button"
+                    onClick={jumpToForm}
+                    className="bm-btn-primary"
+                    style={{ minHeight: 48, paddingInline: '1.5rem' }}
+                  >
+                    <span>{isAr ? 'اطلب استشارة لهذه الخدمة' : 'Book Consultation for This Service'}</span>
+                    <ArrowIcon size={17} />
+                  </button>
+                </MagneticButton>
                 <motion.a
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
@@ -345,6 +349,12 @@ export default function MarketingServiceDetail() {
               </SpotlightCard>
             </motion.div>
           </div>
+
+          <SampleDeliverablePreview
+            pillar={service.pillar}
+            serviceSlug={service.slug}
+            serviceTitle={service.title[lang]}
+          />
         </div>
       </section>
 

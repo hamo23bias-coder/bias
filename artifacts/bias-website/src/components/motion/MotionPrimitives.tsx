@@ -240,3 +240,98 @@ export function KineticTicker({
     </div>
   );
 }
+
+/**
+ * Subtle cursor-magnetic wrapper for primary CTAs (fine pointers only, reduced-motion safe).
+ */
+export function MagneticButton({
+  children,
+  strength = 0.24,
+  className = '',
+  style,
+}: {
+  children: ReactNode;
+  strength?: number;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const smoothX = useSpring(x, { stiffness: 260, damping: 20, mass: 0.45 });
+  const smoothY = useSpring(y, { stiffness: 260, damping: 20, mass: 0.45 });
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el || prefersReduced) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+    x.set(Math.max(-10, Math.min(10, dx)));
+    y.set(Math.max(-8, Math.min(8, dy)));
+  };
+
+  const handleLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      className={`b-magnetic-wrap ${className}`.trim()}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{
+        display: 'inline-flex',
+        x: prefersReduced ? 0 : smoothX,
+        y: prefersReduced ? 0 : smoothY,
+        ...style,
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Cinematic masked headline reveal — slides text cleanly up from an overflow mask.
+ */
+export function MaskedRevealText({
+  children,
+  delay = 0,
+  duration = 0.58,
+  className = '',
+  as = 'span',
+}: {
+  children: ReactNode;
+  delay?: number;
+  duration?: number;
+  className?: string;
+  as?: 'span' | 'div';
+}) {
+  const prefersReduced = useReducedMotion();
+  const Wrapper = as === 'div' ? 'div' : 'span';
+
+  return (
+    <Wrapper
+      className={`b-mask-reveal ${className}`.trim()}
+      style={{
+        display: as === 'div' ? 'block' : 'inline-block',
+        overflow: 'hidden',
+        verticalAlign: 'bottom',
+      }}
+    >
+      <motion.span
+        style={{ display: 'inline-block', width: as === 'div' ? '100%' : 'auto' }}
+        initial={prefersReduced ? false : { y: '108%', opacity: 0.01 }}
+        animate={{ y: '0%', opacity: 1 }}
+        transition={{ duration, delay, ease: EASE_PREMIUM }}
+      >
+        {children}
+      </motion.span>
+    </Wrapper>
+  );
+}

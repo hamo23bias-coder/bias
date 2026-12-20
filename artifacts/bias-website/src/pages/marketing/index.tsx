@@ -8,30 +8,32 @@ import {
   ChevronDown,
   Mail,
   MessageCircle,
-  Sparkles,
   Zap,
   TrendingUp,
 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import {
   CAMPAIGN_TRACKS,
-  LAUNCH_WORKFLOW_STEPS,
   MARKETING_CONTACT,
   MARKETING_HUB_FAQ,
   MARKETING_PILLARS,
   MARKETING_SERVICES,
   MarketingPillarId,
-  WHY_BIAS_MARKETING,
   resolveCampaignTrack,
 } from '@/data/marketingData';
 import { MarketingLayout } from '@/components/marketing/MarketingLayout';
 import { MarketingLeadForm } from '@/components/marketing/MarketingLeadForm';
 import { CreativeShowcase } from '@/components/marketing/CreativeShowcase';
 import { MarketingIcon } from '@/components/marketing/MarketingIcon';
+import { ServiceRecommenderQuiz } from '@/components/marketing/ServiceRecommenderQuiz';
+import { MarketingBentoGrid } from '@/components/marketing/MarketingBentoGrid';
+import { StickyScrollProcess } from '@/components/marketing/StickyScrollProcess';
 import {
   AnimatedCounter,
   EASE_PREMIUM,
   KineticTicker,
+  MagneticButton,
+  MaskedRevealText,
   ParallaxFrame,
   SpotlightCard,
 } from '@/components/motion/MotionPrimitives';
@@ -144,19 +146,16 @@ export default function MarketingHub() {
           : 'Explore 12 specialized digital marketing services by Bias Marketing: Strategy, Social Media, Paid Ads, SEO, Content, Branding, Video, Podcasts, UGC, Campaigns, Analytics & AI Automation.'
       }
     >
-      {/* ═══ 1. HERO SECTION (#171717 Charcoal + Ambient Orange Glows) ═══ */}
+      {/* ═══ 1. HERO SECTION (#171717 Charcoal + Ambient Glows + Grain) ═══ */}
       <section
         className="bm-section-dark bm-ambient-stage"
-        style={{
-          paddingTop: '3.25rem',
-          paddingBottom: '4.5rem',
-        }}
+        style={{ paddingTop: '3.25rem', paddingBottom: '4.5rem' }}
       >
         <div className="bm-orb bm-orb--primary" aria-hidden="true" />
         <div className="bm-orb bm-orb--secondary" aria-hidden="true" />
 
         <div className="bm-container">
-          {/* Interactive Track Selector Bar with shared layoutId spring indicator */}
+          {/* Interactive Track Selector Bar */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -228,15 +227,8 @@ export default function MarketingHub() {
             })}
           </motion.div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-              gap: '3rem',
-              alignItems: 'center',
-            }}
-          >
-            {/* Left Copy & Animated Track Transitions */}
+          <div className="bm-split-hero">
+            {/* Left Copy with Cinematic Masked Headline Reveal */}
             <div>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -259,7 +251,9 @@ export default function MarketingHub() {
                   </p>
 
                   <h1 className="bm-h1" style={{ color: '#F5F5F5', marginBottom: '1.25rem' }}>
-                    {activeTrack.headline[lang]}
+                    <MaskedRevealText as="div" delay={0.04}>
+                      {activeTrack.headline[lang]}
+                    </MaskedRevealText>
                   </h1>
 
                   <p
@@ -279,19 +273,20 @@ export default function MarketingHub() {
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.12, ease: EASE_PREMIUM }}
+                transition={{ duration: 0.5, delay: 0.14, ease: EASE_PREMIUM }}
                 style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', marginBottom: '2.5rem' }}
               >
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => jumpToFormWithService(activeTrack.defaultServiceSlug)}
-                  className="bm-btn-primary"
-                  style={{ minHeight: 48, paddingInline: '1.65rem', fontSize: '0.95rem' }}
-                >
-                  <span>{isAr ? 'احجز استشارة مجانية' : 'Book Free Consultation'}</span>
-                  <ArrowIcon size={18} />
-                </motion.button>
+                <MagneticButton>
+                  <button
+                    type="button"
+                    onClick={() => jumpToFormWithService(activeTrack.defaultServiceSlug)}
+                    className="bm-btn-primary"
+                    style={{ minHeight: 48, paddingInline: '1.65rem', fontSize: '0.95rem' }}
+                  >
+                    <span>{isAr ? 'احجز استشارة مجانية' : 'Book Free Consultation'}</span>
+                    <ArrowIcon size={18} />
+                  </button>
+                </MagneticButton>
                 <motion.button
                   type="button"
                   whileHover={{ y: -2 }}
@@ -308,7 +303,7 @@ export default function MarketingHub() {
                 </motion.button>
               </motion.div>
 
-              {/* Animated Honest Scope Metrics */}
+              {/* Honest Structural Scope Metrics */}
               <div
                 style={{
                   display: 'grid',
@@ -319,15 +314,7 @@ export default function MarketingHub() {
                 }}
               >
                 <div>
-                  <div
-                    className="bm-num"
-                    style={{
-                      fontSize: 'clamp(1.35rem, 2.4vw, 1.85rem)',
-                      fontWeight: 800,
-                      color: '#FF6B35',
-                      lineHeight: 1.1,
-                    }}
-                  >
+                  <div className="bm-num" style={{ fontSize: 'clamp(1.35rem, 2.4vw, 1.85rem)', fontWeight: 800, color: '#FF6B35', lineHeight: 1.1 }}>
                     <AnimatedCounter value={12} duration={1.1} />
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#B5B5B5', marginTop: '0.3rem' }}>
@@ -335,15 +322,7 @@ export default function MarketingHub() {
                   </div>
                 </div>
                 <div>
-                  <div
-                    className="bm-num"
-                    style={{
-                      fontSize: 'clamp(1.35rem, 2.4vw, 1.85rem)',
-                      fontWeight: 800,
-                      color: '#FF6B35',
-                      lineHeight: 1.1,
-                    }}
-                  >
+                  <div className="bm-num" style={{ fontSize: 'clamp(1.35rem, 2.4vw, 1.85rem)', fontWeight: 800, color: '#FF6B35', lineHeight: 1.1 }}>
                     <AnimatedCounter value={4} duration={0.95} />
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#B5B5B5', marginTop: '0.3rem' }}>
@@ -351,15 +330,7 @@ export default function MarketingHub() {
                   </div>
                 </div>
                 <div>
-                  <div
-                    className="bm-num"
-                    style={{
-                      fontSize: 'clamp(1.35rem, 2.4vw, 1.85rem)',
-                      fontWeight: 800,
-                      color: '#FF6B35',
-                      lineHeight: 1.1,
-                    }}
-                  >
+                  <div className="bm-num" style={{ fontSize: 'clamp(1.35rem, 2.4vw, 1.85rem)', fontWeight: 800, color: '#FF6B35', lineHeight: 1.1 }}>
                     <AnimatedCounter value={7} duration={1.2} />
                     <span style={{ fontSize: '0.85em', marginInlineStart: '0.2rem' }}>
                       {isAr ? 'أيام' : 'd'}
@@ -372,7 +343,7 @@ export default function MarketingHub() {
               </div>
             </div>
 
-            {/* Right Dominant Parallax Studio Frame + Floating Micro-Badges */}
+            {/* Right Parallax Studio Visual Frame */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -393,22 +364,13 @@ export default function MarketingHub() {
                 >
                   <img
                     src={`${import.meta.env.BASE_URL}marketing/hero-studio.webp`}
-                    alt={
-                      isAr
-                        ? 'استوديو العمل الإبداعي والتسويقي في Bias Marketing'
-                        : 'Bias Marketing creative strategy workspace'
-                    }
+                    alt={isAr ? 'استوديو العمل الإبداعي والتسويقي في Bias Marketing' : 'Bias Marketing creative strategy workspace'}
                     width={1376}
                     height={768}
                     loading="eager"
                     fetchPriority="high"
                     className="bm-showcase-img"
-                    style={{
-                      width: '100%',
-                      aspectRatio: '16 / 10',
-                      objectFit: 'cover',
-                      display: 'block',
-                    }}
+                    style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover', display: 'block' }}
                   />
                   <div
                     style={{
@@ -427,9 +389,7 @@ export default function MarketingHub() {
                         BIAS / MARKETING
                       </div>
                       <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#F5F5F5' }}>
-                        {isAr
-                          ? 'قسم التسويق الرقمي المدعوم بهندسة Bias.tech'
-                          : 'Marketing Division Backed by Bias.tech Engineering'}
+                        {isAr ? 'قسم التسويق الرقمي المدعوم بهندسة Bias.tech' : 'Marketing Division Backed by Bias.tech Engineering'}
                       </div>
                     </div>
                     <motion.button
@@ -454,7 +414,7 @@ export default function MarketingHub() {
                   </div>
                 </div>
 
-                {/* Floating kinetic studio micro-badges (desktop/tablet) */}
+                {/* Floating kinetic studio micro-badges */}
                 <motion.div
                   className="hidden md:flex"
                   animate={{ y: [0, -6, 0] }}
@@ -513,134 +473,7 @@ export default function MarketingHub() {
       {/* ═══ KINETIC CAPABILITIES TICKER RIBBON ═══ */}
       <KineticTicker items={tickerItems} variant="marketing" speedSeconds={32} />
 
-      {/* ═══ 2. INTEGRATED CONSULTATION FORM (#292929 Dark Grey Band) ═══ */}
-      <section className="bm-section-grey">
-        <div className="bm-container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-              gap: '2.75rem',
-              alignItems: 'start',
-            }}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, ease: EASE_PREMIUM }}
-            >
-              <span
-                style={{
-                  display: 'block',
-                  color: '#FF6B35',
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  marginBottom: '0.6rem',
-                }}
-              >
-                {isAr ? 'ابدأ بخطوة واضحة' : 'Start With Clarity'}
-              </span>
-              <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '1rem' }}>
-                {isAr
-                  ? 'ما هي Bias Marketing وكيف تعمل مع مشروعك؟'
-                  : 'What Is Bias Marketing & How Does It Work With Your Business?'}
-              </h2>
-              <p style={{ fontSize: '0.98rem', color: '#D4D4D4', lineHeight: 1.85, marginBottom: '1.75rem' }}>
-                {isAr
-                  ? 'تأسس قسم Bias Marketing ليكون الذراع التسويقي والنمو الرقمي لعملاء Bias.tech والشركات الطموحة. بدلاً من فصل التطوير التقني عن الحملات التسويقية، نعمل كفريق واحد يبني الرسالة، الإبداع، الإعلان، وصفحة التحويل معاً.'
-                  : 'Bias Marketing is the specialized digital marketing and demand-generation arm of Bias.tech. Instead of separating web engineering from creative campaigns, one unified squad handles positioning, production, paid acquisition, analytics, and AI follow-up.'}
-              </p>
-
-              {/* 4 Pillar Quick Index with SpotlightCard */}
-              <div style={{ display: 'grid', gap: '0.85rem', marginBottom: '2rem' }}>
-                {MARKETING_PILLARS.map((pillar, idx) => (
-                  <motion.div
-                    key={pillar.id}
-                    initial={{ opacity: 0, x: isRTL ? 16 : -16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE_PREMIUM }}
-                  >
-                    <SpotlightCard
-                      className="bm-card-charcoal"
-                      spotlightColor="rgba(255, 107, 53, 0.14)"
-                      enableTilt={false}
-                      style={{
-                        padding: '1rem 1.2rem',
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        gap: '0.9rem',
-                      }}
-                    >
-                      <span
-                        className="bm-num"
-                        style={{
-                          color: '#FF6B35',
-                          fontWeight: 800,
-                          fontSize: '0.92rem',
-                          flexShrink: 0,
-                          marginTop: 2,
-                        }}
-                      >
-                        {pillar.index}.
-                      </span>
-                      <div>
-                        <div style={{ fontWeight: 700, color: '#F5F5F5', fontSize: '0.95rem' }}>
-                          {pillar.label[lang]}
-                        </div>
-                        <div style={{ fontSize: '0.84rem', color: '#B5B5B5', marginTop: '0.2rem' }}>
-                          {pillar.summary[lang]}
-                        </div>
-                      </div>
-                    </SpotlightCard>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Direct Contact Channels */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  href={MARKETING_CONTACT.whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="bm-btn-secondary-dark"
-                >
-                  <MessageCircle size={17} style={{ color: '#FF6B35' }} />
-                  <span dir="ltr">{MARKETING_CONTACT.whatsappDisplay}</span>
-                </motion.a>
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  href={`mailto:${MARKETING_CONTACT.email}`}
-                  className="bm-btn-secondary-dark"
-                >
-                  <Mail size={17} style={{ color: '#FF6B35' }} />
-                  <span dir="ltr">{MARKETING_CONTACT.email}</span>
-                </motion.a>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: EASE_PREMIUM }}
-            >
-              <MarketingLeadForm
-                defaultServiceSlug={selectedServiceSlug}
-                campaignTrackId={activeTrack.id}
-              />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ 3. COMPLETE 12-SERVICE CATALOG (#F5F5F5 Off-White Light Band) ═══ */}
+      {/* ═══ 2. COMPLETE 12-SERVICE CATALOG WITH BESPOKE VISUAL COVERS (#F5F5F5 Light Band) ═══ */}
       <section id="services-catalog" className="bm-section-light">
         <div className="bm-container">
           <motion.div
@@ -658,17 +491,7 @@ export default function MarketingHub() {
             }}
           >
             <div style={{ maxWidth: 660 }}>
-              <span
-                style={{
-                  display: 'block',
-                  color: '#B83D12',
-                  fontSize: '0.82rem',
-                  fontWeight: 800,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  marginBottom: '0.5rem',
-                }}
-              >
+              <span className="bm-eyebrow-tag bm-eyebrow-tag--light">
                 {isAr ? 'دليل الخدمات المتكامل' : 'Full Service Architecture'}
               </span>
               <h2 className="bm-h2" style={{ color: '#171717' }}>
@@ -680,8 +503,8 @@ export default function MarketingHub() {
 
             <p style={{ maxWidth: 420, fontSize: '0.92rem', color: '#4D4D4D', lineHeight: 1.7 }}>
               {isAr
-                ? 'اضغط على أي خدمة لاستعراض خطة التنفيذ والمخرجات والأسئلة الشائعة، أو اطلبها مباشرة.'
-                : 'Open any service card for scope deliverables, workflow, and FAQs, or select it straight into the consultation form.'}
+                ? 'تصفح الخدمات حسب الركيزة، أو استخدم الموجّه الذكي بالأسفل لاختيار الأنسب لمشروعك خلال 30 ثانية.'
+                : 'Filter by pillar, open any service for full deliverables, or jump to our 30-second Service Finder below.'}
             </p>
           </motion.div>
 
@@ -689,12 +512,7 @@ export default function MarketingHub() {
           <div
             role="tablist"
             aria-label={isAr ? 'تصفية الخدمات حسب الركيزة' : 'Filter services by pillar'}
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '0.55rem',
-              marginBottom: '2.25rem',
-            }}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', marginBottom: '2.25rem' }}
           >
             <button
               type="button"
@@ -771,15 +589,8 @@ export default function MarketingHub() {
             })}
           </div>
 
-          {/* 12 Animated Service Cards Grid */}
-          <motion.div
-            layout
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(305px, 1fr))',
-              gap: '1.35rem',
-            }}
-          >
+          {/* 12 Service Cards Grid with Bespoke Visual Covers */}
+          <motion.div layout className="bm-services-grid">
             <AnimatePresence mode="popLayout">
               {filteredServices.map((srv, idx) => {
                 const pillar = MARKETING_PILLARS.find((p) => p.id === srv.pillar);
@@ -790,84 +601,59 @@ export default function MarketingHub() {
                     initial={{ opacity: 0, scale: 0.96, y: 18 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{
-                      duration: 0.35,
-                      delay: Math.min(idx * 0.035, 0.24),
-                      ease: EASE_PREMIUM,
-                    }}
+                    transition={{ duration: 0.35, delay: Math.min(idx * 0.035, 0.24), ease: EASE_PREMIUM }}
                     whileHover={{ y: -5, transition: { duration: 0.2 } }}
                   >
                     <SpotlightCard
                       className="bm-card-light bm-service-card-hover"
                       spotlightColor="rgba(255, 107, 53, 0.11)"
-                      maxTilt={3.2}
+                      maxTilt={3}
                       style={{
                         height: '100%',
                         padding: '1.65rem',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
-                        gap: '1.25rem',
+                        gap: '1.15rem',
                       }}
                     >
                       <div>
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            marginBottom: '1rem',
-                          }}
-                        >
-                          <span
-                            className="bm-num"
-                            style={{
-                              fontSize: '0.82rem',
-                              fontWeight: 800,
-                              color: '#B83D12',
-                            }}
-                          >
+                        {/* Bespoke editorial thumbnail cover */}
+                        <div className="bm-service-thumb">
+                          <img
+                            src={`${import.meta.env.BASE_URL}${srv.image}`}
+                            alt={srv.title[lang]}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <div className="bm-service-thumb-overlay" />
+                          <span className="bm-service-thumb-badge bm-num">
                             {srv.index}. {pillar ? pillar.label[lang] : ''}
                           </span>
+                        </div>
 
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.55rem' }}>
+                          <h3 style={{ fontSize: '1.16rem', fontWeight: 800, color: '#171717', lineHeight: 1.3 }}>
+                            {srv.title[lang]}
+                          </h3>
                           <div
                             style={{
-                              width: 42,
-                              height: 42,
-                              borderRadius: 11,
+                              width: 38,
+                              height: 38,
+                              borderRadius: 10,
                               backgroundColor: '#171717',
                               color: '#FF6B35',
                               display: 'inline-flex',
                               alignItems: 'center',
                               justifyContent: 'center',
                               flexShrink: 0,
-                              boxShadow: '0 6px 16px rgba(23,23,23,0.14)',
                             }}
                           >
-                            <MarketingIcon name={srv.icon} size={20} />
+                            <MarketingIcon name={srv.icon} size={18} />
                           </div>
                         </div>
 
-                        <h3
-                          style={{
-                            fontSize: '1.18rem',
-                            fontWeight: 800,
-                            color: '#171717',
-                            lineHeight: 1.3,
-                            marginBottom: '0.55rem',
-                          }}
-                        >
-                          {srv.title[lang]}
-                        </h3>
-
-                        <p
-                          style={{
-                            fontSize: '0.9rem',
-                            color: '#4D4D4D',
-                            lineHeight: 1.7,
-                            marginBottom: '1rem',
-                          }}
-                        >
+                        <p style={{ fontSize: '0.9rem', color: '#4D4D4D', lineHeight: 1.7, marginBottom: '0.95rem' }}>
                           {srv.shortDesc[lang]}
                         </p>
 
@@ -882,17 +668,7 @@ export default function MarketingHub() {
                           }}
                         >
                           {srv.deliverables[lang].slice(0, 2).map((item, dIdx) => (
-                            <li
-                              key={dIdx}
-                              style={{
-                                display: 'flex',
-                                alignItems: 'flex-start',
-                                gap: '0.45rem',
-                                fontSize: '0.82rem',
-                                color: '#292929',
-                                fontWeight: 600,
-                              }}
-                            >
+                            <li key={dIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.45rem', fontSize: '0.82rem', color: '#292929', fontWeight: 600 }}>
                               <Check size={15} style={{ color: '#B83D12', flexShrink: 0, marginTop: 3 }} />
                               <span>{item}</span>
                             </li>
@@ -900,14 +676,7 @@ export default function MarketingHub() {
                         </ul>
                       </div>
 
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.6rem',
-                          paddingTop: '0.5rem',
-                        }}
-                      >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', paddingTop: '0.35rem' }}>
                         <button
                           type="button"
                           onClick={() => openServiceDetail(srv.slug)}
@@ -935,145 +704,78 @@ export default function MarketingHub() {
         </div>
       </section>
 
+      {/* ═══ 3. SMART 3-QUESTION SERVICE RECOMMENDER (#292929 Dark Grey Band) ═══ */}
+      <section id="service-finder" className="bm-section-grey">
+        <div className="bm-container">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: EASE_PREMIUM }}
+            style={{ maxWidth: 680, marginBottom: '2rem' }}
+          >
+            <span className="bm-eyebrow-tag bm-eyebrow-tag--dark">
+              <span className="bm-pulse-dot" />
+              <span>{isAr ? 'محتار من أين تبدأ؟' : 'Not Sure Where to Start?'}</span>
+            </span>
+            <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '0.6rem' }}>
+              {isAr
+                ? 'أجب على 3 أسئلة سريعة لنرشّح لك المسار الأنسب'
+                : 'Answer 3 Quick Questions to Match Your Ideal Track'}
+            </h2>
+            <p style={{ fontSize: '0.96rem', color: '#C8C8C8', lineHeight: 1.75 }}>
+              {isAr
+                ? 'توصية فورية تربط هدفك الحالي والمرحلة بالخدمة الأنسب مع إمكانية تعبئة نموذج الاستشارة تلقائياً بنقرة واحدة.'
+                : 'Instant tailored recommendation mapped straight to our 12 services, with one-click consultation pre-fill.'}
+            </p>
+          </motion.div>
+
+          <ServiceRecommenderQuiz
+            onSelectService={(slug) => jumpToFormWithService(slug)}
+            onViewService={(slug) => openServiceDetail(slug)}
+          />
+        </div>
+      </section>
+
       {/* ═══ 4. INTERACTIVE CREATIVE STUDIO SHOWCASE (#171717 Charcoal) ═══ */}
       <CreativeShowcase
         onSelectTrack={(slug) => jumpToFormWithService(slug)}
         onOpenDetail={(slug) => openServiceDetail(slug)}
       />
 
-      {/* ═══ 5. WHY BIAS MARKETING & ENGINEERING SYNERGY (#292929 Dark Grey) ═══ */}
+      {/* ═══ 5. LIVE INTERACTIVE BENTO GRID ("Why Bias Marketing") (#292929 Dark Grey) ═══ */}
       <section className="bm-section-grey">
         <div className="bm-container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '2.5rem',
-              alignItems: 'center',
-              marginBottom: '2.75rem',
-            }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: EASE_PREMIUM }}
+            style={{ maxWidth: 720, marginBottom: '2.5rem' }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55, ease: EASE_PREMIUM }}
-            >
-              <span
-                style={{
-                  display: 'block',
-                  color: '#FF6B35',
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  marginBottom: '0.5rem',
-                }}
-              >
-                {isAr ? 'الميزة التنافسية في Bias Marketing' : 'Why Bias Marketing'}
-              </span>
-              <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '1rem' }}>
-                {isAr
-                  ? 'وكالة تسويق ولدت من قلب شركة برمجة وذكاء اصطناعي'
-                  : 'A Marketing Division Built Inside a Software & AI Engineering Firm'}
-              </h2>
-              <p style={{ fontSize: '0.98rem', color: '#D4D4D4', lineHeight: 1.8 }}>
-                {isAr
-                  ? 'أغلب الوكالات تتوقف عند حدود التصميم والإعلان. داخل Bias.tech، يعمل فريق التسويق جنباً إلى جنب مع مهندسي الويب، محللي البيانات، ومطوري وكلاء الذكاء الاصطناعي — لتخرج كل حملة مدعومة بسرعة موقع عالية وتتبع وأتمتة متكاملة.'
-                  : 'Most agencies stop at static assets and ad manager buttons. Inside Bias.tech, marketing strategists sit alongside web engineers, analytics architects, and AI developers—so campaigns connect cleanly to fast landing pages and automated pipelines.'}
-              </p>
-            </motion.div>
+            <span className="bm-eyebrow-tag bm-eyebrow-tag--dark">
+              {isAr ? 'الميزة التنافسية في Bias Marketing' : 'Why Bias Marketing'}
+            </span>
+            <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '0.75rem' }}>
+              {isAr
+                ? 'وكالة تسويق ولدت من قلب شركة برمجة وذكاء اصطناعي'
+                : 'A Marketing Division Built Inside a Software & AI Engineering Firm'}
+            </h2>
+            <p style={{ fontSize: '0.98rem', color: '#D4D4D4', lineHeight: 1.8 }}>
+              {isAr
+                ? 'يعمل فريق التسويق جنباً إلى جنب مع مهندسي الويب، محللي البيانات، ومطوري وكلاء AI — لتتحول كل حملة إلى منظومة نمو متكاملة.'
+                : 'Our strategists sit beside web engineers, data analysts, and AI builders—turning every campaign into a connected growth system.'}
+            </p>
+          </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.08, ease: EASE_PREMIUM }}
-            >
-              <SpotlightCard
-                className="bm-card-charcoal"
-                spotlightColor="rgba(255, 107, 53, 0.18)"
-                maxTilt={2.5}
-                style={{
-                  padding: '1.85rem',
-                  borderColor: 'rgba(255, 107, 53, 0.38)',
-                  boxShadow: '0 22px 48px rgba(0,0,0,0.32)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#FF6B35', fontWeight: 800, fontSize: '0.88rem', marginBottom: '0.65rem' }}>
-                  <Sparkles size={18} />
-                  <span>{isAr ? 'تكامل مباشر مع Bias AI Studio' : 'Direct Bias AI Studio Synergy'}</span>
-                </div>
-                <h3 style={{ fontSize: '1.22rem', fontWeight: 800, color: '#F5F5F5', marginBottom: '0.6rem' }}>
-                  {isAr
-                    ? 'هل تحتاج إلى صفحة هبوط مخصصة أو وكيل AI لتأهيل عملاء حملاتك؟'
-                    : 'Need Custom Landing Pages or an AI Lead Qualifier Wired to Your Ads?'}
-                </h3>
-                <p style={{ fontSize: '0.88rem', color: '#C8C8C8', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-                  {isAr
-                    ? 'يمكنك دمج خدمات التسويق الرقمي لدينا مع تطوير الويب والذكاء الاصطناعي في Bias.tech دون وسطاء.'
-                    : 'Pair our marketing execution directly with Bias.tech web engineering and custom AI agents in one cohesive delivery.'}
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem' }}>
-                  <button
-                    type="button"
-                    onClick={() => openServiceDetail('ai-marketing-automation')}
-                    className="bm-btn-primary"
-                    style={{ fontSize: '0.85rem' }}
-                  >
-                    {isAr ? 'استكشف التسويق بالـ AI' : 'Explore AI Marketing'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/ai-studio')}
-                    className="bm-btn-secondary-dark"
-                    style={{ fontSize: '0.85rem' }}
-                  >
-                    {isAr ? 'زيارة Bias AI Studio' : 'Visit Bias AI Studio'}
-                  </button>
-                </div>
-              </SpotlightCard>
-            </motion.div>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-              gap: '1.2rem',
-            }}
-          >
-            {WHY_BIAS_MARKETING.map((item, idx) => (
-              <motion.div
-                key={item.index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.07, ease: EASE_PREMIUM }}
-              >
-                <SpotlightCard
-                  className="bm-card-charcoal"
-                  spotlightColor="rgba(255, 107, 53, 0.14)"
-                  maxTilt={3.5}
-                  style={{ height: '100%', padding: '1.6rem' }}
-                >
-                  <div className="bm-num" style={{ color: '#FF6B35', fontWeight: 800, fontSize: '0.92rem', marginBottom: '0.6rem' }}>
-                    {item.index}.
-                  </div>
-                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#F5F5F5', marginBottom: '0.55rem' }}>
-                    {item.title[lang]}
-                  </h3>
-                  <p style={{ fontSize: '0.88rem', color: '#C2C2C2', lineHeight: 1.75 }}>
-                    {item.description[lang]}
-                  </p>
-                </SpotlightCard>
-              </motion.div>
-            ))}
-          </div>
+          <MarketingBentoGrid
+            onExploreAiMarketing={() => openServiceDetail('ai-marketing-automation')}
+            onVisitAiStudio={() => navigate('/ai-studio')}
+          />
         </div>
       </section>
 
-      {/* ═══ 6. 4-STEP EXECUTION & ONBOARDING WORKFLOW (#F5F5F5 Light Band) ═══ */}
+      {/* ═══ 6. STICKY SCROLL-TELLING 4-PHASE ONBOARDING (#F5F5F5 Light Band) ═══ */}
       <section id="process" className="bm-section-light">
         <div className="bm-container">
           <motion.div
@@ -1081,19 +783,9 @@ export default function MarketingHub() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, ease: EASE_PREMIUM }}
-            style={{ maxWidth: 680, marginBottom: '2.5rem' }}
+            style={{ maxWidth: 680, marginBottom: '2.75rem' }}
           >
-            <span
-              style={{
-                display: 'block',
-                color: '#B83D12',
-                fontSize: '0.82rem',
-                fontWeight: 800,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                marginBottom: '0.5rem',
-              }}
-            >
+            <span className="bm-eyebrow-tag bm-eyebrow-tag--light">
               {isAr ? 'كيف نبدأ العمل خلال 7 أيام' : '7-Day Structured Onboarding'}
             </span>
             <h2 className="bm-h2" style={{ color: '#171717', marginBottom: '0.75rem' }}>
@@ -1103,83 +795,120 @@ export default function MarketingHub() {
             </h2>
           </motion.div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-              gap: '1.25rem',
-            }}
-          >
-            {LAUNCH_WORKFLOW_STEPS.map((step, idx) => (
-              <motion.div
-                key={step.step}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE_PREMIUM }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              >
-                <SpotlightCard
-                  className="bm-card-light bm-service-card-hover"
-                  spotlightColor="rgba(255, 107, 53, 0.1)"
-                  maxTilt={3}
-                  style={{
-                    height: '100%',
-                    padding: '1.75rem',
-                    borderTop: '3px solid #FF6B35',
-                  }}
+          <StickyScrollProcess />
+        </div>
+      </section>
+
+      {/* ═══ 7. CONSULTATION FORM (#292929 Dark Grey — Placed After Discovery) ═══ */}
+      <section className="bm-section-grey">
+        <div className="bm-container">
+          <div className="bm-split-form">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: EASE_PREMIUM }}
+            >
+              <span className="bm-eyebrow-tag bm-eyebrow-tag--dark">
+                <span className="bm-pulse-dot" />
+                <span>{isAr ? 'الخطوة الأخيرة للانطلاق' : 'Ready to Launch'}</span>
+              </span>
+              <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '1rem' }}>
+                {isAr
+                  ? 'احجز استشارتك التسويقية المجانية واحصل على خطة عملية واضحة'
+                  : 'Book Your Free Marketing Consultation & Tailored Action Plan'}
+              </h2>
+              <p style={{ fontSize: '0.98rem', color: '#D4D4D4', lineHeight: 1.85, marginBottom: '1.75rem' }}>
+                {isAr
+                  ? 'أخبرنا عن نشاطك والخدمة الأقرب لاحتياجك، وسيعود إليك فريق Bias Marketing خلال 24–48 ساعة عمل بتوصيات مخصصة دون أي التزام.'
+                  : 'Share your business goal and preferred track. Our team responds within 24–48 business hours with structured next steps—no obligation.'}
+              </p>
+
+              {/* 4 Pillar Quick Index */}
+              <div style={{ display: 'grid', gap: '0.8rem', marginBottom: '2rem' }}>
+                {MARKETING_PILLARS.map((pillar) => (
+                  <SpotlightCard
+                    key={pillar.id}
+                    className="bm-card-charcoal"
+                    spotlightColor="rgba(255, 107, 53, 0.12)"
+                    enableTilt={false}
+                    style={{
+                      padding: '0.95rem 1.15rem',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '0.85rem',
+                    }}
+                  >
+                    <span className="bm-num" style={{ color: '#FF6B35', fontWeight: 800, fontSize: '0.9rem', flexShrink: 0, marginTop: 2 }}>
+                      {pillar.index}.
+                    </span>
+                    <div>
+                      <div style={{ fontWeight: 700, color: '#F5F5F5', fontSize: '0.94rem' }}>
+                        {pillar.label[lang]}
+                      </div>
+                      <div style={{ fontSize: '0.83rem', color: '#B5B5B5', marginTop: '0.18rem' }}>
+                        {pillar.summary[lang]}
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  href={MARKETING_CONTACT.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bm-btn-secondary-dark"
                 >
-                  <div className="bm-num" style={{ fontSize: '0.85rem', fontWeight: 800, color: '#B83D12', marginBottom: '0.55rem' }}>
-                    {step.step}
-                  </div>
-                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#171717', marginBottom: '0.6rem', lineHeight: 1.35 }}>
-                    {step.title[lang]}
-                  </h3>
-                  <p style={{ fontSize: '0.89rem', color: '#4D4D4D', lineHeight: 1.75 }}>
-                    {step.description[lang]}
-                  </p>
-                </SpotlightCard>
-              </motion.div>
-            ))}
+                  <MessageCircle size={17} style={{ color: '#FF6B35' }} />
+                  <span dir="ltr">{MARKETING_CONTACT.whatsappDisplay}</span>
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  href={`mailto:${MARKETING_CONTACT.email}`}
+                  className="bm-btn-secondary-dark"
+                >
+                  <Mail size={17} style={{ color: '#FF6B35' }} />
+                  <span dir="ltr">{MARKETING_CONTACT.email}</span>
+                </motion.a>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: EASE_PREMIUM }}
+            >
+              <MarketingLeadForm
+                defaultServiceSlug={selectedServiceSlug}
+                campaignTrackId={activeTrack.id}
+              />
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ═══ 7. FAQ ACCORDION & CLOSING CTA (#171717 Charcoal + Ambient Glow) ═══ */}
+      {/* ═══ 8. FAQ ACCORDION & CLOSING CTA (#171717 Charcoal + Grain) ═══ */}
       <section id="faq" className="bm-section-dark bm-ambient-stage">
         <div className="bm-orb bm-orb--primary" aria-hidden="true" />
         <div className="bm-container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '3rem',
-              alignItems: 'start',
-            }}
-          >
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', alignItems: 'start' }}>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, ease: EASE_PREMIUM }}
             >
-              <span
-                style={{
-                  display: 'block',
-                  color: '#FF6B35',
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  marginBottom: '0.5rem',
-                }}
-              >
+              <span className="bm-eyebrow-tag bm-eyebrow-tag--dark">
                 {isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
               </span>
               <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '1rem' }}>
-                {isAr
-                  ? 'إجابات مباشرة قبل حجز استشارتك'
-                  : 'Clear Answers Before You Book Your Strategy Call'}
+                {isAr ? 'إجابات مباشرة قبل حجز استشارتك' : 'Clear Answers Before You Book Your Strategy Call'}
               </h2>
               <p style={{ fontSize: '0.94rem', color: '#C8C8C8', lineHeight: 1.8, marginBottom: '1.75rem' }}>
                 {isAr
@@ -1197,18 +926,18 @@ export default function MarketingHub() {
                   {isAr ? 'جاهز لمراجعة حضورك التسويقي؟' : 'Ready to Audit Your Marketing Pipeline?'}
                 </div>
                 <p style={{ fontSize: '0.88rem', color: '#B5B5B5', marginBottom: '1.1rem' }}>
-                  {isAr
-                    ? 'احجز استشارة مجانية أو راسلنا مباشرة عبر واتساب.'
-                    : 'Request a tailored consultation or chat directly on WhatsApp.'}
+                  {isAr ? 'احجز استشارة مجانية أو راسلنا مباشرة عبر واتساب.' : 'Request a tailored consultation or chat directly on WhatsApp.'}
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem' }}>
-                  <button
-                    type="button"
-                    onClick={() => jumpToFormWithService(selectedServiceSlug)}
-                    className="bm-btn-primary"
-                  >
-                    {isAr ? 'تعبئة طلب الاستشارة' : 'Open Consultation Form'}
-                  </button>
+                  <MagneticButton>
+                    <button
+                      type="button"
+                      onClick={() => jumpToFormWithService(selectedServiceSlug)}
+                      className="bm-btn-primary"
+                    >
+                      {isAr ? 'تعبئة طلب الاستشارة' : 'Open Consultation Form'}
+                    </button>
+                  </MagneticButton>
                   <a
                     href={MARKETING_CONTACT.whatsappUrl}
                     target="_blank"
@@ -1281,14 +1010,7 @@ export default function MarketingHub() {
                           transition={{ duration: 0.28, ease: EASE_PREMIUM }}
                           style={{ overflow: 'hidden' }}
                         >
-                          <div
-                            style={{
-                              padding: '0 1.3rem 1.2rem',
-                              fontSize: '0.9rem',
-                              color: '#C8C8C8',
-                              lineHeight: 1.8,
-                            }}
-                          >
+                          <div style={{ padding: '0 1.3rem 1.2rem', fontSize: '0.9rem', color: '#C8C8C8', lineHeight: 1.8 }}>
                             {item.answer[lang]}
                           </div>
                         </motion.div>

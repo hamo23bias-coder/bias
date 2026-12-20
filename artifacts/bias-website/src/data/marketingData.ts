@@ -319,7 +319,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '02',
     pillar: 'content',
     icon: 'Share2',
-    image: 'marketing/video-podcast.webp',
+    image: 'marketing/social-studio.webp',
     title: { ar: 'إدارة منصات التواصل الاجتماعي', en: 'Social Media Management' },
     tagline: {
       ar: 'إدارة تحريرية وبصرية متسقة تحوّل الحسابات إلى واجهة ثقة وطلب مستمر',
@@ -406,7 +406,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '03',
     pillar: 'performance',
     icon: 'Megaphone',
-    image: 'marketing/ai-growth-lab.webp',
+    image: 'marketing/paid-ads.webp',
     title: { ar: 'الإعلانات الممولة', en: 'Paid Advertising' },
     tagline: {
       ar: 'حملات أداء عبر Meta وGoogle وTikTok وLinkedIn مبنية على تتبع تحويلات نظيف',
@@ -493,7 +493,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '04',
     pillar: 'performance',
     icon: 'Search',
-    image: 'marketing/ai-growth-lab.webp',
+    image: 'marketing/seo-growth.webp',
     title: { ar: 'تحسين محركات البحث (SEO)', en: 'Search Engine Optimization (SEO)' },
     tagline: {
       ar: 'بناء حضور عضوي مستدام في نتائج بحث Google يجمع الدقة التقنية وقوة المحتوى',
@@ -928,7 +928,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '09',
     pillar: 'performance',
     icon: 'Users',
-    image: 'marketing/hero-studio.webp',
+    image: 'marketing/ugc-studio.webp',
     title: { ar: 'التسويق عبر المؤثرين وUGC', en: 'Influencer & UGC Marketing' },
     tagline: {
       ar: 'محتوى أصيل يصنعه مستخدمون ومؤثرون حقيقيون لرفع الثقة وتخفيض كلفة الإعلانات',
@@ -1015,7 +1015,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '10',
     pillar: 'performance',
     icon: 'Target',
-    image: 'marketing/hero-studio.webp',
+    image: 'marketing/paid-ads.webp',
     title: { ar: 'إدارة الحملات الرقمية', en: 'Digital Campaign Management' },
     tagline: {
       ar: 'قيادة موحدة لحملات الإطلاق والمواسم والعروض الكبرى عبر كل نقطة اتصال رقمية',
@@ -1317,7 +1317,7 @@ export const CREATIVE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: 'paid-funnel',
     index: '03',
     serviceSlug: 'paid-advertising',
-    image: 'marketing/hero-studio.webp',
+    image: 'marketing/paid-ads.webp',
     category: { ar: 'الحملات الممولة ومسارات التحويل', en: 'Paid Media & Conversion Funnels' },
     title: {
       ar: 'ربط الإعلانات الممولة بصفحات هبوط سريعة ومسارات واتساب منظمة',

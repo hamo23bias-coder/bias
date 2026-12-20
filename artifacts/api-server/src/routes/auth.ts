@@ -2,7 +2,7 @@ import { Router, type IRouter } from "express";
 import bcrypt from "bcryptjs";
 import { db, adminUsersTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
-import { signToken } from "../lib/jwt";
+import { ADMIN_COOKIE_NAME, getAdminCookieOptions, signToken } from "../lib/jwt";
 import { requireAuth, type AuthRequest } from "../middlewares/auth";
 import { loginRateLimiter } from "../middlewares/rateLimit";
 
@@ -38,12 +38,25 @@ router.post("/auth/login", loginRateLimiter, async (req, res): Promise<void> => 
   }
 
   const token = signToken({ id: user.id, email: user.email, role: user.role });
+  res.cookie(ADMIN_COOKIE_NAME, token, getAdminCookieOptions());
   req.log.info({ userId: user.id }, "Admin logged in");
 
   res.json({
-    token,
     user: { id: user.id, email: user.email, name: user.name, role: user.role },
   });
+});
+
+// POST /api/auth/logout
+router.post("/auth/logout", (req, res): void => {
+  const cookieOpts = getAdminCookieOptions();
+  res.clearCookie(ADMIN_COOKIE_NAME, {
+    httpOnly: cookieOpts.httpOnly,
+    secure: cookieOpts.secure,
+    sameSite: cookieOpts.sameSite,
+    path: cookieOpts.path,
+  });
+  req.log?.info("Admin logged out");
+  res.json({ ok: true });
 });
 
 // GET /api/auth/me

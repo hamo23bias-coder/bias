@@ -28,7 +28,7 @@ export function Navbar() {
       <nav className={`b-nav${scrolled ? ' scrolled' : ''}${isRTL ? '' : ' ltr'}`} id="nav">
         <div className="b-nav-inner">
           <a className="b-logo" onClick={() => goto('/')} style={{ cursor: 'pointer' }}>
-            <img className="b-logo-img" src={`${import.meta.env.BASE_URL}logo-b.png`} alt="Bias logo" style={{ margin: 0, padding: 0, display: 'block', marginInlineEnd: '-8px' }} />
+            <img className="b-logo-img" src={`${import.meta.env.BASE_URL}logo-b.webp`} alt="Bias logo" width={36} height={36} style={{ margin: 0, padding: 0, display: 'block', marginInlineEnd: '-8px' }} />
             <span style={{ margin: 0, padding: 0, lineHeight: 1 }}>{t('logo')}</span>
           </a>
 

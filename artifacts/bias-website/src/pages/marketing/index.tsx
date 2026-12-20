@@ -282,7 +282,7 @@ export default function MarketingHub() {
                 }}
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}marketing/hero-studio.jpg`}
+                  src={`${import.meta.env.BASE_URL}marketing/hero-studio.webp`}
                   alt={
                     isAr
                       ? 'استوديو العمل الإبداعي والتسويقي في Bias Marketing'

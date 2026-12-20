@@ -10,7 +10,7 @@ export function BiasAiLogo({
   isActive = false,
   className = '',
 }: BiasAiLogoProps) {
-  const logoSrc = `${import.meta.env.BASE_URL}logo-b.png`;
+  const logoSrc = `${import.meta.env.BASE_URL}logo-b.webp`;
 
   return (
     <span

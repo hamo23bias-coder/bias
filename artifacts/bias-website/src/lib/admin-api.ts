@@ -1,25 +1,20 @@
-const TOKEN_KEY = 'bias_admin_token';
-
-function getToken() {
-  return localStorage.getItem(TOKEN_KEY);
-}
-
 export async function adminFetch<T = unknown>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const token = getToken();
   const headers = new Headers(options.headers);
-  if (token) headers.set('Authorization', `Bearer ${token}`);
   if (!headers.has('Content-Type') && options.body && typeof options.body === 'string') {
     headers.set('Content-Type', 'application/json');
   }
 
   const base = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
-  const res = await fetch(`${base}/api${path}`, { ...options, headers });
+  const res = await fetch(`${base}/api${path}`, {
+    ...options,
+    headers,
+    credentials: 'include',
+  });
 
   if (res.status === 401) {
-    localStorage.removeItem(TOKEN_KEY);
     const basePath = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
     window.location.href = `${basePath}/admin/login`;
     throw new Error('Unauthorized');

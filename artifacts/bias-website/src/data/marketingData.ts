@@ -232,7 +232,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '01',
     pillar: 'strategy',
     icon: 'Compass',
-    image: 'marketing/hero-studio.jpg',
+    image: 'marketing/hero-studio.webp',
     title: { ar: 'استراتيجية التسويق', en: 'Marketing Strategy' },
     tagline: {
       ar: 'خطة واضحة تربط تموضع العلامة بميزانية القنوات وأهداف المبيعات',
@@ -319,7 +319,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '02',
     pillar: 'content',
     icon: 'Share2',
-    image: 'marketing/video-podcast.jpg',
+    image: 'marketing/video-podcast.webp',
     title: { ar: 'إدارة منصات التواصل الاجتماعي', en: 'Social Media Management' },
     tagline: {
       ar: 'إدارة تحريرية وبصرية متسقة تحوّل الحسابات إلى واجهة ثقة وطلب مستمر',
@@ -406,7 +406,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '03',
     pillar: 'performance',
     icon: 'Megaphone',
-    image: 'marketing/ai-growth-lab.jpg',
+    image: 'marketing/ai-growth-lab.webp',
     title: { ar: 'الإعلانات الممولة', en: 'Paid Advertising' },
     tagline: {
       ar: 'حملات أداء عبر Meta وGoogle وTikTok وLinkedIn مبنية على تتبع تحويلات نظيف',
@@ -493,7 +493,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '04',
     pillar: 'performance',
     icon: 'Search',
-    image: 'marketing/ai-growth-lab.jpg',
+    image: 'marketing/ai-growth-lab.webp',
     title: { ar: 'تحسين محركات البحث (SEO)', en: 'Search Engine Optimization (SEO)' },
     tagline: {
       ar: 'بناء حضور عضوي مستدام في نتائج بحث Google يجمع الدقة التقنية وقوة المحتوى',
@@ -580,7 +580,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '05',
     pillar: 'content',
     icon: 'PenTool',
-    image: 'marketing/brand-identity.jpg',
+    image: 'marketing/brand-identity.webp',
     title: { ar: 'صناعة المحتوى', en: 'Content Creation' },
     tagline: {
       ar: 'محتوى تحريري وتسويقي يفسّر قيمة منتجك بلغة عميلك دون حشو أو عبارات مكررة',
@@ -667,7 +667,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '06',
     pillar: 'content',
     icon: 'Palette',
-    image: 'marketing/brand-identity.jpg',
+    image: 'marketing/brand-identity.webp',
     title: { ar: 'التصميم الجرافيكي والهوية البصرية', en: 'Graphic Design & Branding' },
     tagline: {
       ar: 'أنظمة بصرية حديثة تجعل علامتك مألوفة ومميزة عبر كل شاشة ومطبوعة',
@@ -754,7 +754,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '07',
     pillar: 'content',
     icon: 'Clapperboard',
-    image: 'marketing/video-podcast.jpg',
+    image: 'marketing/video-podcast.webp',
     title: { ar: 'إنتاج ومونتاج الفيديو', en: 'Video Production & Editing' },
     tagline: {
       ar: 'مقاطع فيديو قصيرة وإعلانات مرئية مصممة لالتقاط الانتباه وتوضيح المنتج',
@@ -841,7 +841,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '08',
     pillar: 'content',
     icon: 'Mic',
-    image: 'marketing/video-podcast.jpg',
+    image: 'marketing/video-podcast.webp',
     title: { ar: 'الإنتاج الإعلامي والبودكاست', en: 'Media Production & Podcasts' },
     tagline: {
       ar: 'تحويل خبرة المؤسسين والقيادات إلى حلقات صوتية ومرئية ومقاطع انتشار متواصلة',
@@ -928,7 +928,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '09',
     pillar: 'performance',
     icon: 'Users',
-    image: 'marketing/hero-studio.jpg',
+    image: 'marketing/hero-studio.webp',
     title: { ar: 'التسويق عبر المؤثرين وUGC', en: 'Influencer & UGC Marketing' },
     tagline: {
       ar: 'محتوى أصيل يصنعه مستخدمون ومؤثرون حقيقيون لرفع الثقة وتخفيض كلفة الإعلانات',
@@ -1015,7 +1015,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '10',
     pillar: 'performance',
     icon: 'Target',
-    image: 'marketing/hero-studio.jpg',
+    image: 'marketing/hero-studio.webp',
     title: { ar: 'إدارة الحملات الرقمية', en: 'Digital Campaign Management' },
     tagline: {
       ar: 'قيادة موحدة لحملات الإطلاق والمواسم والعروض الكبرى عبر كل نقطة اتصال رقمية',
@@ -1102,7 +1102,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '11',
     pillar: 'ai-tech',
     icon: 'BarChart3',
-    image: 'marketing/ai-growth-lab.jpg',
+    image: 'marketing/ai-growth-lab.webp',
     title: { ar: 'تحليلات وتقارير الأداء التسويقي', en: 'Marketing Analytics & Reporting' },
     tagline: {
       ar: 'قياس حقيقي يربط النقرات والزيارات بمصادر العملاء المحتملين في لوحة واضحة',
@@ -1189,7 +1189,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     index: '12',
     pillar: 'ai-tech',
     icon: 'Bot',
-    image: 'marketing/ai-growth-lab.jpg',
+    image: 'marketing/ai-growth-lab.webp',
     title: { ar: 'التسويق بالذكاء الاصطناعي والأتمتة', en: 'AI Marketing & Automation' },
     tagline: {
       ar: 'ميزة Bias الحصرية: ربط حملاتك بوكلاء ذكاء اصطناعي وتدفقات أتمتة ترد وتؤهل العملاء فوراً',
@@ -1277,7 +1277,7 @@ export const CREATIVE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: 'brand-arch',
     index: '01',
     serviceSlug: 'graphic-design-branding',
-    image: 'marketing/brand-identity.jpg',
+    image: 'marketing/brand-identity.webp',
     category: { ar: 'الهوية البصرية والتموضع', en: 'Brand Systems & Identity' },
     title: {
       ar: 'هوية بصرية وهندسة رسالة ترفع قيمة العرض من الانطباع الأول',
@@ -1297,7 +1297,7 @@ export const CREATIVE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: 'social-video',
     index: '02',
     serviceSlug: 'video-production-editing',
-    image: 'marketing/video-podcast.jpg',
+    image: 'marketing/video-podcast.webp',
     category: { ar: 'الفيديو والبودكاست والمحتوى', en: 'Video, Podcasts & Social' },
     title: {
       ar: 'إنتاج مرئي وبودكاست ومحتوى قصير مصمم لجذب الانتباه وشرح الخدمة',
@@ -1317,7 +1317,7 @@ export const CREATIVE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: 'paid-funnel',
     index: '03',
     serviceSlug: 'paid-advertising',
-    image: 'marketing/hero-studio.jpg',
+    image: 'marketing/hero-studio.webp',
     category: { ar: 'الحملات الممولة ومسارات التحويل', en: 'Paid Media & Conversion Funnels' },
     title: {
       ar: 'ربط الإعلانات الممولة بصفحات هبوط سريعة ومسارات واتساب منظمة',
@@ -1337,7 +1337,7 @@ export const CREATIVE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: 'ai-synergy',
     index: '04',
     serviceSlug: 'ai-marketing-automation',
-    image: 'marketing/ai-growth-lab.jpg',
+    image: 'marketing/ai-growth-lab.webp',
     category: { ar: 'التكامل الهندسي وأتمتة AI', en: 'Bias Tech & AI Marketing Synergy' },
     title: {
       ar: 'حين يلتقي الإبداع التسويقي ببنية الذكاء الاصطناعي والبرمجة في Bias.tech',

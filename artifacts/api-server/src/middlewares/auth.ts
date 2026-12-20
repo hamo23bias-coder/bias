@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { eq } from "drizzle-orm";
 import { db, adminUsersTable } from "@workspace/db";
-import { verifyToken, type JwtPayload } from "../lib/jwt";
+import { ADMIN_COOKIE_NAME, verifyToken, type JwtPayload } from "../lib/jwt";
 
 export interface AuthRequest extends Request {
   admin?: { id: number; email: string; role: string };
@@ -14,13 +14,14 @@ export async function requireAuth(
   res: Response,
   next: NextFunction,
 ): Promise<void> {
+  const cookieToken =
+    typeof req.cookies?.[ADMIN_COOKIE_NAME] === "string"
+      ? (req.cookies[ADMIN_COOKIE_NAME] as string).trim()
+      : "";
   const header = req.headers.authorization;
-  if (!header?.startsWith("Bearer ")) {
-    res.status(401).json({ error: "Unauthorized" });
-    return;
-  }
+  const bearerToken = header?.startsWith("Bearer ") ? header.slice(7).trim() : "";
+  const token = cookieToken || bearerToken;
 
-  const token = header.slice(7).trim();
   if (!token) {
     res.status(401).json({ error: "Unauthorized" });
     return;

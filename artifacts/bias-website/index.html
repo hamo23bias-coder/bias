@@ -1,34 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <script>
-      // GitHub Pages SPA routing fix — restores the path from the query string
-      (function(l) {
-        if (l.search[1] === '/') {
-          var decoded = l.search.slice(1).split('&').map(function(s) {
-            return s.replace(/~and~/g, '&');
-          }).join('?');
-          window.history.replaceState(null, null,
-            l.pathname.slice(0, -1) + decoded + l.hash
-          );
-        }
-      }(window.location));
+      // Sync document language and direction immediately before first paint to prevent RTL/LTR flash
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('bias_lang');
+          var lang = saved === 'en' ? 'en' : 'ar';
+          document.documentElement.setAttribute('lang', lang);
+          document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        } catch (_) {}
+      })();
     </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Bias — Tech Platform</title>
-    <meta name="description" content="Bias.tech — AI Systems, Data Analytics, Web & Mobile Software Engineering." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070d1b" />
+    <title>بياس — شركة حلول تقنية متكاملة | Bias.tech</title>
+    <meta
+      name="description"
+      content="Bias.tech — أنظمة الذكاء الاصطناعي، تحليل البيانات، هندسة الويب والموبايل، وخدمات التسويق الرقمي المتكاملة. AI Systems, Data Analytics, Web & Mobile Software Engineering."
+    />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Bias — Tech Platform" />
-    <meta property="og:description" content="Bias.tech — AI Systems, Data Analytics, Web & Mobile Software Engineering." />
+    <link rel="canonical" href="https://bias-api-server.vercel.app/" />
+    <meta property="og:site_name" content="Bias.tech" />
+    <meta property="og:title" content="Bias.tech — AI Systems, Software Engineering & Digital Marketing" />
+    <meta
+      property="og:description"
+      content="منصة بياس التقنية: أنظمة الذكاء الاصطناعي، تحليل البيانات، تطوير الويب والتطبيقات، وخدمات Bias Marketing المتخصصة."
+    />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bias-api-server.vercel.app/" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://bias-api-server.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Bias — Tech Platform" />
-    <meta name="twitter:description" content="Bias.tech — AI Systems, Data Analytics, Web & Mobile Software Engineering." />
+    <meta name="twitter:title" content="Bias.tech — AI Systems, Software Engineering & Digital Marketing" />
+    <meta
+      name="twitter:description"
+      content="Bias.tech — AI Systems, Data Analytics, Web & Mobile Software Engineering."
+    />
+    <meta name="twitter:image" content="https://bias-api-server.vercel.app/og-image.jpg" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="%BASE_URL%dashboard.webp" type="image/webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>

@@ -1,5 +1,6 @@
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
@@ -49,7 +50,7 @@ app.use(
     },
   }),
 );
-const PRODUCTION_ORIGINS = ["https://hamo23bias-coder.github.io"];
+const PRODUCTION_ORIGINS = ["https://bias-api-server.vercel.app"];
 const DEV_LOCALHOST_ORIGINS = [
   "http://localhost:3000",
   "http://localhost:4173",
@@ -104,6 +105,7 @@ app.use(
     credentials: true,
   }),
 );
+app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 

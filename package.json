@@ -6,15 +6,12 @@
   "scripts": {
     "dev": "PORT=3000 ./scripts/node_modules/.bin/tsx artifacts/api-server/src/dev-aistudio.ts",
     "start": "NODE_ENV=production PORT=${PORT:-3000} ./scripts/node_modules/.bin/tsx artifacts/api-server/src/dev-aistudio.ts",
-    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*|bun/*) ;; *) echo \"Use pnpm or bun instead\" >&2; exit 1 ;; esac'",
+    "preinstall": "node -e \"const fs=require('fs'); ['package-lock.json','yarn.lock'].forEach(f=>{if(fs.existsSync(f))fs.rmSync(f)}); const ua=process.env.npm_config_user_agent||''; if(!ua.startsWith('pnpm/')&&!ua.startsWith('bun/')){console.error('Use pnpm or bun instead');process.exit(1)}\"",
     "build": "tsc --build && corepack pnpm --filter @workspace/api-server --filter @workspace/bias-website --filter scripts run typecheck && corepack pnpm --filter @workspace/api-server --filter @workspace/bias-website run build",
     "typecheck:libs": "tsc --build",
     "typecheck": "tsc --build && corepack pnpm --filter @workspace/api-server --filter @workspace/bias-website --filter scripts run typecheck"
   },
   "private": true,
-  "dependencies": {
-    "@replit/connectors-sdk": "^0.4.1"
-  },
   "devDependencies": {
     "prettier": "^3.9.5",
     "typescript": "~5.9.3"

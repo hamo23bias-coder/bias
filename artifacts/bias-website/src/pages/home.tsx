@@ -4,17 +4,21 @@ import { useI18n } from '@/lib/i18n';
 import { useLocation } from 'wouter';
 import {
   AnimatedCounter,
+  KineticTicker,
+  MagneticButton,
+  MaskedRevealText,
   ParallaxFrame,
   SpotlightCard,
 } from '@/components/motion/MotionPrimitives';
+import { TechBentoEcosystem } from '@/components/home/TechBentoEcosystem';
+import { ProjectPathFinder } from '@/components/home/ProjectPathFinder';
+import { StickyEngineeringProcess } from '@/components/home/StickyEngineeringProcess';
 
 const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
-const marqueeItems = [
-  'React', 'Node.js', 'Python', 'LLM / RAG', 'Flutter', 'Unity', 'Next.js',
-  'TensorFlow', 'PostgreSQL', 'FastAPI', 'TypeScript', 'Figma', 'n8n',
-  'React', 'Node.js', 'Python', 'LLM / RAG', 'Flutter', 'Unity', 'Next.js',
-  'TensorFlow', 'PostgreSQL', 'FastAPI', 'TypeScript', 'Figma', 'n8n',
+const techTickerItems = [
+  'React', 'TypeScript', 'Node.js', 'Python', 'LLM / RAG', 'AI Agents',
+  'Flutter', 'Next.js', 'PostgreSQL', 'FastAPI', 'Power BI', 'n8n Automation',
 ];
 
 const kpiData = [
@@ -122,7 +126,8 @@ export default function Home() {
   return (
     <Layout>
       {/* ── HERO ── */}
-      <section className="b-hero">
+      <section className="b-hero bh-hero-grain">
+        <div className="bh-hero-grain-layer" aria-hidden="true" />
         <motion.div
           className="b-hero-left"
           initial={{ opacity: 0, y: 22 }}
@@ -140,24 +145,28 @@ export default function Home() {
           </motion.div>
 
           <h1 className="b-hero-h1">
-            <span>{t('hero_t1')}</span><br />
-            <span className="b-grad-text">{t('hero_t2')}</span><br />
-            <span>{t('hero_t3')} </span>
-            <span className="b-stroke-text">{t('hero_t4')}</span>
+            <MaskedRevealText as="span" delay={0.05}>{t('hero_t1')}</MaskedRevealText><br />
+            <MaskedRevealText as="span" delay={0.14}>
+              <span className="b-grad-text">{t('hero_t2')}</span>
+            </MaskedRevealText><br />
+            <MaskedRevealText as="span" delay={0.22}>
+              <span>{t('hero_t3')} </span>
+              <span className="b-stroke-text">{t('hero_t4')}</span>
+            </MaskedRevealText>
           </h1>
 
           <p className="b-hero-body">{t('hero_body')}</p>
 
           <div className="b-hero-actions">
-            <motion.button
-              type="button"
-              className="b-btn-main"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('/services')}
-            >
-              {t('hero_btn1')}
-            </motion.button>
+            <MagneticButton>
+              <button
+                type="button"
+                className="b-btn-main"
+                onClick={() => navigate('/services')}
+              >
+                {t('hero_btn1')}
+              </button>
+            </MagneticButton>
             <motion.button
               type="button"
               className="b-btn-ghost"
@@ -235,14 +244,8 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* ── MARQUEE ── */}
-      <div className="b-marquee-wrap">
-        <div className="b-marquee-track">
-          {marqueeItems.map((item, i) => (
-            <div key={i} className="b-marquee-item">{item}</div>
-          ))}
-        </div>
-      </div>
+      {/* ── KINETIC TECH TICKER ── */}
+      <KineticTicker items={techTickerItems} variant="tech" speedSeconds={30} />
 
       {/* ── KPI BAR ── */}
       <section className="b-section" style={{ paddingBottom: 0, background: 'var(--navy-800)' }}>
@@ -377,6 +380,79 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* ── ENGINEERING BENTO ECOSYSTEM ── */}
+      <section className="b-section" style={{ background: 'var(--navy-900)' }}>
+        <div className="b-container">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: EASE_SMOOTH }}
+            style={{ maxWidth: 720, marginBottom: '2.5rem' }}
+          >
+            <div className="b-sec-eyebrow">
+              {lang === 'ar' ? 'منظومة Bias.tech الهندسية' : 'The Bias.tech Ecosystem'}
+            </div>
+            <h2 className="b-sec-title b-grad-text">
+              {lang === 'ar'
+                ? 'هندسة برمجية وذكاء اصطناعي يعملان كمنظومة واحدة'
+                : 'Engineering, Data & AI Built as One Connected System'}
+            </h2>
+            <p className="b-sec-subtitle" style={{ marginBottom: 0 }}>
+              {lang === 'ar'
+                ? 'من وكلاء الذكاء الاصطناعي ولوحات التحليلات إلى منصات الويب وتطبيقات الجوال الجاهزة للتوسع.'
+                : 'From production AI agents and analytics dashboards to scalable web and mobile software.'}
+            </p>
+          </motion.div>
+
+          <TechBentoEcosystem
+            onOpenAiStudio={() => {
+              navigate('/ai-studio');
+              window.scrollTo({ top: 0 });
+            }}
+            onOpenServices={() => {
+              navigate('/services');
+              window.scrollTo({ top: 0 });
+            }}
+            onStartProject={() => {
+              navigate('/start-project');
+              window.scrollTo({ top: 0 });
+            }}
+          />
+        </div>
+      </section>
+
+      {/* ── INTERACTIVE PROJECT PATH FINDER ── */}
+      <section className="b-section" style={{ background: 'var(--navy-800)' }}>
+        <div className="b-container">
+          <ProjectPathFinder onNavigate={(path) => navigate(path)} />
+        </div>
+      </section>
+
+      {/* ── STICKY SCROLL ENGINEERING PROCESS ── */}
+      <section className="b-section" style={{ background: 'var(--navy-900)' }}>
+        <div className="b-container">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: EASE_SMOOTH }}
+            style={{ maxWidth: 680, marginBottom: '2.75rem' }}
+          >
+            <div className="b-sec-eyebrow">
+              {lang === 'ar' ? 'منهجية التنفيذ' : 'How We Build'}
+            </div>
+            <h2 className="b-sec-title">
+              {lang === 'ar'
+                ? 'من الفكرة إلى الإطلاق الرسمي في 4 مراحل واضحة'
+                : 'From First Discovery Call to Production Launch in 4 Phases'}
+            </h2>
+          </motion.div>
+
+          <StickyEngineeringProcess />
+        </div>
+      </section>
 
       {/* ── CASE STUDIES ── */}
       <section className="b-section" style={{ background: 'var(--navy-900)' }}>
@@ -645,16 +721,16 @@ export default function Home() {
           <p style={{ color: 'var(--muted-light)', fontSize: '1rem', lineHeight: 1.9, maxWidth: 520, margin: '0 auto 2.5rem' }}>
             {t('contact_intro')}
           </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <motion.button
-              type="button"
-              className="b-btn-main"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('/start-project')}
-            >
-              {t('nav_cta')}
-            </motion.button>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
+            <MagneticButton>
+              <button
+                type="button"
+                className="b-btn-main"
+                onClick={() => navigate('/start-project')}
+              >
+                {t('nav_cta')}
+              </button>
+            </MagneticButton>
             <motion.a
               href="https://wa.me/249914700024"
               target="_blank"

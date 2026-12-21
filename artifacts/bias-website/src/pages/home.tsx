@@ -6,10 +6,9 @@ import {
   AnimatedCounter,
   KineticTicker,
   MagneticButton,
-  MaskedRevealText,
-  ParallaxFrame,
   SpotlightCard,
 } from '@/components/motion/MotionPrimitives';
+import { HomeHeroSection } from '@/components/home/HomeHeroSection';
 import { TechBentoEcosystem } from '@/components/home/TechBentoEcosystem';
 import { ProjectPathFinder } from '@/components/home/ProjectPathFinder';
 import { StickyEngineeringProcess } from '@/components/home/StickyEngineeringProcess';
@@ -126,123 +125,7 @@ export default function Home() {
   return (
     <Layout>
       {/* ── HERO ── */}
-      <section className="b-hero bh-hero-grain">
-        <div className="bh-hero-grain-layer" aria-hidden="true" />
-        <motion.div
-          className="b-hero-left"
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: EASE_SMOOTH }}
-        >
-          <motion.div
-            className="b-eyebrow"
-            initial={{ opacity: 0, x: isRTL ? 14 : -14 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: EASE_SMOOTH }}
-          >
-            <span className="b-eyebrow-dot" />
-            <span>{t('hero_eyebrow')}</span>
-          </motion.div>
-
-          <h1 className="b-hero-h1">
-            <MaskedRevealText as="span" delay={0.05}>{t('hero_t1')}</MaskedRevealText><br />
-            <MaskedRevealText as="span" delay={0.14}>
-              <span className="b-grad-text">{t('hero_t2')}</span>
-            </MaskedRevealText><br />
-            <MaskedRevealText as="span" delay={0.22}>
-              <span>{t('hero_t3')} </span>
-              <span className="b-stroke-text">{t('hero_t4')}</span>
-            </MaskedRevealText>
-          </h1>
-
-          <p className="b-hero-body">{t('hero_body')}</p>
-
-          <div className="b-hero-actions">
-            <MagneticButton>
-              <button
-                type="button"
-                className="b-btn-main"
-                onClick={() => navigate('/services')}
-              >
-                {t('hero_btn1')}
-              </button>
-            </MagneticButton>
-            <motion.button
-              type="button"
-              className="b-btn-ghost"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('/start-project')}
-            >
-              {t('hero_btn2')}
-            </motion.button>
-          </div>
-
-          <div className="b-hero-stats">
-            <div className="b-stat-item">
-              <div className="b-stat-n"><AnimatedCounter value={50} duration={1.2} /><span>+</span></div>
-              <div className="b-stat-l">{t('stat_projects')}</div>
-            </div>
-            <div className="b-stat-item">
-              <div className="b-stat-n"><AnimatedCounter value={35} duration={1.25} /><span>+</span></div>
-              <div className="b-stat-l">{t('stat_clients')}</div>
-            </div>
-            <div className="b-stat-item">
-              <div className="b-stat-n"><AnimatedCounter value={98} duration={1.35} /><span>%</span></div>
-              <div className="b-stat-l">{t('stat_satisfaction')}</div>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="b-hero-right"
-          initial={{ opacity: 0, scale: 0.96, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.15, ease: EASE_SMOOTH }}
-        >
-          <ParallaxFrame offset={24}>
-            <div className="b-dashboard-wrapper">
-            <img
-              src={`${import.meta.env.BASE_URL}dashboard.webp`}
-              alt={lang === 'ar' ? 'معاينة لوحة تحليلات بياس' : 'Bias Analytics Dashboard Preview'}
-              width={1400}
-              height={778}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="b-dashboard-img"
-            />
-            <motion.div
-              className="b-metric-badge b-badge-top"
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div className="b-badge-label">{lang === 'ar' ? 'نمو الإيرادات' : 'Revenue Growth'}</div>
-              <div className="b-badge-value">+25%</div>
-              <div className="b-badge-trend">{lang === 'ar' ? 'سنوياً' : 'YoY'}</div>
-            </motion.div>
-            <motion.div
-              className="b-metric-badge b-badge-bottom"
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 5.2, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div className="b-badge-label">{lang === 'ar' ? 'رؤى AI' : 'AI Insights'}</div>
-              <div className="b-badge-value">98.2%</div>
-              <div className="b-badge-trend">{lang === 'ar' ? 'الدقة' : 'Accuracy'}</div>
-            </motion.div>
-            <motion.div
-              className="b-metric-badge b-badge-side"
-              animate={{ y: [0, -4, 0] }}
-              transition={{ duration: 4.8, delay: 0.8, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div className="b-badge-label">{lang === 'ar' ? 'أداء النموذج' : 'Performance'}</div>
-              <div className="b-badge-value">94.7%</div>
-              <div className="b-badge-trend">{lang === 'ar' ? 'نموذج AI' : 'Model'}</div>
-            </motion.div>
-            </div>
-          </ParallaxFrame>
-        </motion.div>
-      </section>
+      <HomeHeroSection onNavigate={(path) => navigate(path)} />
 
       {/* ── KINETIC TECH TICKER ── */}
       <KineticTicker items={techTickerItems} variant="tech" speedSeconds={30} />

@@ -1,152 +1,363 @@
 import { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useLocation } from 'wouter';
-import { Menu, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Globe,
+  Mail,
+  Menu,
+  MessageCircle,
+  Send,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
+import { EASE_PREMIUM } from '@/components/motion/MotionPrimitives';
+
+interface NavItem {
+  path: string;
+  label: string;
+  isActive: boolean;
+  isMarketing?: boolean;
+}
 
 export function Navbar() {
   const { t, lang, setLang, isRTL } = useI18n();
+  const isAr = lang === 'ar';
+  const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [location, navigate] = useLocation();
+  const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const goto = (path: string) => {
+  // Close mobile drawer on route change
+  useEffect(() => {
     setMobileOpen(false);
+  }, [location]);
+
+  // Lock body scroll and listen for Escape while mobile drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileOpen]);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    // Allow standard middle-click / ctrl-click / cmd-click to open in new tab
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    setMobileOpen(false);
+    if (location === path) {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      return;
+    }
     navigate(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const isActive = (path: string) => location === path;
+  const navItems: NavItem[] = [
+    { path: '/', label: isAr ? 'الرئيسية' : 'Home', isActive: location === '/' },
+    { path: '/services', label: t('nav_services'), isActive: location === '/services' },
+    { path: '/ai-studio', label: t('nav_ai'), isActive: location === '/ai-studio' },
+    {
+      path: '/marketing',
+      label: t('nav_marketing'),
+      isActive: location.startsWith('/marketing'),
+      isMarketing: true,
+    },
+    { path: '/work', label: t('nav_work'), isActive: location === '/work' },
+  ];
+
+  const slideX = isRTL ? '-100%' : '100%';
 
   return (
     <>
-      <nav className={`b-nav${scrolled ? ' scrolled' : ''}${isRTL ? '' : ' ltr'}`} id="nav">
-        <div className="b-nav-inner">
-          <a className="b-logo" onClick={() => goto('/')} style={{ cursor: 'pointer' }}>
-            <img className="b-logo-img" src={`${import.meta.env.BASE_URL}logo-b.webp`} alt="Bias logo" width={36} height={36} style={{ margin: 0, padding: 0, display: 'block', marginInlineEnd: '-8px' }} />
-            <span style={{ margin: 0, padding: 0, lineHeight: 1 }}>{t('logo')}</span>
+      <header className={`bhd-header ${scrolled ? 'is-scrolled' : ''}`} role="banner">
+        <div className="bhd-bar">
+          {/* ── Brand Mark ── */}
+          <a
+            href="/"
+            className="bhd-brand"
+            onClick={(e) => handleLinkClick(e, '/')}
+            aria-label={isAr ? 'العودة إلى الرئيسية — Bias.tech' : 'Bias.tech Home'}
+          >
+            <span className="bhd-logo-mark">
+              <img
+                src={`${import.meta.env.BASE_URL}logo-b.webp`}
+                alt=""
+                width={32}
+                height={32}
+                className="bhd-logo-img"
+              />
+            </span>
+            <span className="bhd-wordmark" dir="ltr">
+              <strong>Bias</strong>
+              <span className="bhd-wordmark-dot">.</span>
+              <span className="bhd-wordmark-ext">tech</span>
+            </span>
           </a>
 
-          <ul className="b-nav-links">
-            <li className="desktop-link">
-              <span
-                className={`b-nav-link${isActive('/') ? ' active' : ''}`}
-                onClick={() => goto('/')}
-              >
-                {lang === 'ar' ? 'الرئيسية' : 'Home'}
-              </span>
-            </li>
-            <li className="desktop-link">
-              <span
-                className={`b-nav-link${isActive('/services') ? ' active' : ''}`}
-                onClick={() => goto('/services')}
-              >
-                {t('nav_services')}
-              </span>
-            </li>
-            <li className="desktop-link">
-              <span
-                className={`b-nav-link${isActive('/ai-studio') ? ' active' : ''}`}
-                onClick={() => goto('/ai-studio')}
-              >
-                {t('nav_ai')}
-              </span>
-            </li>
-            <li className="desktop-link">
-              <span
-                className={`b-nav-link${location.startsWith('/marketing') ? ' active' : ''}`}
-                onClick={() => goto('/marketing')}
-                style={{ color: '#FF6B35', fontWeight: 700 }}
-              >
-                {t('nav_marketing')}
-              </span>
-            </li>
-            <li className="desktop-link">
-              <span
-                className={`b-nav-link${isActive('/work') ? ' active' : ''}`}
-                onClick={() => goto('/work')}
-              >
-                {t('nav_work')}
-              </span>
-            </li>
-            <li>
-              <span className="b-nav-cta" onClick={() => goto('/start-project')}>
-                {t('nav_cta')}
-              </span>
-            </li>
-            <li>
-              <button
-                className="b-lang-switch"
-                onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              >
-                <span style={{ fontSize: '0.85rem' }}>🌐</span>
-                <span>{lang === 'ar' ? 'EN' : 'العربية'}</span>
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                className="b-mobile-menu-btn"
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-expanded={mobileOpen}
-                aria-label={lang === 'ar' ? 'القائمة' : 'Menu'}
-              >
-                {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-              </button>
-            </li>
-          </ul>
-        </div>
-      </nav>
+          {/* ── Center Glass Nav Pill (Desktop) ── */}
+          <nav
+            className="bhd-nav"
+            aria-label={isAr ? 'التنقل الرئيسي' : 'Primary navigation'}
+          >
+            <ul className="bhd-nav-list">
+              {navItems.map((item) => (
+                <li key={item.path}>
+                  <a
+                    href={item.path}
+                    onClick={(e) => handleLinkClick(e, item.path)}
+                    aria-current={item.isActive ? 'page' : undefined}
+                    className={`bhd-nav-link ${item.isActive ? 'is-active' : ''} ${
+                      item.isMarketing ? 'is-marketing' : ''
+                    }`}
+                  >
+                    {item.isActive && !item.isMarketing && (
+                      <motion.span
+                        layoutId="bhdActiveNavPill"
+                        className="bhd-nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    {item.isActive && item.isMarketing && (
+                      <motion.span
+                        layoutId="bhdActiveNavPill"
+                        className="bhd-nav-active-pill is-marketing"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className="bhd-nav-link-inner">
+                      {item.isMarketing && <span className="bhd-mkt-dot" aria-hidden="true" />}
+                      <span>{item.label}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-      {mobileOpen && (
-        <div className="b-mobile-drawer" dir={isRTL ? 'rtl' : 'ltr'}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <span style={{ fontWeight: 800, color: '#f8fafc', fontSize: '1.1rem' }}>Bias.tech</span>
+          {/* ── Right / End Actions Cluster ── */}
+          <div className="bhd-actions">
             <button
               type="button"
-              className="b-mobile-menu-btn"
-              onClick={() => setMobileOpen(false)}
-              aria-label={lang === 'ar' ? 'إغلاق القائمة' : 'Close menu'}
+              className="bhd-lang-btn"
+              onClick={() => setLang(isAr ? 'en' : 'ar')}
+              aria-label={isAr ? 'Switch language to English' : 'التبديل إلى اللغة العربية'}
             >
-              <X size={18} />
+              <Globe size={15} strokeWidth={2} aria-hidden="true" />
+              <span>{isAr ? 'EN' : 'العربية'}</span>
+            </button>
+
+            <a
+              href="/start-project"
+              onClick={(e) => handleLinkClick(e, '/start-project')}
+              className={`bhd-cta-btn ${location === '/start-project' ? 'is-current' : ''}`}
+              aria-current={location === '/start-project' ? 'page' : undefined}
+            >
+              <Send size={14} strokeWidth={2.2} className="bhd-cta-icon" aria-hidden="true" />
+              <span>{t('nav_cta')}</span>
+            </a>
+
+            <button
+              type="button"
+              className="bhd-menu-btn"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="bhd-mobile-drawer"
+              aria-label={
+                mobileOpen
+                  ? isAr
+                    ? 'إغلاق القائمة'
+                    : 'Close menu'
+                  : isAr
+                    ? 'فتح القائمة'
+                    : 'Open menu'
+              }
+            >
+              {mobileOpen ? <X size={19} /> : <Menu size={19} />}
             </button>
           </div>
-          {[
-            { path: '/', label: lang === 'ar' ? 'الرئيسية' : 'Home' },
-            { path: '/services', label: t('nav_services') },
-            { path: '/ai-studio', label: t('nav_ai') },
-            { path: '/marketing', label: lang === 'ar' ? 'قسم التسويق (Bias Marketing)' : 'Bias Marketing', highlight: true },
-            { path: '/work', label: t('nav_work') },
-            { path: '/start-project', label: t('nav_cta') },
-          ].map((item) => (
-            <button
-              key={item.path}
-              type="button"
-              onClick={() => goto(item.path)}
-              style={{
-                textAlign: isRTL ? 'right' : 'left',
-                padding: '0.9rem 0.75rem',
-                borderRadius: 10,
-                border: item.highlight ? '1px solid rgba(255,107,53,0.45)' : '1px solid rgba(56,102,255,0.14)',
-                background: item.highlight ? 'rgba(255,107,53,0.1)' : 'rgba(15,23,42,0.7)',
-                color: item.highlight ? '#FF6B35' : '#f8fafc',
-                fontWeight: 700,
-                fontSize: '0.95rem',
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
         </div>
-      )}
+      </header>
+
+      {/* ── Flagship Animated Mobile Glass Drawer ── */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <div
+            className="bhd-drawer-root"
+            role="dialog"
+            aria-modal="true"
+            id="bhd-mobile-drawer"
+            aria-label={isAr ? 'قائمة التنقل' : 'Navigation menu'}
+          >
+            <motion.div
+              className="bhd-drawer-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setMobileOpen(false)}
+            />
+
+            <motion.aside
+              className="bhd-drawer-panel"
+              dir={isRTL ? 'rtl' : 'ltr'}
+              initial={prefersReduced ? { opacity: 0 } : { x: slideX, opacity: 0.7 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={prefersReduced ? { opacity: 0 } : { x: slideX, opacity: 0.7 }}
+              transition={{ duration: 0.3, ease: EASE_PREMIUM }}
+            >
+              {/* Drawer Header */}
+              <div className="bhd-drawer-head">
+                <a
+                  href="/"
+                  className="bhd-brand"
+                  onClick={(e) => handleLinkClick(e, '/')}
+                >
+                  <span className="bhd-logo-mark">
+                    <img
+                      src={`${import.meta.env.BASE_URL}logo-b.webp`}
+                      alt=""
+                      width={28}
+                      height={28}
+                      className="bhd-logo-img"
+                    />
+                  </span>
+                  <span className="bhd-wordmark" dir="ltr">
+                    <strong>Bias</strong>
+                    <span className="bhd-wordmark-dot">.</span>
+                    <span className="bhd-wordmark-ext">tech</span>
+                  </span>
+                </a>
+
+                <button
+                  type="button"
+                  className="bhd-drawer-close"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label={isAr ? 'إغلاق القائمة' : 'Close menu'}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Drawer Nav Links */}
+              <nav className="bhd-drawer-nav" aria-label={isAr ? 'روابط الهاتف' : 'Mobile links'}>
+                {navItems.map((item, idx) => (
+                  <motion.a
+                    key={item.path}
+                    href={item.path}
+                    onClick={(e) => handleLinkClick(e, item.path)}
+                    aria-current={item.isActive ? 'page' : undefined}
+                    initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.24, delay: 0.04 + idx * 0.04, ease: EASE_PREMIUM }}
+                    className={`bhd-drawer-link ${item.isActive ? 'is-active' : ''} ${
+                      item.isMarketing ? 'is-marketing' : ''
+                    }`}
+                  >
+                    <span className="bhd-drawer-link-left">
+                      {item.isMarketing ? (
+                        <span className="bhd-mkt-dot" aria-hidden="true" />
+                      ) : (
+                        <span className="bhd-drawer-idx" dir="ltr">
+                          0{idx + 1}
+                        </span>
+                      )}
+                      <span>
+                        {item.isMarketing
+                          ? isAr
+                            ? 'قسم التسويق (Bias Marketing)'
+                            : 'Bias Marketing Division'
+                          : item.label}
+                      </span>
+                    </span>
+                    <ArrowIcon size={15} className="bhd-drawer-arrow" aria-hidden="true" />
+                  </motion.a>
+                ))}
+              </nav>
+
+              {/* Drawer Quick Advisor + CTA */}
+              <div className="bhd-drawer-actions">
+                <a
+                  href="/start-project"
+                  onClick={(e) => handleLinkClick(e, '/start-project')}
+                  className="bhx-btn bhx-btn--primary bhd-drawer-cta"
+                >
+                  <Send size={15} strokeWidth={2.2} className="bhx-btn-icon" />
+                  <span>{t('nav_cta')}</span>
+                </a>
+
+                <button
+                  type="button"
+                  className="bhx-btn bhx-btn--glass bhd-drawer-cta"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    window.dispatchEvent(
+                      new CustomEvent('bias:open-assistant', {
+                        detail: {
+                          prompt: isAr
+                            ? 'مرحباً، أريد استشارة سريعة حول خدمات Bias.tech.'
+                            : 'Hi, I would like quick guidance on Bias.tech services.',
+                        },
+                      }),
+                    );
+                  }}
+                >
+                  <Sparkles size={15} />
+                  <span>{isAr ? 'مستشار Bias الذكي' : 'Bias AI Advisor'}</span>
+                </button>
+              </div>
+
+              {/* Drawer Footer Contacts & Language */}
+              <div className="bhd-drawer-foot">
+                <button
+                  type="button"
+                  className="bhd-drawer-lang"
+                  onClick={() => setLang(isAr ? 'en' : 'ar')}
+                >
+                  <Globe size={15} />
+                  <span>{isAr ? 'Switch to English' : 'التبديل إلى العربية'}</span>
+                </button>
+
+                <div className="bhd-drawer-contacts">
+                  <a href="mailto:hamo23bias@gmail.com" className="bhd-drawer-contact">
+                    <Mail size={14} />
+                    <span dir="ltr">hamo23bias@gmail.com</span>
+                  </a>
+                  <a
+                    href="https://wa.me/249914700024"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bhd-drawer-contact"
+                  >
+                    <MessageCircle size={14} />
+                    <span dir="ltr">+249 914 700 024</span>
+                  </a>
+                </div>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
-

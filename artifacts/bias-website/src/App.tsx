@@ -24,9 +24,16 @@ const NotFound = lazy(() => import('@/pages/not-found'));
 // Lazy-load admin routes so Recharts & dashboard code stay out of the public bundle
 const AdminLogin = lazy(() => import('@/pages/admin/login'));
 const AdminDashboard = lazy(() => import('@/pages/admin/dashboard'));
+const AdminAnalytics = lazy(() => import('@/pages/admin/analytics'));
 const AdminLeads = lazy(() => import('@/pages/admin/leads'));
+const AdminMarketing = lazy(() => import('@/pages/admin/marketing'));
 const AdminBlog = lazy(() => import('@/pages/admin/blog'));
 const AdminPortfolio = lazy(() => import('@/pages/admin/portfolio'));
+const AdminPages = lazy(() => import('@/pages/admin/pages'));
+const AdminMedia = lazy(() => import('@/pages/admin/media'));
+const AdminAiKeys = lazy(() => import('@/pages/admin/ai-keys'));
+const AdminUsers = lazy(() => import('@/pages/admin/users'));
+const AdminSystem = lazy(() => import('@/pages/admin/system'));
 
 const queryClient = new QueryClient();
 
@@ -93,10 +100,24 @@ function Router() {
             </AdminGuard>
           )}
         </Route>
+        <Route path="/admin/analytics">
+          {() => (
+            <AdminGuard>
+              <AdminAnalytics />
+            </AdminGuard>
+          )}
+        </Route>
         <Route path="/admin/leads">
           {() => (
             <AdminGuard>
               <AdminLeads />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/marketing">
+          {() => (
+            <AdminGuard>
+              <AdminMarketing />
             </AdminGuard>
           )}
         </Route>
@@ -111,6 +132,41 @@ function Router() {
           {() => (
             <AdminGuard>
               <AdminPortfolio />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/pages">
+          {() => (
+            <AdminGuard>
+              <AdminPages />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/media">
+          {() => (
+            <AdminGuard>
+              <AdminMedia />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/ai-keys">
+          {() => (
+            <AdminGuard>
+              <AdminAiKeys />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/users">
+          {() => (
+            <AdminGuard>
+              <AdminUsers />
+            </AdminGuard>
+          )}
+        </Route>
+        <Route path="/admin/system">
+          {() => (
+            <AdminGuard>
+              <AdminSystem />
             </AdminGuard>
           )}
         </Route>

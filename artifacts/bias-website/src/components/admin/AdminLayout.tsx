@@ -1,107 +1,301 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
+import {
+  Activity,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Globe,
+  Image as ImageIcon,
+  Inbox,
+  KeyRound,
+  LayoutDashboard,
+  Layers,
+  LogOut,
+  Megaphone,
+  Menu,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import { useAdminAuth } from '@/lib/admin-auth';
+import { useI18n } from '@/lib/i18n';
 
-interface NavItem { label: string; href: string; icon: ReactNode }
+interface NavGroup {
+  id: string;
+  label: { ar: string; en: string };
+  items: Array<{
+    href: string;
+    label: { ar: string; en: string };
+    icon: typeof LayoutDashboard;
+    accent?: 'orange' | 'cyan';
+  }>;
+}
 
-const navItems: NavItem[] = [
+const NAV_GROUPS: NavGroup[] = [
   {
-    label: 'لوحة التحكم',
-    href: '/admin/dashboard',
-    icon: (
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-    ),
+    id: 'command',
+    label: { ar: 'القيادة والتحليلات', en: 'Command & Analytics' },
+    items: [
+      { href: '/admin/dashboard', label: { ar: 'لوحة القيادة', en: 'Dashboard' }, icon: LayoutDashboard },
+      { href: '/admin/analytics', label: { ar: 'تحليلات الموقع', en: 'Website Analytics' }, icon: BarChart3 },
+    ],
   },
   {
-    label: 'العملاء المحتملون',
-    href: '/admin/leads',
-    icon: (
-      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    ),
+    id: 'growth',
+    label: { ar: 'العملاء والنمو', en: 'Requests & Growth' },
+    items: [
+      { href: '/admin/leads', label: { ar: 'الطلبات والاستشارات', en: 'Leads & Consultations' }, icon: Inbox },
+      { href: '/admin/marketing', label: { ar: 'Bias Marketing', en: 'Bias Marketing' }, icon: Megaphone, accent: 'orange' },
+    ],
   },
   {
-    label: 'المدونة',
-    href: '/admin/blog',
-    icon: (
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-    ),
+    id: 'content',
+    label: { ar: 'المحتوى والأصول', en: 'Content & Assets' },
+    items: [
+      { href: '/admin/portfolio', label: { ar: 'المشاريع والبورتفوليو', en: 'Portfolio / Projects' }, icon: Briefcase },
+      { href: '/admin/blog', label: { ar: 'المدونة والمقالات', en: 'Blog / Articles' }, icon: BookOpen },
+      { href: '/admin/pages', label: { ar: 'الصفحات والخدمات', en: 'Pages & Services' }, icon: Layers },
+      { href: '/admin/media', label: { ar: 'مكتبة الوسائط', en: 'Media Library' }, icon: ImageIcon },
+    ],
   },
   {
-    label: 'البورتفوليو',
-    href: '/admin/portfolio',
-    icon: (
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-    ),
+    id: 'platform',
+    label: { ar: 'المنصة والحوكمة', en: 'Platform & Governance' },
+    items: [
+      { href: '/admin/ai-keys', label: { ar: 'مفاتيح AI Studio', en: 'AI Studio Keys' }, icon: KeyRound, accent: 'cyan' },
+      { href: '/admin/users', label: { ar: 'المشرفون والصلاحيات', en: 'Admins & Roles' }, icon: ShieldCheck },
+      { href: '/admin/system', label: { ar: 'السجل وSEO والنظام', en: 'Logs, SEO & System' }, icon: Activity },
+    ],
   },
 ];
 
+const SIDEBAR_STORAGE_KEY = 'bias_admin_sidebar_collapsed';
+
 export function AdminLayout({ children }: { children: ReactNode }) {
   const { user, logout } = useAdminAuth();
+  const { lang, setLang, isRTL } = useI18n();
   const [location] = useLocation();
+  const [collapsed, setCollapsed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? '1' : '0');
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileOpen]);
+
+  const currentNav = NAV_GROUPS.flatMap((g) => g.items).find(
+    (item) => location === item.href || location.startsWith(`${item.href}/`),
+  );
+
+  const CollapseIcon = isRTL
+    ? collapsed ? ChevronLeft : ChevronRight
+    : collapsed ? ChevronRight : ChevronLeft;
+
+  const renderNavContent = (isMobileDrawer = false) => (
+    <>
+      <div className="bx-brand-row">
+        <Link href="/admin/dashboard" className="bx-brand" aria-label="Bias.tech Control Center">
+          <span className="bx-brand-mark">
+            <img src={`${import.meta.env.BASE_URL}logo-b.webp`} alt="" width={22} height={22} />
+          </span>
+          {(!collapsed || isMobileDrawer) && (
+            <span className="bx-brand-text" dir="ltr">
+              <strong>Bias</strong>
+              <em>.tech</em>
+              <small>HQ</small>
+            </span>
+          )}
+        </Link>
+        {isMobileDrawer && (
+          <button
+            type="button"
+            className="bx-icon-btn"
+            onClick={() => setMobileOpen(false)}
+            aria-label={lang === 'ar' ? 'إغلاق القائمة' : 'Close navigation'}
+          >
+            <X size={18} />
+          </button>
+        )}
+      </div>
+
+      <nav className="bx-nav" aria-label={lang === 'ar' ? 'تنقل لوحة التحكم' : 'Admin navigation'}>
+        {NAV_GROUPS.map((group) => (
+          <div key={group.id} className="bx-nav-group">
+            {(!collapsed || isMobileDrawer) && (
+              <div className="bx-nav-group-label">{group.label[lang]}</div>
+            )}
+            {group.items.map((item) => {
+              const Icon = item.icon;
+              const active = location === item.href || location.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`bx-nav-link ${active ? 'is-active' : ''} ${
+                    item.accent === 'orange' ? 'is-orange' : item.accent === 'cyan' ? 'is-cyan' : ''
+                  }`}
+                  title={collapsed && !isMobileDrawer ? item.label[lang] : undefined}
+                >
+                  <span className="bx-nav-icon" aria-hidden="true">
+                    <Icon size={17} strokeWidth={2} />
+                  </span>
+                  {(!collapsed || isMobileDrawer) && <span className="bx-nav-label">{item.label[lang]}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </nav>
+
+      <div className="bx-sidebar-foot">
+        {user && (
+          <div className={`bx-user-card ${collapsed && !isMobileDrawer ? 'is-compact' : ''}`}>
+            <span className="bx-user-avatar" aria-hidden="true">
+              {user.name?.[0]?.toUpperCase() || 'A'}
+            </span>
+            {(!collapsed || isMobileDrawer) && (
+              <div className="bx-user-meta">
+                <strong>{user.name}</strong>
+                <span className="bx-user-role">{user.role}</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        <button
+          type="button"
+          className="bx-logout-btn"
+          onClick={logout}
+          title={lang === 'ar' ? 'تسجيل الخروج' : 'Sign out'}
+        >
+          <LogOut size={16} aria-hidden="true" />
+          {(!collapsed || isMobileDrawer) && (
+            <span>{lang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}</span>
+          )}
+        </button>
+      </div>
+    </>
+  );
 
   return (
-    <div className="adm-root">
-      {/* Sidebar */}
-      <aside className="adm-sidebar">
-        {/* Logo */}
-        <div className="adm-logo-wrap">
-          <Link href="/" className="adm-logo">
-            <span className="adm-logo-dot" />
-            <span>Bias</span>
-            <em>.tech</em>
-          </Link>
-          <div className="adm-logo-badge">Admin</div>
-        </div>
-
-        {/* Nav */}
-        <nav className="adm-nav">
-          {navItems.map(item => {
-            const active = location === item.href || location.startsWith(item.href);
-            return (
-              <Link key={item.href} href={item.href} className={`adm-nav-item ${active ? 'active' : ''}`}>
-                <span className="adm-nav-icon">{item.icon}</span>
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* User */}
-        <div className="adm-sidebar-footer">
-          {user && (
-            <div className="adm-user">
-              <div className="adm-user-avatar">
-                {user.name?.[0]?.toUpperCase() || 'A'}
-              </div>
-              <div className="adm-user-info">
-                <div className="adm-user-name">{user.name}</div>
-                <div className="adm-user-role">{user.role}</div>
-              </div>
-            </div>
-          )}
-          <button className="adm-logout" onClick={logout} title="تسجيل الخروج">
-            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span>خروج</span>
-          </button>
-        </div>
+    <div className={`bx-shell ${collapsed ? 'is-collapsed' : ''}`} dir={isRTL ? 'rtl' : 'ltr'}>
+      {/* Desktop Sidebar */}
+      <aside className="bx-sidebar">
+        {renderNavContent(false)}
+        <button
+          type="button"
+          className="bx-collapse-toggle"
+          onClick={toggleCollapsed}
+          aria-label={collapsed ? (lang === 'ar' ? 'توسيع القائمة' : 'Expand sidebar') : (lang === 'ar' ? 'طي القائمة' : 'Collapse sidebar')}
+        >
+          <CollapseIcon size={14} />
+        </button>
       </aside>
 
-      {/* Main */}
-      <main className="adm-main">
-        {children}
-      </main>
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="bx-drawer-root" role="dialog" aria-modal="true">
+          <div className="bx-drawer-backdrop" onClick={() => setMobileOpen(false)} />
+          <aside className="bx-drawer-panel">{renderNavContent(true)}</aside>
+        </div>
+      )}
+
+      {/* Main Column */}
+      <div className="bx-main-col">
+        <header className="bx-topbar">
+          <div className="bx-topbar-start">
+            <button
+              type="button"
+              className="bx-icon-btn bx-mobile-trigger"
+              onClick={() => setMobileOpen(true)}
+              aria-label={lang === 'ar' ? 'فتح القائمة' : 'Open menu'}
+            >
+              <Menu size={19} />
+            </button>
+            <div className="bx-breadcrumb">
+              <span dir="ltr">Bias.tech</span>
+              <span className="bx-bc-sep">/</span>
+              <strong>{currentNav ? currentNav.label[lang] : lang === 'ar' ? 'الإدارة' : 'Admin'}</strong>
+            </div>
+          </div>
+
+          <div className="bx-topbar-end">
+            <Link href="/" className="bx-top-pill" title={lang === 'ar' ? 'فتح الموقع العام' : 'Open live site'}>
+              <ExternalLink size={13} aria-hidden="true" />
+              <span>{lang === 'ar' ? 'الموقع العام' : 'Live Site'}</span>
+            </Link>
+            <button
+              type="button"
+              className="bx-top-pill"
+              onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
+              aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
+            >
+              <Globe size={13} aria-hidden="true" />
+              <span>{lang === 'ar' ? 'EN' : 'العربية'}</span>
+            </button>
+          </div>
+        </header>
+
+        <main className="bx-content">{children}</main>
+      </div>
     </div>
   );
 }
 
-export function AdminPageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
+export function AdminPageHeader({
+  title,
+  subtitle,
+  action,
+  badge,
+}: {
+  title: string;
+  subtitle?: string;
+  action?: ReactNode;
+  badge?: ReactNode;
+}) {
   return (
-    <div className="adm-page-header">
-      <div>
-        <h1 className="adm-page-title">{title}</h1>
-        {subtitle && <p className="adm-page-sub">{subtitle}</p>}
+    <div className="bx-page-head">
+      <div className="bx-page-head-main">
+        <div className="bx-page-title-row">
+          <h1>{title}</h1>
+          {badge}
+        </div>
+        {subtitle && <p>{subtitle}</p>}
       </div>
-      {action && <div className="adm-page-action">{action}</div>}
+      {action && <div className="bx-page-head-action">{action}</div>}
     </div>
   );
 }

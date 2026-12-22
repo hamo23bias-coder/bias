@@ -1,202 +1,464 @@
-import { motion } from 'framer-motion';
+import { useMemo, useRef, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bot,
+  MessageCircle,
+  RotateCcw,
+  Search,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+  X,
+} from 'lucide-react';
 import { Layout } from '@/components/layout';
 import { useI18n } from '@/lib/i18n';
 import { useLocation } from 'wouter';
-import { EASE_PREMIUM, SpotlightCard } from '@/components/motion/MotionPrimitives';
-
-const allServices = [
-  {
-    num: '01',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.1-.4 2.1-1.1 2.9L12 12l-2.9-3.1A4 4 0 0 1 12 2z"/><path d="M12 12l-2.9 3.1A4 4 0 0 0 12 22a4 4 0 0 0 2.9-6.9L12 12z"/></svg>,
-    nameKey: 'svc1_name' as const, toolsKey: 'svc1_tools' as const, pctKey: 'svc1_pct' as const, pct: 0.95,
-  },
-  {
-    num: '02',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
-    nameKey: 'svc2_name' as const, toolsKey: 'svc2_tools' as const, pctKey: 'svc2_pct' as const, pct: 0.90,
-  },
-  {
-    num: '03',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>,
-    nameKey: 'svc3_name' as const, toolsKey: 'svc3_tools' as const, pctKey: 'svc3_pct' as const, pct: 0.95,
-  },
-  {
-    num: '04',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>,
-    nameKey: 'svc4_name' as const, toolsKey: 'svc4_tools' as const, pctKey: 'svc4_pct' as const, pct: 0.88,
-  },
-  {
-    num: '05',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>,
-    nameKey: 'svc5_name' as const, toolsKey: 'svc5_tools' as const, pctKey: 'svc5_pct' as const, pct: 0.92,
-  },
-  {
-    num: '06',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
-    nameKey: 'svc6_name' as const, toolsKey: 'svc6_tools' as const, pctKey: 'svc6_pct' as const, pct: 0.88,
-  },
-  {
-    num: '07',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
-    nameKey: 'svc7_name' as const, toolsKey: 'svc7_tools' as const, pctKey: 'svc7_pct' as const, pct: 0.85,
-  },
-  {
-    num: '08',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>,
-    nameKey: 'svc8_name' as const, toolsKey: 'svc8_tools' as const, pctKey: 'svc8_pct' as const, pct: 0.80,
-  },
-  {
-    num: '09',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>,
-    nameKey: 'svc9_name' as const, toolsKey: 'svc9_tools' as const, pctKey: 'svc9_pct' as const, pct: 0.90,
-  },
-  {
-    num: '10',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>,
-    nameKey: 'svc10_name' as const, toolsKey: 'svc10_tools' as const, pctKey: 'svc10_pct' as const, pct: 0.88,
-  },
-  {
-    num: '11',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>,
-    nameKey: 'svc11_name' as const, toolsKey: 'svc11_tools' as const, pctKey: 'svc11_pct' as const, pct: 0.90,
-  },
-  {
-    num: '12',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
-    nameKey: 'svc12_name' as const, toolsKey: 'svc12_tools' as const, pctKey: 'svc12_pct' as const, pct: 0.85,
-  },
-  {
-    num: '13',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>,
-    nameKey: 'svc13_name' as const, toolsKey: 'svc13_tools' as const, pctKey: 'svc13_pct' as const, pct: 0.92,
-  },
-  {
-    num: '14',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>,
-    nameKey: 'svc14_name' as const, toolsKey: 'svc14_tools' as const, pctKey: 'svc14_pct' as const, pct: 0.90,
-  },
-  {
-    num: '15',
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>,
-    nameKey: 'svc15_name' as const, toolsKey: 'svc15_tools' as const, pctKey: 'svc15_pct' as const, pct: 0.93,
-  },
-];
+import {
+  EASE_PREMIUM,
+  MagneticButton,
+  SpotlightCard,
+} from '@/components/motion/MotionPrimitives';
+import {
+  ALL_SERVICES,
+  SERVICE_CATEGORIES,
+  splitServiceSummary,
+  type ServiceCategory,
+  type ServiceItem,
+} from '@/components/services/servicesData';
+import { ServicesHero } from '@/components/services/ServicesHero';
+import { ServiceCardVisual } from '@/components/services/ServiceCardVisual';
+import { ServiceDetailDrawer } from '@/components/services/ServiceDetailDrawer';
 
 export default function Services() {
-  const { t, lang } = useI18n();
+  const { t, lang, isRTL } = useI18n();
+  const isAr = lang === 'ar';
+  const prefersReduced = useReducedMotion();
   const [, navigate] = useLocation();
+  const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
+
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory>('all');
+  const [query, setQuery] = useState('');
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+  const catalogRef = useRef<HTMLElement>(null);
+
+  const filteredServices = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ALL_SERVICES.filter((svc) => {
+      const catOk = activeCategory === 'all' || svc.category === activeCategory;
+      if (!catOk) return false;
+      if (!q) return true;
+      const name = t(svc.nameKey).toLowerCase();
+      const tools = t(svc.toolsKey).toLowerCase();
+      const tags = svc.tags.join(' ').toLowerCase();
+      return name.includes(q) || tools.includes(q) || tags.includes(q) || svc.num.includes(q);
+    });
+  }, [activeCategory, query, t]);
+
+  const scrollToCatalog = (cat: ServiceCategory) => {
+    setActiveCategory(cat);
+    catalogRef.current?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const getCategoryCount = (cat: ServiceCategory) =>
+    cat === 'all'
+      ? ALL_SERVICES.length
+      : ALL_SERVICES.filter((s) => s.category === cat).length;
+
+  const engagementModels = [
+    {
+      icon: <Wrench size={20} strokeWidth={1.9} />,
+      num: '01',
+      title: isAr ? 'بناء منتج متكامل' : 'End-to-End Product Build',
+      desc: isAr
+        ? 'من الاستكشاف والتصميم وحتى تطوير الواجهة والخلفية والنشر السحابي والتوثيق الكامل.'
+        : 'From discovery and UX prototyping through full-stack engineering, deployment, and docs.',
+    },
+    {
+      icon: <Bot size={20} strokeWidth={1.9} />,
+      num: '02',
+      title: isAr ? 'دمج AI وأتمتة العمليات' : 'AI & Workflow Integration',
+      desc: isAr
+        ? 'ربط وكلاء الذكاء الاصطناعي وأنظمة RAG وأتمتة المهام مباشرةً مع موقعك وأدوات شركتك القائمة.'
+        : 'Plugging AI agents, RAG retrieval, and automated workflows into your existing tools.',
+    },
+    {
+      icon: <ShieldCheck size={20} strokeWidth={1.9} />,
+      num: '03',
+      title: isAr ? 'تطوير مستمر وتحسين الأداء' : 'Ongoing Engineering Support',
+      desc: isAr
+        ? 'مرافقة تقنية مرنة لإضافة مزايا جديدة، تعزيز الأمان، ومراقبة استقرار النظام مع نمو المستخدمين.'
+        : 'Flexible engineering partnership for new features, hardening, and reliability as you grow.',
+    },
+  ];
+
+  const marketingTracks = isAr
+    ? ['استراتيجية التسويق', 'الإعلانات الممولة', 'تحسين محركات البحث', 'التسويق بالـ AI والأتمتة']
+    : ['Marketing Strategy', 'Paid Advertising', 'SEO & Search', 'AI Marketing Automation'];
 
   return (
     <Layout>
-      <section className="b-section" style={{ background: 'var(--navy-800)', paddingTop: '10rem' }}>
-        <div className="b-container">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: EASE_PREMIUM }}
-          >
-            <div className="b-sec-eyebrow">{t('svc_eyebrow')}</div>
-            <h2 className="b-sec-title b-grad-text">{t('svc_title')}</h2>
-            <p className="b-sec-subtitle">{t('svc_subtitle')}</p>
-          </motion.div>
+      {/* ── SERVICES HERO & INTERACTIVE DOMAIN HUB ── */}
+      <ServicesHero
+        onSelectCategory={scrollToCatalog}
+        onStartProject={() => {
+          navigate('/start-project');
+          window.scrollTo({ top: 0 });
+        }}
+      />
 
-          <div className="b-svc-grid">
-            {allServices.map((svc, i) => (
-              <motion.div
-                key={svc.num}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.48, delay: (i % 3) * 0.07, ease: EASE_PREMIUM }}
+      {/* ── INTERACTIVE 15-SERVICE CATALOG ── */}
+      <section ref={catalogRef} id="catalog" className="bsv-catalog-section">
+        <div className="bsv-bg-orb bsv-bg-orb--start" aria-hidden="true" />
+        <div className="bsv-bg-orb bsv-bg-orb--end" aria-hidden="true" />
+
+        <div className="bsv-container">
+          <div className="bsv-catalog-head">
+            <div>
+              <div className="bsv-eyebrow">
+                <span className="bsv-eyebrow-dot" />
+                <span>{t('svc_eyebrow')}</span>
+              </div>
+              <h2 className="bsv-section-title bsv-title-grad">{t('svc_title')}</h2>
+              <p className="bsv-section-sub">
+                {isAr
+                  ? 'اضغط على أي خدمة لعرض تفاصيل المخرجات والتقنيات الأساسية والخطوة التالية.'
+                  : 'Click any service card to inspect typical deliverables, stack details, and next steps.'}
+              </p>
+            </div>
+
+            <div className="bsv-count-pill" aria-live="polite">
+              <Sparkles size={14} />
+              <span>
+                {isAr
+                  ? `عرض ${filteredServices.length} من ${ALL_SERVICES.length} خدمة`
+                  : `Showing ${filteredServices.length} of ${ALL_SERVICES.length} services`}
+              </span>
+            </div>
+          </div>
+
+          {/* ── FILTER BAR & LIVE SEARCH ── */}
+          <div className="bsv-filter-bar">
+            <div
+              className="bsv-tabs"
+              role="tablist"
+              aria-label={isAr ? 'تصنيفات الخدمات' : 'Service categories'}
+            >
+              {SERVICE_CATEGORIES.map((cat) => {
+                const active = cat.id === activeCategory;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={`bsv-tab ${active ? 'is-active' : ''}`}
+                    onClick={() => setActiveCategory(cat.id)}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="bsvActiveTabPill"
+                        className="bsv-tab-bg"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className="bsv-tab-label">{cat.short[lang]}</span>
+                    <span className="bsv-tab-count">{getCategoryCount(cat.id)}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="bsv-search-wrap">
+              <Search size={15} className="bsv-search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={
+                  isAr ? 'ابحث باسم الخدمة أو التقنية...' : 'Search service or tech stack...'
+                }
+                aria-label={isAr ? 'بحث في الخدمات' : 'Search services'}
+                className="bsv-search-input"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="bsv-search-clear"
+                  aria-label={isAr ? 'مسح البحث' : 'Clear search'}
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* ── SERVICES GRID ── */}
+          {filteredServices.length > 0 ? (
+            <motion.div layout className="bsv-grid">
+              <AnimatePresence mode="popLayout">
+                {filteredServices.map((svc, idx) => (
+                  <motion.div
+                    key={svc.id}
+                    layout
+                    initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{
+                      duration: 0.36,
+                      delay: Math.min(idx * 0.03, 0.24),
+                      ease: EASE_PREMIUM,
+                    }}
+                    className={svc.featured && activeCategory === 'all' && !query ? 'bsv-card-cell is-featured' : 'bsv-card-cell'}
+                  >
+                    <SpotlightCard
+                      className={`bsv-card bsv-tone--${svc.tone}`}
+                      spotlightColor="rgba(0, 210, 255, 0.16)"
+                      maxTilt={2.8}
+                      onClick={() => setSelectedService(svc)}
+                    >
+                      {/* Card Visual Header */}
+                      <div className="bsv-card-banner">
+                        <div className="bsv-card-grid-bg" aria-hidden="true" />
+                        <div className="bsv-card-meta-top">
+                          <span className="bsv-card-num">{svc.num}</span>
+                          <span className="bsv-card-cat">
+                            {SERVICE_CATEGORIES.find((c) => c.id === svc.category)?.short[lang]}
+                          </span>
+                        </div>
+                        <ServiceCardVisual id={svc.id} />
+                      </div>
+
+                      {/* Card Body */}
+                      <div className="bsv-card-body">
+                        <h3 className="bsv-card-title">{t(svc.nameKey)}</h3>
+                        <p className="bsv-card-desc">
+                          {splitServiceSummary(t(svc.toolsKey))}
+                        </p>
+
+                        <div className="bsv-tags">
+                          {svc.tags.slice(0, 4).map((tag) => (
+                            <span key={tag} className="bsv-tag">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="bsv-card-foot">
+                          <div className="bsv-maturity">
+                            <div className="bsv-maturity-bars" aria-hidden="true">
+                              {Array.from({ length: 5 }).map((_, sIdx) => (
+                                <span
+                                  key={sIdx}
+                                  className={`bsv-seg ${sIdx < svc.filledSegments ? 'is-on' : ''}`}
+                                />
+                              ))}
+                            </div>
+                            <span className="bsv-maturity-label">{t(svc.pctKey)}</span>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="bsv-card-btn"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedService(svc);
+                            }}
+                          >
+                            <span>{isAr ? 'التفاصيل' : 'Details'}</span>
+                            <ArrowIcon size={14} />
+                          </button>
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          ) : (
+            <div className="bsv-empty">
+              <Search size={28} />
+              <h3>{isAr ? 'لم نجد خدمة مطابقة لبحثك' : 'No matching services found'}</h3>
+              <p>
+                {isAr
+                  ? 'جرّب كلمات أخرى مثل AI أو React أو Flutter أو أعد عرض جميع الخدمات.'
+                  : 'Try another keyword like AI, React, Flutter, or reset filters to view all 15 services.'}
+              </p>
+              <button
+                type="button"
+                className="bhx-btn bhx-btn--glass"
+                onClick={() => {
+                  setActiveCategory('all');
+                  setQuery('');
+                }}
               >
-                <SpotlightCard className="b-svc-card" spotlightColor="rgba(56, 102, 255, 0.18)" maxTilt={4}>
-                  <div className="b-svc-num">{svc.num}</div>
-                  <div className="b-svc-icon">{svc.icon}</div>
-                  <div className="b-svc-name">{t(svc.nameKey)}</div>
-                  <div className="b-svc-tools">{t(svc.toolsKey)}</div>
-                  <div className="b-svc-bar-track">
-                    <motion.div
-                      className="b-svc-bar-fill"
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${svc.pct * 100}%` }}
-                      viewport={{ once: true, amount: 0.35 }}
-                      transition={{ duration: 0.85, delay: 0.12, ease: EASE_PREMIUM }}
-                    />
+                <RotateCcw size={15} />
+                <span>{isAr ? 'إعادة ضبط الفلاتر' : 'Reset Filters'}</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── HOW WE ENGAGE (3 GLASS CARDS — ZERO FAKE PRICES/METRICS) ── */}
+      <section className="bsv-engage-section">
+        <div className="bsv-container">
+          <div className="bsv-engage-head">
+            <div className="bsv-eyebrow">
+              <span className="bsv-eyebrow-dot" />
+              <span>{isAr ? 'أنماط التعاون' : 'How We Engage'}</span>
+            </div>
+            <h2 className="bsv-section-title bsv-title-grad">
+              {isAr ? 'مرونة هندسية تناسب مرحلة مشروعك' : 'Flexible Engineering Models Built Around Your Stage'}
+            </h2>
+          </div>
+
+          <div className="bsv-engage-grid">
+            {engagementModels.map((mod, idx) => (
+              <motion.div
+                key={mod.num}
+                initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE_PREMIUM }}
+              >
+                <SpotlightCard
+                  className="bsv-engage-card"
+                  spotlightColor="rgba(0, 210, 255, 0.14)"
+                  maxTilt={3}
+                >
+                  <div className="bsv-engage-top">
+                    <span className="bsv-engage-icon" aria-hidden="true">{mod.icon}</span>
+                    <span className="bsv-engage-num">{mod.num}</span>
                   </div>
-                  <div className="b-svc-pct">{t(svc.pctKey)}</div>
+                  <h3 className="bsv-engage-title">{mod.title}</h3>
+                  <p className="bsv-engage-desc">{mod.desc}</p>
                 </SpotlightCard>
               </motion.div>
             ))}
           </div>
-
-          {/* ── BIAS MARKETING CROSS-DIVISION CALLOUT ── */}
-          <SpotlightCard
-            spotlightColor="rgba(255, 107, 53, 0.16)"
-            maxTilt={2}
-            style={{
-              marginTop: '3.5rem',
-              background: '#171717',
-              border: '1px solid rgba(255, 107, 53, 0.4)',
-              borderRadius: 20,
-              padding: '2rem',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1.5rem',
-            }}
-          >
-            <div style={{ maxWidth: 640 }}>
-              <div style={{ fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.12em', color: '#FF6B35', marginBottom: '0.4rem' }}>
-                BIAS / MARKETING
-              </div>
-              <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#F5F5F5', marginBottom: '0.45rem' }}>
-                {lang === 'ar'
-                  ? 'هل تبحث عن نمو تسويقي ومحتوى وإعلانات ممولة لمنتجك التقني؟'
-                  : 'Looking for Growth, Content, SEO & Paid Acquisition for Your Product?'}
-              </h3>
-              <p style={{ fontSize: '0.9rem', color: '#C8C8C8', lineHeight: 1.75 }}>
-                {lang === 'ar'
-                  ? 'تصفح 12 خدمة تسويقية متخصصة ضمن قسم Bias Marketing — مبنية لتتكامل مع مشاريع الويب والذكاء الاصطناعي.'
-                  : 'Explore 12 dedicated digital marketing services inside Bias Marketing—engineered to pair with web builds and AI automation.'}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                navigate('/marketing');
-                window.scrollTo({ top: 0 });
-              }}
-              style={{
-                backgroundColor: '#FF6B35',
-                color: '#171717',
-                fontWeight: 800,
-                fontSize: '0.9rem',
-                padding: '0.85rem 1.6rem',
-                borderRadius: 10,
-                border: 'none',
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                flexShrink: 0,
-              }}
-            >
-              {lang === 'ar' ? 'دخول قسم Bias Marketing' : 'Explore Bias Marketing'}
-            </button>
-          </SpotlightCard>
-
-          <div style={{ marginTop: '5rem', textAlign: 'center' }}>
-            <div className="b-sec-eyebrow" style={{ justifyContent: 'center' }}>
-              {t('contact_eyebrow')}
-            </div>
-            <h3 style={{ fontSize: 'clamp(1.6rem,3vw,2.2rem)', fontWeight: 900, color: 'var(--text-bright)', marginBottom: '1.5rem', letterSpacing: '-0.03em' }}>
-              {t('contact_title')}
-            </h3>
-            <button className="b-btn-main" onClick={() => navigate('/start-project')}>
-              {t('nav_cta')}
-            </button>
-          </div>
         </div>
       </section>
+
+      {/* ── BIAS MARKETING CROSS-DIVISION BRIDGE (Preserves #171717 + #FF6B35 identity) ── */}
+      <section className="bhs-mkt-section bm-ambient-stage">
+        <div className="bm-orb bm-orb--primary" aria-hidden="true" />
+        <div className="bm-orb bm-orb--secondary" aria-hidden="true" />
+        <div className="bsv-container">
+          <SpotlightCard
+            className="bhs-mkt-card"
+            spotlightColor="rgba(255, 107, 53, 0.16)"
+            maxTilt={1.6}
+          >
+            <div className="bhs-mkt-copy">
+              <div className="bhs-mkt-kicker">
+                <span className="bm-pulse-dot" />
+                <span>BIAS / MARKETING</span>
+              </div>
+              <h2 className="bhs-mkt-title">
+                {isAr
+                  ? 'هل تبحث عن نمو تسويقي ومحتوى وإعلانات ممولة لمنتجك التقني؟'
+                  : 'Looking for Growth, Content, SEO & Paid Acquisition for Your Product?'}
+              </h2>
+              <p className="bhs-mkt-desc">
+                {isAr
+                  ? 'تصفح 12 خدمة تسويقية متخصصة ضمن قسم Bias Marketing — مبنية لتتكامل مع مشاريع الويب والذكاء الاصطناعي.'
+                  : 'Explore 12 dedicated digital marketing services inside Bias Marketing — engineered to pair with web builds and AI automation.'}
+              </p>
+            </div>
+
+            <div className="bhs-mkt-panel">
+              <div className="bhs-mkt-tracks">
+                {marketingTracks.map((item, idx) => (
+                  <div key={idx} className="bhs-mkt-track">
+                    <span className="bhs-mkt-track-num">0{idx + 1}.</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="bhs-mkt-actions">
+                <motion.button
+                  type="button"
+                  className="bhs-mkt-btn-primary"
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => {
+                    navigate('/marketing');
+                    window.scrollTo({ top: 0 });
+                  }}
+                >
+                  <span>{isAr ? 'دخول قسم Bias Marketing' : 'Explore Bias Marketing'}</span>
+                  <ArrowIcon size={16} />
+                </motion.button>
+              </div>
+            </div>
+          </SpotlightCard>
+        </div>
+      </section>
+
+      {/* ── CINEMATIC FINALE CTA ── */}
+      <section className="bhs-cta-section">
+        <div className="bhs-cta-atmosphere" aria-hidden="true">
+          <div className="bhs-cta-streak bhs-cta-streak--1" />
+          <div className="bhs-cta-streak bhs-cta-streak--2" />
+          <div className="bhs-cta-grid" />
+          <div className="bhs-cta-aura" />
+        </div>
+
+        <div className="bsv-container">
+          <motion.div
+            className="bhs-cta-card"
+            initial={prefersReduced ? false : { opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: EASE_PREMIUM }}
+          >
+            <div className="bhs-eyebrow bhs-eyebrow--center">
+              <span className="bhs-eyebrow-dot" />
+              <span>{t('contact_eyebrow')}</span>
+            </div>
+            <h2 className="bhs-cta-title">{t('contact_title')}</h2>
+            <p className="bhs-cta-desc">{t('contact_intro')}</p>
+
+            <div className="bhs-cta-actions">
+              <MagneticButton>
+                <button
+                  type="button"
+                  className="bhx-btn bhx-btn--primary"
+                  onClick={() => {
+                    navigate('/start-project');
+                    window.scrollTo({ top: 0 });
+                  }}
+                >
+                  <Send size={16} strokeWidth={2.2} className="bhx-btn-icon" />
+                  <span>{t('nav_cta')}</span>
+                </button>
+              </MagneticButton>
+              <motion.a
+                href="https://wa.me/249914700024"
+                target="_blank"
+                rel="noreferrer"
+                className="bhx-btn bhx-btn--glass"
+                whileHover={prefersReduced ? undefined : { y: -2 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <MessageCircle size={17} strokeWidth={2} />
+                <span>{isAr ? 'تواصل عبر WhatsApp' : 'WhatsApp'}</span>
+              </motion.a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── INTERACTIVE SERVICE DETAIL DRAWER ── */}
+      <ServiceDetailDrawer
+        service={selectedService}
+        onClose={() => setSelectedService(null)}
+        onNavigate={(path) => navigate(path)}
+      />
     </Layout>
   );
 }

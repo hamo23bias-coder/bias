@@ -1,9 +1,30 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useLocation } from 'wouter';
-import { Globe, Menu, X, ArrowUpRight, MessageCircle, PhoneCall } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Copy,
+  Globe,
+  Mail,
+  Menu,
+  MessageCircle,
+  PhoneCall,
+  Send,
+  X,
+} from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { MARKETING_CONTACT, MARKETING_SERVICES } from '@/data/marketingData';
-import { ScrollProgressBar } from '@/components/motion/MotionPrimitives';
+import {
+  MARKETING_CONTACT,
+  MARKETING_PILLARS,
+  MARKETING_SERVICES,
+} from '@/data/marketingData';
+import { EASE_PREMIUM, ScrollProgressBar } from '@/components/motion/MotionPrimitives';
+import { MarketingIcon } from './MarketingIcon';
 
 interface MarketingLayoutProps {
   children: ReactNode;
@@ -19,9 +40,62 @@ export function MarketingLayout({
   onBookClick,
 }: MarketingLayoutProps) {
   const { lang, setLang, isRTL } = useI18n();
-  const [location, navigate] = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isAr = lang === 'ar';
+  const prefersReduced = useReducedMotion();
+  const [location, navigate] = useLocation();
+  const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
+
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const megaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setMegaOpen(false);
+  }, [location]);
+
+  // Click outside to close Services mega menu
+  useEffect(() => {
+    if (!megaOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (megaRef.current && !megaRef.current.contains(e.target as Node)) {
+        setMegaOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMegaOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [megaOpen]);
+
+  // Body scroll lock & Escape for mobile drawer
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const defaultTitle = isAr
@@ -64,334 +138,549 @@ export function MarketingLayout({
 
   const scrollToSection = (sectionId: string) => {
     setMobileMenuOpen(false);
+    setMegaOpen(false);
     if (location !== '/marketing') {
       navigate(`/marketing#${sectionId}`);
       setTimeout(() => {
         const el = document.getElementById(sectionId);
-        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
       }, 90);
       return;
     }
     const el = document.getElementById(sectionId);
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
   };
 
   const handleBookConsultation = () => {
     setMobileMenuOpen(false);
+    setMegaOpen(false);
     if (onBookClick) {
       onBookClick();
       return;
     }
     const formEl = document.getElementById('marketing-form');
     if (formEl) {
-      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      formEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     } else {
       navigate('/marketing#marketing-form');
     }
   };
 
-  const navItems = [
-    { label: isAr ? 'الخدمات (12)' : 'Services (12)', action: () => scrollToSection('services-catalog') },
-    { label: isAr ? 'الاستوديو الإبداعي' : 'Showcase', action: () => scrollToSection('showcase') },
-    { label: isAr ? 'منهجية التنفيذ' : 'Process', action: () => scrollToSection('process') },
-    { label: isAr ? 'الأسئلة الشائعة' : 'FAQ', action: () => scrollToSection('faq') },
-    { label: 'Bias.tech', action: () => navigate('/') },
-  ];
+  const openRoute = (path: string) => {
+    setMobileMenuOpen(false);
+    setMegaOpen(false);
+    navigate(path);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
 
-  const featuredFooterServices = MARKETING_SERVICES.slice(0, 6);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(MARKETING_CONTACT.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard may be blocked in restricted contexts
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
+
+  const slideX = isRTL ? '-100%' : '100%';
+  const isDetailPage = location.startsWith('/marketing/') && location !== '/marketing/';
 
   return (
     <div className="bm-root" dir={isRTL ? 'rtl' : 'ltr'}>
       <ScrollProgressBar variant="marketing" />
-      <header className="bm-header">
-        <div className="bm-container">
-          <div className="bm-header-inner">
-            {/* Brand wordmark — kept clean without decorative status chips or pills */}
+
+      {/* ═══ FLAGSHIP ADAPTIVE ORANGE HEADER ═══ */}
+      <header className={`bmx-header ${scrolled ? 'is-scrolled' : ''}`} role="banner">
+        <div className="bmx-header-bar">
+          {/* Brand Lockup */}
+          <div className="bmx-brand-group">
             <a
               href={`${import.meta.env.BASE_URL}marketing`}
               onClick={(e) => {
                 e.preventDefault();
-                navigate('/marketing');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                openRoute('/marketing');
               }}
-              className="bm-brand"
+              className="bmx-brand"
               aria-label="Bias Marketing Home"
             >
-              <img
-                src={`${import.meta.env.BASE_URL}logo-b.webp`}
-                alt=""
-                style={{ width: 30, height: 30, objectFit: 'contain', marginInlineEnd: '-6px' }}
-              />
-              <span className="bm-brand-mark">
-                <span>ias</span>
-                <span className="bm-brand-sep">/</span>
-                <span className="bm-brand-sub">MARKETING</span>
-              </span>
-            </a>
-
-            {/* Single-line desktop navigation (5 items) */}
-            <nav className="bm-nav" aria-label={isAr ? 'تنقل بياس ماركتنج' : 'Bias Marketing navigation'}>
-              {navItems.map((item, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={item.action}
-                  className="bm-nav-link"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </nav>
-
-            {/* Right controls: 1 primary CTA + Language toggle + mobile menu trigger */}
-            <div className="bm-header-actions">
-              <button
-                type="button"
-                onClick={() => setLang(isAr ? 'en' : 'ar')}
-                className="bm-lang-btn"
-                aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
-              >
-                <Globe size={15} aria-hidden="true" />
-                <span>{isAr ? 'EN' : 'العربية'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleBookConsultation}
-                className="bm-btn-primary bm-header-cta"
-              >
-                {isAr ? 'احجز استشارة' : 'Book Consultation'}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="bm-lang-btn bm-mobile-menu-trigger"
-                aria-expanded={mobileMenuOpen}
-                aria-label={isAr ? 'فتح القائمة' : 'Toggle menu'}
-              >
-                {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile drawer */}
-        {mobileMenuOpen && (
-          <div
-            style={{
-              background: '#171717',
-              borderTop: '1px solid rgba(245,245,245,0.12)',
-              padding: '1rem 1.5rem 1.5rem',
-            }}
-            className="md:hidden"
-          >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              {navItems.map((item, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={item.action}
-                  style={{
-                    textAlign: isRTL ? 'right' : 'left',
-                    padding: '0.75rem 0.5rem',
-                    color: '#F5F5F5',
-                    background: 'transparent',
-                    border: 'none',
-                    borderBottom: '1px solid rgba(245,245,245,0.08)',
-                    fontWeight: 600,
-                    fontSize: '0.95rem',
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                  }}
-                >
-                  {item.label}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={handleBookConsultation}
-                className="bm-btn-primary"
-                style={{ marginTop: '0.75rem', width: '100%' }}
-              >
-                {isAr ? 'احجز استشارة تسويقية' : 'Book Marketing Consultation'}
-              </button>
-            </div>
-          </div>
-        )}
-      </header>
-
-      <main>{children}</main>
-
-      {/* Scoped Marketing Footer */}
-      <footer
-        style={{
-          backgroundColor: '#171717',
-          borderTop: '1px solid rgba(245, 245, 245, 0.12)',
-          paddingBlock: '3.5rem 2.5rem',
-          color: '#B5B5B5',
-        }}
-      >
-        <div className="bm-container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '2.5rem',
-              paddingBottom: '2.5rem',
-              borderBottom: '1px solid rgba(245, 245, 245, 0.1)',
-            }}
-          >
-            <div>
-              <div className="bm-brand" style={{ marginBottom: '1rem' }}>
+              <span className="bmx-logo-frame">
                 <img
                   src={`${import.meta.env.BASE_URL}logo-b.webp`}
                   alt=""
-                  style={{ width: 28, height: 28, objectFit: 'contain', marginInlineEnd: '-5px' }}
+                  width={26}
+                  height={26}
+                  className="bmx-logo-img"
                 />
-                <span className="bm-brand-mark">
-                  <span>ias</span>
-                  <span className="bm-brand-sep">/</span>
-                  <span className="bm-brand-sub">MARKETING</span>
+              </span>
+              <span className="bmx-wordmark" dir="ltr">
+                <strong>Bias</strong>
+                <span className="bmx-wordmark-tag">MARKETING</span>
+              </span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => openRoute('/')}
+              className="bmx-parent-pill"
+              title={isAr ? 'العودة إلى منصة Bias.tech' : 'Back to Bias.tech main platform'}
+            >
+              <span className="bmx-parent-dot" aria-hidden="true" />
+              <span dir="ltr">Bias.tech</span>
+            </button>
+          </div>
+
+          {/* Center Desktop Navigation with Mega Dropdown */}
+          <nav
+            className="bmx-nav"
+            aria-label={isAr ? 'تنقل بياس ماركتنج' : 'Bias Marketing navigation'}
+          >
+            {/* Interactive Services Mega Menu Trigger */}
+            <div ref={megaRef} className="bmx-mega-wrap">
+              <button
+                type="button"
+                className={`bmx-nav-item ${megaOpen || isDetailPage ? 'is-active' : ''}`}
+                aria-expanded={megaOpen}
+                aria-haspopup="menu"
+                onClick={() => setMegaOpen((prev) => !prev)}
+              >
+                <span>{isAr ? 'الخدمات (12)' : 'Services (12)'}</span>
+                <ChevronDown
+                  size={14}
+                  className={`bmx-chev ${megaOpen ? 'is-open' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <AnimatePresence>
+                {megaOpen && (
+                  <motion.div
+                    className="bmx-mega-panel"
+                    role="menu"
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
+                    transition={{ duration: 0.22, ease: EASE_PREMIUM }}
+                  >
+                    <div className="bmx-mega-grid">
+                      {MARKETING_PILLARS.map((pillar) => {
+                        const items = MARKETING_SERVICES.filter((s) => s.pillar === pillar.id);
+                        return (
+                          <div key={pillar.id} className="bmx-mega-col">
+                            <div className="bmx-mega-col-head">
+                              <span dir="ltr">{pillar.index}</span>
+                              <strong>{pillar.label[lang]}</strong>
+                            </div>
+                            <div className="bmx-mega-items">
+                              {items.map((srv) => (
+                                <button
+                                  key={srv.id}
+                                  type="button"
+                                  role="menuitem"
+                                  onClick={() => openRoute(`/marketing/${srv.slug}`)}
+                                  className={`bmx-mega-link ${
+                                    location === `/marketing/${srv.slug}` ? 'is-current' : ''
+                                  }`}
+                                >
+                                  <span className="bmx-mega-icon" aria-hidden="true">
+                                    <MarketingIcon name={srv.icon} size={14} />
+                                  </span>
+                                  <span>{srv.title[lang]}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="bmx-mega-foot">
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection('services-catalog')}
+                        className="bmx-mega-all"
+                      >
+                        <span>{isAr ? 'تصفح الدليل الكامل ومقارنة المسارات' : 'Browse Full 12-Service Catalog'}</span>
+                        <ArrowIcon size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection('service-finder')}
+                        className="bmx-mega-quiz"
+                      >
+                        {isAr ? 'محتار؟ جرّب محدّد الخدمة السريع' : 'Take 3-Question Service Finder'}
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('showcase')}
+              className="bmx-nav-item"
+            >
+              {isAr ? 'الاستوديو الإبداعي' : 'Showcase'}
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('process')}
+              className="bmx-nav-item"
+            >
+              {isAr ? 'منهجية التنفيذ' : 'Process'}
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('faq')}
+              className="bmx-nav-item"
+            >
+              {isAr ? 'الأسئلة الشائعة' : 'FAQ'}
+            </button>
+          </nav>
+
+          {/* Actions */}
+          <div className="bmx-actions">
+            <button
+              type="button"
+              onClick={() => setLang(isAr ? 'en' : 'ar')}
+              className="bmx-lang-btn"
+              aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
+            >
+              <Globe size={14} aria-hidden="true" />
+              <span>{isAr ? 'EN' : 'العربية'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleBookConsultation}
+              className="bmx-cta-btn"
+            >
+              <Send size={13} strokeWidth={2.2} className="bhd-cta-icon" aria-hidden="true" />
+              <span>{isAr ? 'احجز استشارة' : 'Book Consultation'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="bmx-menu-btn"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="bmx-mobile-drawer"
+              aria-label={isAr ? 'فتح القائمة' : 'Toggle menu'}
+            >
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* ═══ MOBILE GLASS DRAWER (Zero fragile md:hidden) ═══ */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div
+            id="bmx-mobile-drawer"
+            className="bmx-drawer-root"
+            role="dialog"
+            aria-modal="true"
+            aria-label={isAr ? 'قائمة Bias Marketing' : 'Bias Marketing menu'}
+          >
+            <motion.div
+              className="bmx-drawer-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+            />
+
+            <motion.aside
+              className="bmx-drawer-panel"
+              dir={isRTL ? 'rtl' : 'ltr'}
+              initial={prefersReduced ? { opacity: 0 } : { x: slideX, opacity: 0.7 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={prefersReduced ? { opacity: 0 } : { x: slideX, opacity: 0.7 }}
+              transition={{ duration: 0.28, ease: EASE_PREMIUM }}
+            >
+              <div className="bmx-drawer-head">
+                <span className="bmx-wordmark" dir="ltr">
+                  <strong>Bias</strong>
+                  <span className="bmx-wordmark-tag">MARKETING</span>
                 </span>
+                <button
+                  type="button"
+                  className="bmx-drawer-close"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label={isAr ? 'إغلاق القائمة' : 'Close menu'}
+                >
+                  <X size={18} />
+                </button>
               </div>
-              <p style={{ fontSize: '0.88rem', lineHeight: 1.75, maxWidth: '300px', color: '#B5B5B5' }}>
+
+              <div className="bmx-drawer-links">
+                <button type="button" onClick={() => openRoute('/marketing')} className="bmx-drawer-link">
+                  <span>{isAr ? 'الرئيسية — Bias Marketing' : 'Bias Marketing Home'}</span>
+                  <ArrowIcon size={15} />
+                </button>
+                <button type="button" onClick={() => scrollToSection('services-catalog')} className="bmx-drawer-link">
+                  <span>{isAr ? 'دليل الخدمات (12)' : 'All 12 Services'}</span>
+                  <ArrowIcon size={15} />
+                </button>
+                <button type="button" onClick={() => scrollToSection('showcase')} className="bmx-drawer-link">
+                  <span>{isAr ? 'الاستوديو الإبداعي' : 'Creative Showcase'}</span>
+                  <ArrowIcon size={15} />
+                </button>
+                <button type="button" onClick={() => scrollToSection('process')} className="bmx-drawer-link">
+                  <span>{isAr ? 'منهجية التنفيذ' : 'Execution Process'}</span>
+                  <ArrowIcon size={15} />
+                </button>
+                <button type="button" onClick={() => scrollToSection('faq')} className="bmx-drawer-link">
+                  <span>{isAr ? 'الأسئلة الشائعة' : 'FAQ'}</span>
+                  <ArrowIcon size={15} />
+                </button>
+                <button type="button" onClick={() => openRoute('/')} className="bmx-drawer-link is-parent">
+                  <span className="bmx-drawer-parent-label">
+                    <span className="bmx-parent-dot" aria-hidden="true" />
+                    <span>{isAr ? 'العودة إلى Bias.tech' : 'Back to Bias.tech'}</span>
+                  </span>
+                  <ArrowUpRight size={15} />
+                </button>
+              </div>
+
+              {/* Compact Services List Inside Drawer */}
+              <div className="bmx-drawer-services">
+                <div className="bmx-drawer-sec-label">
+                  {isAr ? 'وصول سريع إلى الخدمات' : 'Quick Service Access'}
+                </div>
+                <div className="bmx-drawer-srv-grid">
+                  {MARKETING_SERVICES.map((srv) => (
+                    <button
+                      key={srv.id}
+                      type="button"
+                      onClick={() => openRoute(`/marketing/${srv.slug}`)}
+                      className={`bmx-drawer-srv-pill ${
+                        location === `/marketing/${srv.slug}` ? 'is-current' : ''
+                      }`}
+                    >
+                      <span>{srv.index}</span>
+                      <strong>{srv.title[lang]}</strong>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bmx-drawer-foot">
+                <button type="button" onClick={handleBookConsultation} className="bmx-cta-btn bmx-drawer-cta">
+                  <Send size={14} className="bhd-cta-icon" />
+                  <span>{isAr ? 'احجز استشارة تسويقية' : 'Book Marketing Consultation'}</span>
+                </button>
+                <button
+                  type="button"
+                  className="bmx-drawer-lang"
+                  onClick={() => setLang(isAr ? 'en' : 'ar')}
+                >
+                  <Globe size={14} />
+                  <span>{isAr ? 'Switch to English' : 'التبديل إلى العربية'}</span>
+                </button>
+                <div className="bmx-drawer-contacts">
+                  <a href={`mailto:${MARKETING_CONTACT.email}`} dir="ltr">
+                    <Mail size={13} />
+                    <span>{MARKETING_CONTACT.email}</span>
+                  </a>
+                  <a href={MARKETING_CONTACT.whatsappUrl} target="_blank" rel="noreferrer" dir="ltr">
+                    <MessageCircle size={13} />
+                    <span>{MARKETING_CONTACT.whatsappDisplay}</span>
+                  </a>
+                </div>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <main>{children}</main>
+
+      {/* ═══ EXECUTIVE BIAS MARKETING FOOTER ═══ */}
+      <footer className="bmx-footer" role="contentinfo">
+        <div className="bmx-footer-horizon" aria-hidden="true" />
+        <div className="bmx-footer-glow" aria-hidden="true" />
+
+        <div className="bm-container bmx-footer-inner">
+          {/* Top Conversion Banner */}
+          <div className="bmx-footer-strip">
+            <div>
+              <div className="bmx-footer-badge">
+                <span className="bm-pulse-dot" aria-hidden="true" />
+                <span>{isAr ? 'جاهز لتطوير نمو علامتك؟' : 'Ready to scale your brand growth?'}</span>
+              </div>
+              <p>
+                {isAr
+                  ? 'احصل على جلسة تشخيص تسويقية مجانية وخارطة طريق مخصصة خلال 24–48 ساعة.'
+                  : 'Book a free marketing diagnostic and tailored roadmap within 24–48 hours.'}
+              </p>
+            </div>
+            <div className="bmx-footer-strip-actions">
+              <button type="button" onClick={handleBookConsultation} className="bmx-cta-btn">
+                <Send size={13} className="bhd-cta-icon" />
+                <span>{isAr ? 'احجز استشارة' : 'Book Consultation'}</span>
+              </button>
+              <a
+                href={MARKETING_CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="bmx-ghost-btn"
+              >
+                <MessageCircle size={14} />
+                <span>{isAr ? 'واتساب مباشر' : 'WhatsApp'}</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Structured Footer Grid */}
+          <div className="bmx-footer-grid">
+            {/* Brand Column */}
+            <div className="bmx-footer-brand">
+              <a
+                href={`${import.meta.env.BASE_URL}marketing`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openRoute('/marketing');
+                }}
+                className="bmx-brand"
+              >
+                <span className="bmx-logo-frame">
+                  <img
+                    src={`${import.meta.env.BASE_URL}logo-b.webp`}
+                    alt=""
+                    width={26}
+                    height={26}
+                    className="bmx-logo-img"
+                  />
+                </span>
+                <span className="bmx-wordmark" dir="ltr">
+                  <strong>Bias</strong>
+                  <span className="bmx-wordmark-tag">MARKETING</span>
+                </span>
+              </a>
+
+              <p className="bmx-footer-desc">
                 {isAr
                   ? 'قسم التسويق الرقمي في شركة Bias.tech — يجمع الاستراتيجية، الإبداع الإنتاجي، الحملات الممولة، وأتمتة الذكاء الاصطناعي.'
                   : 'The digital marketing division of Bias.tech — uniting strategy, creative production, paid growth, and AI workflow automation.'}
               </p>
+
               <button
                 type="button"
-                onClick={() => navigate('/')}
-                style={{
-                  marginTop: '1rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  background: 'transparent',
-                  border: 'none',
-                  padding: 0,
-                  color: '#FF6B35',
-                  fontWeight: 700,
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                }}
+                onClick={() => openRoute('/')}
+                className="bmx-return-card"
               >
-                <span>{isAr ? 'الانتقال إلى Bias.tech الرئيسية' : 'Visit Bias.tech Main Platform'}</span>
-                <ArrowUpRight size={15} />
+                <span className="bmx-parent-dot" aria-hidden="true" />
+                <span>{isAr ? 'الانتقال إلى منصة Bias.tech الأم' : 'Visit Bias.tech Main Platform'}</span>
+                <ArrowUpRight size={14} />
               </button>
             </div>
 
-            <div>
-              <h3 style={{ color: '#F5F5F5', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.9rem' }}>
-                {isAr ? 'خدمات التسويق' : 'Marketing Services'}
+            {/* All 12 Services in 2 neat sub-columns */}
+            <div className="bmx-footer-col bmx-footer-col--wide">
+              <h3 className="bmx-footer-title">
+                {isAr ? 'جميع خدمات التسويق (12)' : 'All 12 Marketing Services'}
               </h3>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                {featuredFooterServices.map((srv) => (
+              <ul className="bmx-footer-srv-grid">
+                {MARKETING_SERVICES.map((srv) => (
                   <li key={srv.id}>
                     <a
                       href={`${import.meta.env.BASE_URL}marketing/${srv.slug}`}
                       onClick={(e) => {
                         e.preventDefault();
-                        navigate(`/marketing/${srv.slug}`);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        openRoute(`/marketing/${srv.slug}`);
                       }}
-                      style={{ color: '#B5B5B5', fontSize: '0.84rem', textDecoration: 'none' }}
-                      className="hover:text-[#FF6B35] transition-colors"
+                      className={`bmx-footer-link ${
+                        location === `/marketing/${srv.slug}` ? 'is-current' : ''
+                      }`}
                     >
-                      {srv.title[lang]}
+                      <span dir="ltr">{srv.index}</span>
+                      <strong>{srv.title[lang]}</strong>
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div>
-              <h3 style={{ color: '#F5F5F5', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.9rem' }}>
-                {isAr ? 'منظومة Bias.tech' : 'Bias.tech Ecosystem'}
-              </h3>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <li>
-                  <button type="button" onClick={() => navigate('/services')} className="bm-nav-link" style={{ paddingBlock: 0, fontSize: '0.84rem' }}>
-                    {isAr ? 'الخدمات التقنية والبرمجية' : 'Software & Tech Services'}
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => navigate('/ai-studio')} className="bm-nav-link" style={{ paddingBlock: 0, fontSize: '0.84rem' }}>
-                    {isAr ? 'استوديو الذكاء الاصطناعي' : 'Bias AI Studio'}
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => navigate('/work')} className="bm-nav-link" style={{ paddingBlock: 0, fontSize: '0.84rem' }}>
-                    {isAr ? 'معرض الأعمال التقنية' : 'Engineering Portfolio'}
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => navigate('/start-project')} className="bm-nav-link" style={{ paddingBlock: 0, fontSize: '0.84rem' }}>
-                    {isAr ? 'ابدأ مشروعاً تقنياً' : 'Start a Tech Project'}
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 style={{ color: '#F5F5F5', fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.9rem' }}>
+            {/* Bias.tech Ecosystem + Direct Contact */}
+            <div className="bmx-footer-col">
+              <h3 className="bmx-footer-title">
                 {isAr ? 'تواصل مباشر' : 'Direct Contact'}
               </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.85rem' }}>
-                <a
-                  href={`mailto:${MARKETING_CONTACT.email}`}
-                  style={{ color: '#F5F5F5', textDecoration: 'none' }}
-                  dir="ltr"
-                >
-                  {MARKETING_CONTACT.email}
-                </a>
+              <div className="bmx-footer-contacts">
+                <div className="bmx-contact-box">
+                  <a href={`mailto:${MARKETING_CONTACT.email}`} className="bmx-contact-main">
+                    <Mail size={14} />
+                    <span dir="ltr">{MARKETING_CONTACT.email}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="bmx-copy-btn"
+                    aria-label={isAr ? 'نسخ البريد الإلكتروني' : 'Copy email'}
+                  >
+                    {copiedEmail ? <Check size={13} /> : <Copy size={13} />}
+                  </button>
+                </div>
+
                 <a
                   href={MARKETING_CONTACT.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  style={{ color: '#FF6B35', fontWeight: 700, textDecoration: 'none' }}
-                  dir="ltr"
+                  className="bmx-contact-box bmx-contact-main"
                 >
-                  WhatsApp: {MARKETING_CONTACT.whatsappDisplay}
+                  <MessageCircle size={14} />
+                  <span dir="ltr">{MARKETING_CONTACT.whatsappDisplay}</span>
                 </a>
-                <span style={{ fontSize: '0.78rem', color: '#9E9E9E' }}>
+
+                <p className="bmx-contact-note">
                   {isAr ? 'الاستجابة خلال 24–48 ساعة عمل' : 'Response within 24–48 business hours'}
-                </span>
+                </p>
+              </div>
+
+              <div className="bmx-footer-eco-links">
+                <button type="button" onClick={() => openRoute('/services')}>
+                  {isAr ? 'الخدمات التقنية' : 'Tech Services'}
+                </button>
+                <button type="button" onClick={() => openRoute('/ai-studio')}>
+                  {isAr ? 'Bias AI Studio' : 'Bias AI Studio'}
+                </button>
+                <button type="button" onClick={() => openRoute('/work')}>
+                  {isAr ? 'معرض الأعمال' : 'Our Work'}
+                </button>
               </div>
             </div>
           </div>
 
-          <div
-            style={{
-              paddingTop: '1.5rem',
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '0.75rem',
-              fontSize: '0.78rem',
-              color: '#9E9E9E',
-            }}
-          >
+          {/* Bottom Bar */}
+          <div className="bmx-footer-bottom">
             <span>
-              &copy; {new Date().getFullYear()} Bias Marketing — {isAr ? 'قسم التسويق الرقمي من Bias.tech' : 'Digital Marketing Division of Bias.tech'}
+              &copy; {new Date().getFullYear()} Bias Marketing —{' '}
+              {isAr ? 'قسم التسويق الرقمي من Bias.tech' : 'Digital Marketing Division of Bias.tech'}
             </span>
-            <span>
-              {isAr ? 'استراتيجية · محتوى · أداء · ذكاء اصطناعي' : 'Strategy · Content · Performance · AI'}
-            </span>
+
+            <button type="button" onClick={scrollToTop} className="bmx-top-btn">
+              <ArrowUp size={13} />
+              <span>{isAr ? 'العودة للأعلى' : 'Back to top'}</span>
+            </button>
           </div>
         </div>
       </footer>
 
-      {/* Compact Sticky Mobile Bar (<= 10% viewport height) */}
+      {/* Compact Sticky Mobile Bar */}
       <div className="bm-mobile-bar" role="region" aria-label={isAr ? 'إجراءات سريعة' : 'Quick actions'}>
         <a
           href={MARKETING_CONTACT.whatsappUrl}
           target="_blank"
           rel="noreferrer"
-          className="bm-btn-secondary-dark"
+          className="bmx-ghost-btn"
           style={{ minHeight: 44, paddingInline: '0.75rem', fontSize: '0.82rem' }}
         >
           <MessageCircle size={16} aria-hidden="true" />
@@ -400,10 +689,10 @@ export function MarketingLayout({
         <button
           type="button"
           onClick={handleBookConsultation}
-          className="bm-btn-primary"
+          className="bmx-cta-btn"
           style={{ minHeight: 44, paddingInline: '0.75rem', fontSize: '0.82rem' }}
         >
-          <PhoneCall size={16} aria-hidden="true" />
+          <PhoneCall size={15} aria-hidden="true" />
           <span>{isAr ? 'احجز استشارة' : 'Consult'}</span>
         </button>
       </div>

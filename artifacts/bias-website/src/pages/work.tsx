@@ -1,192 +1,415 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useMemo, useRef, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  Code2,
+  LayoutGrid,
+  List,
+  MessageCircle,
+  RotateCcw,
+  Send,
+  Sparkles,
+} from 'lucide-react';
 import { Layout } from '@/components/layout';
 import { useI18n } from '@/lib/i18n';
 import { useLocation } from 'wouter';
-import { EASE_PREMIUM, SpotlightCard } from '@/components/motion/MotionPrimitives';
-
-const FALLBACK_PROJECTS = [
-  {
-    id: '1', title_ar: 'مساعد مبيعات بالذكاء الاصطناعي', title_en: 'AI Sales Assistant',
-    desc_ar: 'وكيل ذكاء اصطناعي يؤهل العملاء المحتملين، يجيب على أسئلة المنتج ويحجز الاجتماعات بشكل مستقل عبر WhatsApp والويب.',
-    desc_en: 'An intelligent AI agent that qualifies leads, answers product questions, and books meetings autonomously across WhatsApp and web chat.',
-    category: 'AI Agents', tags: ['AI', 'LLM', 'Automation', 'Sales'], year: 2025, featured: true,
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.1-.4 2.1-1.1 2.9L12 12l-2.9-3.1A4 4 0 0 1 12 2z"/><path d="M12 12l-2.9 3.1A4 4 0 0 0 12 22a4 4 0 0 0 2.9-6.9L12 12z"/></svg>,
-  },
-  {
-    id: '2', title_ar: 'لوحة تحليلات البيانات', title_en: 'Data Analytics Dashboard',
-    desc_ar: 'منصة ذكاء أعمال متكاملة مع تتبع KPI في الوقت الفعلي، توقعات تنبؤية وتقارير أسبوعية تلقائية لسلسلة تجزئة إقليمية.',
-    desc_en: 'End-to-end business intelligence platform with real-time KPI tracking, predictive forecasting, and automated weekly reports for a regional retail chain.',
-    category: 'Data Analytics', tags: ['Power BI', 'Python', 'ETL', 'PostgreSQL'], year: 2025, featured: true,
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>,
-  },
-  {
-    id: '3', title_ar: 'منصة التجارة الإلكترونية', title_en: 'E-Commerce Platform',
-    desc_ar: 'سوق B2C كامل مع إدارة مخزون وتكامل بوابة دفع وتطبيق جوال — يتعامل مع أكثر من 10,000 معاملة شهرياً.',
-    desc_en: 'Full-stack B2C marketplace with inventory management, payment gateway integration, and mobile app — handling 10K+ transactions monthly.',
-    category: 'Web Applications', tags: ['React', 'Node.js', 'Stripe', 'Mobile'], year: 2024, featured: true,
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>,
-  },
-  {
-    id: '4', title_ar: 'نظام أتمتة الموارد البشرية', title_en: 'HR Automation System',
-    desc_ar: 'وحدة ERP مخصصة تؤتمت الإعداد الوظيفي، معالجة كشوف المرتبات، وإدارة الإجازات — تقليل عبء العمل بنسبة 60%.',
-    desc_en: 'Custom ERP module that automates onboarding, payroll processing, and leave management — reducing HR workload by 60%.',
-    category: 'Business Automation', tags: ['Automation', 'ERP', 'Node.js', 'PostgreSQL'], year: 2024, featured: false,
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
-  },
-  {
-    id: '5', title_ar: 'وكيل ذكاء المستندات', title_en: 'Document Intelligence Agent',
-    desc_ar: 'نظام AI مدعوم بـ RAG يقرأ ويلخص ويجيب على أسئلة من أرشيف قانوني ضخم باللغتين العربية والإنجليزية.',
-    desc_en: 'RAG-powered AI system that reads, summarizes, and answers questions from a 50,000-document legal archive in Arabic and English.',
-    category: 'AI Solutions', tags: ['RAG', 'LLM', 'Arabic NLP', 'Vector DB'], year: 2024, featured: false,
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>,
-  },
-  {
-    id: '6', title_ar: 'تطبيق البنك الجوال', title_en: 'Mobile Banking App',
-    desc_ar: 'مصاحب بنكي لـ iOS وAndroid مع مصادقة بيومترية، تحويلات فورية وتحليلات إنفاق — 4.8 نجوم على متجري التطبيقات.',
-    desc_en: 'iOS & Android banking companion with biometric auth, instant transfers, and spending analytics — 4.8 stars on both app stores.',
-    category: 'Mobile Applications', tags: ['Flutter', 'iOS', 'Android', 'FinTech'], year: 2023, featured: false,
-    icon: <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>,
-  },
-];
-
-const CATEGORIES = ['All', 'AI Agents', 'AI Solutions', 'Web Applications', 'Mobile Applications', 'Data Analytics', 'Business Automation'];
-
-const CATEGORY_AR: Record<string, string> = {
-  'All': 'الكل',
-  'AI Agents': 'وكلاء AI',
-  'AI Solutions': 'حلول AI',
-  'Web Applications': 'تطبيقات الويب',
-  'Mobile Applications': 'تطبيقات الجوال',
-  'Data Analytics': 'تحليل البيانات',
-  'Business Automation': 'أتمتة الأعمال',
-};
+import {
+  EASE_PREMIUM,
+  MagneticButton,
+  SpotlightCard,
+} from '@/components/motion/MotionPrimitives';
+import {
+  WORK_CATEGORIES,
+  WORK_CATEGORY_AR,
+  WORK_PROJECTS,
+  WORK_TIMELINE,
+  type WorkProject,
+} from '@/components/work/workData';
+import { WorkHero } from '@/components/work/WorkHero';
+import { ProjectPreviewCanvas } from '@/components/work/ProjectPreviewCanvas';
+import { ProjectDetailModal } from '@/components/work/ProjectDetailModal';
 
 export default function Work() {
-  const { t, lang } = useI18n();
-  const [, navigate] = useLocation();
-  const [activeFilter, setActiveFilter] = useState('All');
+  const { t, lang, isRTL } = useI18n();
   const isAr = lang === 'ar';
+  const prefersReduced = useReducedMotion();
+  const [, navigate] = useLocation();
+  const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
-  const projects = FALLBACK_PROJECTS;
+  const [activeFilter, setActiveFilter] = useState<string>('All');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [selectedProject, setSelectedProject] = useState<WorkProject | null>(null);
+  const galleryRef = useRef<HTMLElement>(null);
 
-  const filtered = activeFilter === 'All' ? projects : projects.filter(p => p.category === activeFilter);
+  const filtered = useMemo(
+    () =>
+      activeFilter === 'All'
+        ? WORK_PROJECTS
+        : WORK_PROJECTS.filter((p) => p.category === activeFilter),
+    [activeFilter],
+  );
 
-  const filterLabel = (cat: string) => isAr ? (CATEGORY_AR[cat] ?? cat) : cat;
+  const filterLabel = (cat: string) => (isAr ? (WORK_CATEGORY_AR[cat] ?? cat) : cat);
+
+  const getCategoryCount = (cat: string) =>
+    cat === 'All'
+      ? WORK_PROJECTS.length
+      : WORK_PROJECTS.filter((p) => p.category === cat).length;
+
+  const scrollToGallery = () => {
+    galleryRef.current?.scrollIntoView({
+      behavior: prefersReduced ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
+  const navigateModal = (delta: number) => {
+    if (!selectedProject) return;
+    const pool = filtered.length > 0 ? filtered : WORK_PROJECTS;
+    const idx = pool.findIndex((p) => p.id === selectedProject.id);
+    if (idx === -1) return;
+    const nextIdx = (idx + delta + pool.length) % pool.length;
+    setSelectedProject(pool[nextIdx]);
+  };
 
   return (
     <Layout>
-      <section className="b-section" style={{ background: 'var(--navy-900)', paddingTop: '10rem' }}>
-        <div className="b-container">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: EASE_PREMIUM }}
-          >
-            <div className="b-sec-eyebrow">{t('work_eyebrow')}</div>
-            <h1 className="b-sec-title"><span className="b-grad-text">{t('work_title')}</span></h1>
-            <p className="b-sec-subtitle">{t('work_subtitle')}</p>
-          </motion.div>
+      {/* ── EXHIBITION HERO WITH 3-CARD FEATURED DECK ── */}
+      <WorkHero
+        onOpenProject={(proj) => setSelectedProject(proj)}
+        onExploreGallery={scrollToGallery}
+        onStartProject={() => {
+          navigate('/start-project');
+          window.scrollTo({ top: 0 });
+        }}
+      />
 
-          {/* Filter bar */}
-          <div className="b-filter-bar">
-            {CATEGORIES.map(cat => (
-              <motion.button
-                key={cat}
-                whileTap={{ scale: 0.96 }}
-                className={`b-filter-btn${activeFilter === cat ? ' active' : ''}`}
-                onClick={() => setActiveFilter(cat)}
-              >
-                {filterLabel(cat)}
-              </motion.button>
-            ))}
+      {/* ── INTERACTIVE PORTFOLIO GALLERY ── */}
+      <section ref={galleryRef} id="gallery" className="bwk-gallery-section">
+        <div className="bwk-bg-orb bwk-bg-orb--start" aria-hidden="true" />
+        <div className="bwk-bg-orb bwk-bg-orb--end" aria-hidden="true" />
+
+        <div className="bwk-container">
+          <div className="bwk-gallery-head">
+            <div>
+              <div className="bwk-eyebrow">
+                <Sparkles size={13} />
+                <span>{t('work_eyebrow')}</span>
+              </div>
+              <h2 className="bwk-section-title bwk-title-grad">{t('work_title')}</h2>
+              <p className="bwk-section-sub">
+                {isAr
+                  ? 'اضغط على أي مشروع لفتح بطاقة دراسة الحالة الكاملة والتنقل بين المشاريع بسلاسة.'
+                  : 'Select any project to inspect its full case brief, capabilities, and stack—or step through with arrow keys.'}
+              </p>
+            </div>
+
+            <div className="bwk-count-pill" aria-live="polite">
+              <span>
+                {isAr
+                  ? `عرض ${filtered.length} من ${WORK_PROJECTS.length} مشاريع`
+                  : `Showing ${filtered.length} of ${WORK_PROJECTS.length} projects`}
+              </span>
+            </div>
           </div>
 
-          {/* Case grid */}
-          <motion.div layout className="b-case-grid">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project, i) => (
-                <motion.div
-                  layout
-                  key={project.id}
-                  initial={{ opacity: 0, scale: 0.95, y: 18 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.35, delay: Math.min(i * 0.04, 0.2), ease: EASE_PREMIUM }}
-                >
-                  <SpotlightCard className="b-case-card" spotlightColor="rgba(0, 210, 255, 0.16)" maxTilt={4} style={{ height: '100%' }}>
-                    <div className="b-case-thumb">
-                      <div className="b-thumb-pattern" />
-                      <div className="b-thumb-glow" />
-                      {project.icon}
-                      {project.featured && (
-                        <div style={{
-                          position: 'absolute', top: 12, insetInlineEnd: 12,
-                          background: 'var(--accent-gradient)',
-                          padding: '0.15rem 0.5rem',
-                          borderRadius: 'var(--radius-old-sm)',
-                          fontSize: '0.58rem', fontWeight: 700, color: '#fff',
-                          letterSpacing: '0.06em',
-                        }}>
-                          {isAr ? 'مميز' : 'FEATURED'}
-                        </div>
-                      )}
-                    </div>
-                    <div className="b-case-body">
-                      <div className="b-case-tags">
-                        {project.tags.map((tag: string) => (
-                          <span key={tag} className="b-case-tag">{tag}</span>
-                        ))}
-                      </div>
-                      <div className="b-case-name">{isAr ? project.title_ar : project.title_en}</div>
-                      <div className="b-case-desc">{isAr ? project.desc_ar : project.desc_en}</div>
-                      <div style={{ marginTop: '0.8rem', fontSize: '0.65rem', color: 'var(--muted-color)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                        {isAr ? (CATEGORY_AR[project.category] ?? project.category) : project.category} · {project.year}
-                      </div>
-                      <div className="b-case-footer">
-                        <span className="b-case-link" onClick={() => navigate('/start-project')}>{t('case_view')}</span>
-                        <span className="b-case-link" onClick={() => navigate('/services')}>{t('case_tech')}</span>
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          {/* ── FILTER PILLS + VIEW SWITCHER ── */}
+          <div className="bwk-controls-bar">
+            <div
+              className="bwk-tabs"
+              role="tablist"
+              aria-label={isAr ? 'تصنيفات المشاريع' : 'Project categories'}
+            >
+              {WORK_CATEGORIES.map((cat) => {
+                const active = cat === activeFilter;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={`bwk-tab ${active ? 'is-active' : ''}`}
+                    onClick={() => setActiveFilter(cat)}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="bwkActiveTabPill"
+                        className="bwk-tab-bg"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className="bwk-tab-label">{filterLabel(cat)}</span>
+                    <span className="bwk-tab-count">{getCategoryCount(cat)}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* CTA */}
-          <div style={{ textAlign: 'center', marginTop: '5rem' }}>
-            <h3 style={{ fontSize: 'clamp(1.5rem,3vw,2rem)', fontWeight: 900, color: 'var(--text-bright)', marginBottom: '1.2rem', letterSpacing: '-0.03em' }}>
-              {isAr ? 'مشروعكم القادم هنا' : 'Your Next Project Starts Here'}
-            </h3>
-            <div style={{ display: 'flex', gap: '0.9rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <button className="b-btn-main" onClick={() => navigate('/start-project')}>
-                {t('nav_cta')}
+            <div className="bwk-view-toggle" role="group" aria-label={isAr ? 'طريقة العرض' : 'View mode'}>
+              <button
+                type="button"
+                className={`bwk-view-btn ${viewMode === 'grid' ? 'is-active' : ''}`}
+                onClick={() => setViewMode('grid')}
+                aria-label={isAr ? 'عرض شبكة' : 'Grid view'}
+                aria-pressed={viewMode === 'grid'}
+              >
+                <LayoutGrid size={15} />
               </button>
               <button
                 type="button"
+                className={`bwk-view-btn ${viewMode === 'list' ? 'is-active' : ''}`}
+                onClick={() => setViewMode('list')}
+                aria-label={isAr ? 'عرض قائمة' : 'List view'}
+                aria-pressed={viewMode === 'list'}
+              >
+                <List size={15} />
+              </button>
+            </div>
+          </div>
+
+          {/* ── PROJECTS GALLERY ── */}
+          {filtered.length > 0 ? (
+            <motion.div
+              layout
+              className={viewMode === 'grid' ? 'bwk-grid' : 'bwk-list'}
+            >
+              <AnimatePresence mode="popLayout">
+                {filtered.map((project, idx) => (
+                  <motion.div
+                    layout
+                    key={project.id}
+                    initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{
+                      duration: 0.36,
+                      delay: Math.min(idx * 0.04, 0.22),
+                      ease: EASE_PREMIUM,
+                    }}
+                  >
+                    <SpotlightCard
+                      className={`bwk-card bwk-card--${viewMode} bwk-tone--${project.tone}`}
+                      spotlightColor="rgba(0, 210, 255, 0.16)"
+                      maxTilt={viewMode === 'grid' ? 2.6 : 1.2}
+                      onClick={() => setSelectedProject(project)}
+                    >
+                      {/* Visual Preview Banner */}
+                      <div className="bwk-card-visual">
+                        <div className="bwk-card-grid-bg" aria-hidden="true" />
+                        <div className="bwk-card-top-badges">
+                          <span className="bwk-code-pill" dir="ltr">{project.code}</span>
+                          <div className="bwk-top-right-badges">
+                            {project.featured && (
+                              <span className="bwk-featured-pill">
+                                <Award size={11} />
+                                <span>{isAr ? 'مميز' : 'FEATURED'}</span>
+                              </span>
+                            )}
+                            <span className="bwk-year-pill" dir="ltr">{project.year}</span>
+                          </div>
+                        </div>
+
+                        <ProjectPreviewCanvas
+                          projectId={project.id}
+                          size={viewMode === 'grid' ? 'large' : 'compact'}
+                        />
+
+                        <div className="bwk-highlight-bar">
+                          <strong dir="ltr">{project.highlight.value}</strong>
+                          <span>
+                            {isAr ? project.highlight.label_ar : project.highlight.label_en}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Card Content */}
+                      <div className="bwk-card-body">
+                        <div className="bwk-card-cat-row">
+                          <span className="bwk-card-cat">
+                            {filterLabel(project.category)}
+                          </span>
+                        </div>
+
+                        <h3 className="bwk-card-title">
+                          {isAr ? project.title_ar : project.title_en}
+                        </h3>
+                        <p className="bwk-card-desc">
+                          {isAr ? project.desc_ar : project.desc_en}
+                        </p>
+
+                        <div className="bwk-tags">
+                          {project.tags.map((tag) => (
+                            <span key={tag} className="bwk-tag" dir="ltr">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="bwk-card-foot">
+                          <button
+                            type="button"
+                            className="bwk-card-link is-primary"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedProject(project);
+                            }}
+                          >
+                            <span>{t('case_view')}</span>
+                            <ArrowIcon size={14} />
+                          </button>
+
+                          <button
+                            type="button"
+                            className="bwk-card-link"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              navigate('/services');
+                              window.scrollTo({ top: 0 });
+                            }}
+                          >
+                            <Code2 size={14} />
+                            <span>{t('case_tech')}</span>
+                          </button>
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          ) : (
+            <div className="bwk-empty">
+              <p>{isAr ? 'لا توجد مشاريع في هذا التصنيف حالياً.' : 'No projects in this category yet.'}</p>
+              <button
+                type="button"
+                className="bhx-btn bhx-btn--glass"
+                onClick={() => setActiveFilter('All')}
+              >
+                <RotateCcw size={15} />
+                <span>{isAr ? 'عرض جميع المشاريع' : 'Show All Projects'}</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── DELIVERY EVOLUTION TIMELINE (2023 → 2025) ── */}
+      <section className="bwk-timeline-section">
+        <div className="bwk-container">
+          <div className="bwk-timeline-head">
+            <div className="bwk-eyebrow">
+              <span className="bwk-eyebrow-dot" />
+              <span>{isAr ? 'تطور خبراتنا' : 'Delivery Evolution'}</span>
+            </div>
+            <h2 className="bwk-section-title bwk-title-grad">
+              {isAr ? 'مسار تنفيذ متصاعد من 2023 إلى 2025' : 'A Proven Build Trajectory from 2023 to 2025'}
+            </h2>
+          </div>
+
+          <div className="bwk-timeline-grid">
+            {WORK_TIMELINE.map((item, idx) => (
+              <motion.div
+                key={item.year}
+                className="bwk-timeline-card"
+                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.48, delay: idx * 0.08, ease: EASE_PREMIUM }}
+              >
+                <div className="bwk-timeline-year" dir="ltr">{item.year}</div>
+                <h3>{isAr ? item.title_ar : item.title_en}</h3>
+                <p>{isAr ? item.desc_ar : item.desc_en}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CINEMATIC FINALE CTA (Preserves Marketing Cross-Link) ── */}
+      <section className="bwk-cta-section">
+        <div className="bwk-cta-bg" aria-hidden="true">
+          <div className="bwk-cta-streak bwk-cta-streak--1" />
+          <div className="bwk-cta-streak bwk-cta-streak--2" />
+          <div className="bwk-cta-aura" />
+        </div>
+
+        <div className="bwk-container">
+          <motion.div
+            className="bwk-cta-card"
+            initial={prefersReduced ? false : { opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: EASE_PREMIUM }}
+          >
+            <div className="bwk-eyebrow bwk-eyebrow--center">
+              <span className="bwk-eyebrow-dot" />
+              <span>{t('contact_eyebrow')}</span>
+            </div>
+            <h2 className="bwk-cta-title">
+              {isAr ? 'مشروعكم القادم هنا' : 'Your Next Project Starts Here'}
+            </h2>
+            <p className="bwk-cta-desc">{t('contact_intro')}</p>
+
+            <div className="bwk-cta-actions">
+              <MagneticButton>
+                <button
+                  type="button"
+                  className="bhx-btn bhx-btn--primary"
+                  onClick={() => {
+                    navigate('/start-project');
+                    window.scrollTo({ top: 0 });
+                  }}
+                >
+                  <Send size={15} strokeWidth={2.2} className="bhx-btn-icon" />
+                  <span>{t('nav_cta')}</span>
+                </button>
+              </MagneticButton>
+
+              <motion.button
+                type="button"
+                className="bwk-mkt-pill-btn"
+                whileHover={prefersReduced ? undefined : { y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   navigate('/marketing');
                   window.scrollTo({ top: 0 });
                 }}
-                style={{
-                  backgroundColor: '#171717',
-                  color: '#FF6B35',
-                  border: '1px solid rgba(255, 107, 53, 0.45)',
-                  borderRadius: 'var(--radius-old-md)',
-                  padding: '0.85rem 1.7rem',
-                  fontSize: '0.88rem',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                }}
               >
-                {isAr ? 'استكشف قسم التسويق (Bias Marketing)' : 'Explore Bias Marketing'}
-              </button>
+                <span className="bm-pulse-dot" />
+                <span>
+                  {isAr
+                    ? 'استكشف قسم التسويق (Bias Marketing)'
+                    : 'Explore Bias Marketing'}
+                </span>
+                <ArrowIcon size={15} />
+              </motion.button>
+
+              <motion.a
+                href="https://wa.me/249914700024"
+                target="_blank"
+                rel="noreferrer"
+                className="bhx-btn bhx-btn--glass"
+                whileHover={prefersReduced ? undefined : { y: -2 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <MessageCircle size={16} />
+                <span>WhatsApp</span>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
+
+      {/* ── INTERACTIVE CASE STUDY MODAL ── */}
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onPrev={() => navigateModal(-1)}
+        onNext={() => navigateModal(1)}
+        onNavigate={(path) => navigate(path)}
+      />
     </Layout>
   );
 }

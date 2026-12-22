@@ -18,7 +18,7 @@ import {
 import { MarketingLayout } from '@/components/marketing/MarketingLayout';
 import { MarketingLeadForm } from '@/components/marketing/MarketingLeadForm';
 import { MarketingIcon } from '@/components/marketing/MarketingIcon';
-import { SampleDeliverablePreview } from '@/components/marketing/SampleDeliverablePreview';
+import { DisciplineShowcase } from '@/components/marketing/DisciplineShowcase';
 import {
   EASE_PREMIUM,
   MagneticButton,
@@ -52,7 +52,7 @@ export default function MarketingServiceDetail() {
           <div className="bm-orb bm-orb--primary" aria-hidden="true" />
           <div className="bm-container" style={{ textAlign: 'center', maxWidth: 560 }}>
             <div style={{ color: '#FF6B35', fontWeight: 800, fontSize: '0.88rem', marginBottom: '0.75rem' }}>
-              BIAS / MARKETING
+              BIAS MARKETING
             </div>
             <h1 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '1rem' }}>
               {isAr ? 'لم يتم العثور على هذه الخدمة' : 'Marketing Service Not Found'}
@@ -76,6 +76,12 @@ export default function MarketingServiceDetail() {
     );
   }
 
+  const serviceIdx = MARKETING_SERVICES.findIndex((s) => s.slug === service.slug);
+  const prevService =
+    MARKETING_SERVICES[(serviceIdx - 1 + MARKETING_SERVICES.length) % MARKETING_SERVICES.length];
+  const nextService =
+    MARKETING_SERVICES[(serviceIdx + 1) % MARKETING_SERVICES.length];
+
   const pillar = MARKETING_PILLARS.find((p) => p.id === service.pillar);
   const relatedServices = MARKETING_SERVICES.filter((s) => s.slug !== service.slug)
     .sort((a, b) => (a.pillar === service.pillar ? -1 : b.pillar === service.pillar ? 1 : 0))
@@ -93,122 +99,64 @@ export default function MarketingServiceDetail() {
       seoDescription={service.shortDesc[lang]}
       onBookClick={jumpToForm}
     >
-      {/* ═══ HERO (#171717 Charcoal + Ambient Glow) ═══ */}
-      <section
-        className="bm-section-dark bm-ambient-stage"
-        style={{
-          paddingTop: '2.75rem',
-          paddingBottom: '4.25rem',
-          borderBottom: '1px solid rgba(245, 245, 245, 0.1)',
-        }}
-      >
-        <div className="bm-orb bm-orb--primary" aria-hidden="true" />
-        <div className="bm-orb bm-orb--secondary" aria-hidden="true" />
+      {/* ═══ DISCIPLINE-ADAPTIVE HERO ═══ */}
+      <section className={`bmd-hero bmd-pillar--${service.pillar}`}>
+        <div className="bmd-hero-atmosphere" aria-hidden="true">
+          <div className="bmd-hero-glow" />
+          <div className="bmd-hero-grid" />
+        </div>
 
-        <div className="bm-container">
-          {/* Breadcrumb Navigation */}
-          <nav
-            aria-label={isAr ? 'مسار الصفحة' : 'Breadcrumb'}
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              gap: '0.5rem',
-              fontSize: '0.82rem',
-              color: '#B5B5B5',
-              marginBottom: '1.75rem',
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              style={{ background: 'transparent', border: 'none', color: '#B5B5B5', cursor: 'pointer', fontFamily: 'inherit' }}
-            >
-              Bias.tech
-            </button>
+        <div className="bm-container" style={{ position: 'relative', zIndex: 2 }}>
+          {/* Breadcrumb */}
+          <nav aria-label={isAr ? 'مسار الصفحة' : 'Breadcrumb'} className="bmd-breadcrumb">
+            <button type="button" onClick={() => navigate('/')}>Bias.tech</button>
             <span aria-hidden="true">/</span>
-            <button
-              type="button"
-              onClick={() => navigate('/marketing')}
-              style={{ background: 'transparent', border: 'none', color: '#B5B5B5', cursor: 'pointer', fontFamily: 'inherit' }}
-            >
-              Bias Marketing
-            </button>
+            <button type="button" onClick={() => navigate('/marketing')}>Bias Marketing</button>
             <span aria-hidden="true">/</span>
-            <span style={{ color: '#FF6B35', fontWeight: 700 }}>{service.title[lang]}</span>
+            <span className="is-current">{service.title[lang]}</span>
           </nav>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '2.75rem',
-              alignItems: 'center',
-            }}
-          >
+          <div className="bmd-hero-split">
             <motion.div
               key={service.slug}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: EASE_PREMIUM }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.9rem' }}>
-                <div
-                  style={{
-                    width: 46,
-                    height: 46,
-                    borderRadius: 12,
-                    backgroundColor: '#292929',
-                    border: '1px solid rgba(255, 107, 53, 0.4)',
-                    color: '#FF6B35',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: '0 8px 24px rgba(255,107,53,0.16)',
-                  }}
-                >
+              <div className="bmd-hero-meta">
+                <span className="bmd-hero-icon" aria-hidden="true">
                   <MarketingIcon name={service.icon} size={22} />
-                </div>
-                <span className="bm-num" style={{ color: '#FF6B35', fontWeight: 800, fontSize: '0.86rem' }}>
-                  {service.index}. {pillar ? pillar.label[lang] : ''}
+                </span>
+                <span className="bmd-hero-pill">
+                  <span dir="ltr">{service.index}</span>
+                  <span>·</span>
+                  <span>{pillar ? pillar.label[lang] : ''}</span>
                 </span>
               </div>
 
-              <h1 className="bm-h1" style={{ color: '#F5F5F5', marginBottom: '1rem' }}>
+              <h1 className="bmd-hero-title">
                 <MaskedRevealText as="div">{service.title[lang]}</MaskedRevealText>
               </h1>
 
-              <p style={{ fontSize: '1.08rem', color: '#E2E2E2', lineHeight: 1.75, marginBottom: '1.25rem' }}>
-                {service.tagline[lang]}
-              </p>
+              <p className="bmd-hero-tagline">{service.tagline[lang]}</p>
 
-              <div
-                className="bm-card-dark"
-                style={{
-                  padding: '1rem 1.25rem',
-                  marginBottom: '1.85rem',
-                  borderColor: 'rgba(255, 107, 53, 0.28)',
-                }}
-              >
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.76rem', fontWeight: 800, color: '#FF6B35', marginBottom: '0.25rem' }}>
+              <div className="bmd-fit-card">
+                <div className="bmd-fit-head">
                   <span className="bm-pulse-dot" />
                   <span>{isAr ? 'لمن هذه الخدمة؟' : 'Ideal Fit'}</span>
                 </div>
-                <div style={{ fontSize: '0.9rem', color: '#D4D4D4' }}>
-                  {service.idealFor[lang]}
-                </div>
+                <p>{service.idealFor[lang]}</p>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
+              <div className="bmd-hero-actions">
                 <MagneticButton>
                   <button
                     type="button"
                     onClick={jumpToForm}
-                    className="bm-btn-primary"
-                    style={{ minHeight: 48, paddingInline: '1.5rem' }}
+                    className="bmx-cta-btn bmd-hero-btn"
                   >
                     <span>{isAr ? 'اطلب استشارة لهذه الخدمة' : 'Book Consultation for This Service'}</span>
-                    <ArrowIcon size={17} />
+                    <ArrowIcon size={16} />
                   </button>
                 </MagneticButton>
                 <motion.a
@@ -221,10 +169,9 @@ export default function MarketingServiceDetail() {
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="bm-btn-secondary-dark"
-                  style={{ minHeight: 48 }}
+                  className="bmx-ghost-btn bmd-hero-btn"
                 >
-                  <MessageCircle size={17} style={{ color: '#FF6B35' }} />
+                  <MessageCircle size={16} style={{ color: '#FF6B35' }} />
                   <span>{isAr ? 'اسأل عبر واتساب' : 'Ask on WhatsApp'}</span>
                 </motion.a>
               </div>
@@ -236,23 +183,17 @@ export default function MarketingServiceDetail() {
               transition={{ duration: 0.65, delay: 0.1, ease: EASE_PREMIUM }}
             >
               <ParallaxFrame offset={18}>
-                <div
-                  className="bm-showcase-img-wrap"
-                  style={{
-                    borderRadius: 20,
-                    overflow: 'hidden',
-                    border: '1px solid rgba(255, 107, 53, 0.25)',
-                    backgroundColor: '#292929',
-                    boxShadow: '0 28px 64px rgba(0,0,0,0.48)',
-                  }}
-                >
+                <div className="bmd-hero-media">
                   <img
                     src={`${import.meta.env.BASE_URL}${service.image}`}
                     alt={service.title[lang]}
                     loading="eager"
                     className="bm-showcase-img"
-                    style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block' }}
                   />
+                  <div className="bmd-media-caption">
+                    <span className="bmd-media-brand" dir="ltr">BIAS MARKETING</span>
+                    <span>{pillar ? pillar.label[lang] : ''}</span>
+                  </div>
                 </div>
               </ParallaxFrame>
             </motion.div>
@@ -260,258 +201,154 @@ export default function MarketingServiceDetail() {
         </div>
       </section>
 
-      {/* ═══ PROBLEM SOLVED & DELIVERABLES (#F5F5F5 Light Band) ═══ */}
-      <section className="bm-section-light">
+      {/* ═══ BESPOKE INTERACTIVE DISCIPLINE EXPERIENCE ═══ */}
+      <section className="bmd-showcase-section">
         <div className="bm-container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-              gap: '2.25rem',
-              alignItems: 'start',
-            }}
-          >
+          <DisciplineShowcase slug={service.slug} serviceTitle={service.title[lang]} />
+          <p className="bmd-disclaimer">
+            {isAr
+              ? '* عرض تفاعلي يوضح هيكلة العمل والمخرجات النموذجية لهذه الخدمة — تُخصّص التفاصيل الكاملة بعد جلسة التشخيص.'
+              : '* Interactive blueprint illustrating how this discipline is structured — exact artifacts are tailored after discovery.'}
+          </p>
+        </div>
+      </section>
+
+      {/* ═══ PROBLEM SOLVED & DELIVERABLES (Warm Editorial Cream Band) ═══ */}
+      <section className="bmd-cream-band">
+        <div className="bm-container">
+          <div className="bmd-two-col">
             <motion.div
-              initial={{ opacity: 0, y: 22 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, ease: EASE_PREMIUM }}
+              transition={{ duration: 0.5, ease: EASE_PREMIUM }}
             >
               <SpotlightCard
-                className="bm-card-light bm-service-card-hover"
+                className="bmd-cream-card"
                 spotlightColor="rgba(255, 107, 53, 0.1)"
-                maxTilt={2.4}
-                style={{ padding: '2rem' }}
+                maxTilt={2}
               >
-                <span style={{ display: 'block', color: '#B83D12', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.5rem' }}>
+                <span className="bmd-kicker-dark">
                   {isAr ? 'المشكلة التي نعالجها' : 'The Bottleneck We Solve'}
                 </span>
-                <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#171717', marginBottom: '0.85rem', lineHeight: 1.3 }}>
+                <h2>
                   {isAr ? 'لماذا تحتاج الشركات إلى هذه الخدمة الآن؟' : 'Why Teams Invest in This Capability'}
                 </h2>
-                <p style={{ fontSize: '0.96rem', color: '#333333', lineHeight: 1.85, marginBottom: '1.25rem' }}>
-                  {service.problemSolved[lang]}
-                </p>
-                <p style={{ fontSize: '0.92rem', color: '#4D4D4D', lineHeight: 1.8 }}>
-                  {service.shortDesc[lang]}
-                </p>
+                <p className="bmd-p-strong">{service.problemSolved[lang]}</p>
+                <p className="bmd-p-muted">{service.shortDesc[lang]}</p>
               </SpotlightCard>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 22 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: EASE_PREMIUM }}
+              transition={{ duration: 0.5, delay: 0.08, ease: EASE_PREMIUM }}
             >
               <SpotlightCard
-                className="bm-card-light bm-service-card-hover"
+                className="bmd-cream-card is-accent"
                 spotlightColor="rgba(255, 107, 53, 0.1)"
-                maxTilt={2.4}
-                style={{ padding: '2rem', borderTop: '3px solid #FF6B35' }}
+                maxTilt={2}
               >
-                <span style={{ display: 'block', color: '#B83D12', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.5rem' }}>
+                <span className="bmd-kicker-dark">
                   {isAr ? 'ما الذي تحصل عليه؟' : "What's Included"}
                 </span>
-                <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#171717', marginBottom: '1.1rem', lineHeight: 1.3 }}>
-                  {isAr ? 'المخرجات ونطاق التنفيذ' : 'Core Deliverables & Scope'}
-                </h2>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+                <h2>{isAr ? 'المخرجات ونطاق التنفيذ' : 'Core Deliverables & Scope'}</h2>
+                <ul className="bmd-deliv-list">
                   {service.deliverables[lang].map((item, idx) => (
-                    <motion.li
-                      key={idx}
-                      initial={{ opacity: 0, x: isRTL ? 12 : -12 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.3 }}
-                      transition={{ duration: 0.38, delay: idx * 0.05, ease: EASE_PREMIUM }}
-                      style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', fontSize: '0.94rem', color: '#171717', fontWeight: 600 }}
-                    >
-                      <span
-                        style={{
-                          width: 24,
-                          height: 24,
-                          borderRadius: 6,
-                          backgroundColor: '#171717',
-                          color: '#FF6B35',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0,
-                          marginTop: 2,
-                        }}
-                      >
+                    <li key={idx}>
+                      <span className="bmd-deliv-check" aria-hidden="true">
                         <Check size={14} />
                       </span>
                       <span>{item}</span>
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
               </SpotlightCard>
             </motion.div>
           </div>
-
-          <SampleDeliverablePreview
-            pillar={service.pillar}
-            serviceSlug={service.slug}
-            serviceTitle={service.title[lang]}
-          />
         </div>
       </section>
 
-      {/* ═══ WORKFLOW & EXPECTED OUTCOMES (#292929 Dark Grey Band) ═══ */}
-      <section className="bm-section-grey">
+      {/* ═══ 4-STAGE EXECUTION WORKFLOW & BUSINESS OUTCOMES ═══ */}
+      <section className="bmd-obsidian-band">
         <div className="bm-container">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, ease: EASE_PREMIUM }}
-            style={{ maxWidth: 660, marginBottom: '2.25rem' }}
-          >
-            <span style={{ display: 'block', color: '#FF6B35', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.45rem' }}>
+          <div className="bmd-band-head">
+            <span className="bmd-kicker-orange">
               {isAr ? 'منهجية التنفيذ' : 'Execution Workflow'}
             </span>
-            <h2 className="bm-h2" style={{ color: '#F5F5F5' }}>
+            <h2>
               {isAr ? 'كيف ننفّذ الخدمة خطوة بخطوة' : 'How We Deliver in 4 Structured Stages'}
             </h2>
-          </motion.div>
+          </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-              gap: '1.15rem',
-              marginBottom: '2.75rem',
-            }}
-          >
+          <div className="bmd-workflow-grid">
             {service.workflow.map((step, idx) => (
               <motion.div
                 key={step.step}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.07, ease: EASE_PREMIUM }}
+                className="bmd-step-card"
               >
-                <SpotlightCard
-                  className="bm-card-charcoal"
-                  spotlightColor="rgba(255, 107, 53, 0.14)"
-                  maxTilt={3.2}
-                  style={{ height: '100%', padding: '1.5rem' }}
-                >
-                  <div className="bm-num" style={{ color: '#FF6B35', fontWeight: 800, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
-                    {step.step}.
-                  </div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#F5F5F5', marginBottom: '0.45rem' }}>
-                    {step.title[lang]}
-                  </h3>
-                  <p style={{ fontSize: '0.88rem', color: '#C8C8C8', lineHeight: 1.7 }}>
-                    {step.description[lang]}
-                  </p>
-                </SpotlightCard>
+                <div className="bmd-step-num" dir="ltr">{step.step}</div>
+                <h3>{step.title[lang]}</h3>
+                <p>{step.description[lang]}</p>
               </motion.div>
             ))}
           </div>
 
-          {/* Expected Business Benefits */}
-          <SpotlightCard
-            className="bm-card-charcoal"
-            spotlightColor="rgba(255, 107, 53, 0.13)"
-            enableTilt={false}
-            style={{ padding: '1.85rem', borderColor: 'rgba(255,107,53,0.35)' }}
-          >
-            <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#F5F5F5', marginBottom: '1rem' }}>
-              {isAr ? 'الفوائد العملية المتوقعة لعملك' : 'Practical Business Outcomes'}
-            </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
+          <div className="bmd-outcomes-box">
+            <h3>{isAr ? 'الفوائد العملية المتوقعة لعملك' : 'Practical Business Outcomes'}</h3>
+            <div className="bmd-outcomes-grid">
               {service.benefits[lang].map((benefit, idx) => (
-                <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.92rem', color: '#E2E2E2' }}>
-                  <Check size={17} style={{ color: '#FF6B35', flexShrink: 0, marginTop: 3 }} />
+                <div key={idx} className="bmd-outcome-item">
+                  <Check size={16} />
                   <span>{benefit}</span>
                 </div>
               ))}
             </div>
-          </SpotlightCard>
+          </div>
         </div>
       </section>
 
-      {/* ═══ SERVICE FAQ + PRESELECTED FORM (#171717 Charcoal) ═══ */}
-      <section className="bm-section-dark bm-ambient-stage">
-        <div className="bm-orb bm-orb--secondary" aria-hidden="true" />
+      {/* ═══ FAQ & PRESELECTED CONSULTATION FORM ═══ */}
+      <section className="bmd-form-band">
         <div className="bm-container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(305px, 1fr))',
-              gap: '2.75rem',
-              alignItems: 'start',
-            }}
-          >
+          <div className="bmd-form-split">
             <div>
-              <span style={{ display: 'block', color: '#FF6B35', fontWeight: 800, fontSize: '0.8rem', marginBottom: '0.45rem' }}>
+              <span className="bmd-kicker-orange">
                 {isAr ? 'أسئلة خاصة بالخدمة' : 'Service FAQ'}
               </span>
-              <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '1.5rem' }}>
+              <h2 className="bmd-faq-title">
                 {isAr ? 'توضيحات مهمة قبل البدء' : 'Common Questions About This Track'}
               </h2>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '2rem' }}>
+              <div className="bmd-faq-list">
                 {service.faq.map((item, idx) => {
                   const isOpen = openFaqIdx === idx;
                   return (
-                    <div
-                      key={idx}
-                      className="bm-card-dark"
-                      style={{
-                        borderColor: isOpen ? 'rgba(255,107,53,0.5)' : 'rgba(245,245,245,0.12)',
-                        overflow: 'hidden',
-                        transition: 'border-color 0.25s ease',
-                      }}
-                    >
+                    <div key={idx} className={`bmd-faq-item ${isOpen ? 'is-open' : ''}`}>
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                        style={{
-                          width: '100%',
-                          padding: '1.05rem 1.2rem',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: '0.75rem',
-                          background: 'transparent',
-                          border: 'none',
-                          color: '#F5F5F5',
-                          fontWeight: 700,
-                          fontSize: '0.94rem',
-                          textAlign: isRTL ? 'right' : 'left',
-                          cursor: 'pointer',
-                          fontFamily: 'inherit',
-                        }}
+                        className="bmd-faq-btn"
                       >
                         <span>{item.question[lang]}</span>
-                        <ChevronDown
-                          size={18}
-                          style={{
-                            color: '#FF6B35',
-                            flexShrink: 0,
-                            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                            transition: 'transform 0.25s ease',
-                          }}
-                        />
+                        <ChevronDown size={18} className={isOpen ? 'is-open' : ''} />
                       </button>
                       <AnimatePresence initial={false}>
                         {isOpen && (
                           <motion.div
-                            key="answer"
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.26, ease: EASE_PREMIUM }}
+                            transition={{ duration: 0.25, ease: EASE_PREMIUM }}
                             style={{ overflow: 'hidden' }}
                           >
-                            <div style={{ padding: '0 1.2rem 1.15rem', fontSize: '0.89rem', color: '#C8C8C8', lineHeight: 1.75 }}>
-                              {item.answer[lang]}
-                            </div>
+                            <div className="bmd-faq-ans">{item.answer[lang]}</div>
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -523,7 +360,7 @@ export default function MarketingServiceDetail() {
               <button
                 type="button"
                 onClick={() => navigate('/marketing')}
-                className="bm-btn-secondary-dark"
+                className="bmx-ghost-btn"
               >
                 <BackArrow size={16} />
                 <span>{isAr ? 'العودة إلى جميع الخدمات (12)' : 'Back to All 12 Services'}</span>
@@ -539,56 +376,55 @@ export default function MarketingServiceDetail() {
         </div>
       </section>
 
-      {/* ═══ RELATED SERVICES (#F5F5F5 Light Band) ═══ */}
-      <section className="bm-section-light" style={{ paddingBlock: '3.75rem' }}>
+      {/* ═══ PREV / NEXT SERVICE RAIL + RELATED ═══ */}
+      <section className="bmd-cream-band bmd-cream-band--tight">
         <div className="bm-container">
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#171717', marginBottom: '1.5rem' }}>
+          <div className="bmd-pager">
+            <button
+              type="button"
+              onClick={() => navigate(`/marketing/${prevService.slug}`)}
+              className="bmd-pager-btn"
+            >
+              <BackArrow size={16} />
+              <span>
+                <small>{isAr ? 'الخدمة السابقة' : 'Previous Service'}</small>
+                <strong>{prevService.title[lang]}</strong>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate(`/marketing/${nextService.slug}`)}
+              className="bmd-pager-btn is-end"
+            >
+              <span>
+                <small>{isAr ? 'الخدمة التالية' : 'Next Service'}</small>
+                <strong>{nextService.title[lang]}</strong>
+              </span>
+              <ArrowIcon size={16} />
+            </button>
+          </div>
+
+          <h2 className="bmd-related-heading">
             {isAr ? 'خدمات مكملة داخل Bias Marketing' : 'Complementary Services Within Bias Marketing'}
           </h2>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '1.2rem',
-            }}
-          >
-            {relatedServices.map((rel, idx) => (
-              <motion.div
-                key={rel.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_PREMIUM }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              >
-                <SpotlightCard
-                  className="bm-card-light bm-service-card-hover"
-                  spotlightColor="rgba(255, 107, 53, 0.1)"
-                  maxTilt={3}
-                  style={{ height: '100%', padding: '1.4rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem' }}
+          <div className="bmd-related-grid">
+            {relatedServices.map((rel) => (
+              <div key={rel.id} className="bmd-related-card">
+                <div>
+                  <span className="bmd-rel-idx" dir="ltr">{rel.index}.</span>
+                  <h3>{rel.title[lang]}</h3>
+                  <p>{rel.shortDesc[lang]}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/marketing/${rel.slug}`)}
+                  className="bmd-rel-btn"
                 >
-                  <div>
-                    <span className="bm-num" style={{ fontSize: '0.8rem', fontWeight: 800, color: '#B83D12' }}>
-                      {rel.index}.
-                    </span>
-                    <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#171717', marginTop: '0.25rem', marginBottom: '0.45rem' }}>
-                      {rel.title[lang]}
-                    </h3>
-                    <p style={{ fontSize: '0.86rem', color: '#4D4D4D', lineHeight: 1.65 }}>
-                      {rel.shortDesc[lang]}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/marketing/${rel.slug}`)}
-                    className="bm-btn-secondary-light"
-                    style={{ width: '100%' }}
-                  >
-                    <span>{isAr ? 'عرض الخدمة' : 'View Service'}</span>
-                    <ArrowIcon size={15} />
-                  </button>
-                </SpotlightCard>
-              </motion.div>
+                  <span>{isAr ? 'عرض الخدمة' : 'View Service'}</span>
+                  <ArrowIcon size={15} />
+                </button>
+              </div>
             ))}
           </div>
         </div>

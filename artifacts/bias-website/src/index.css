@@ -8108,5 +8108,1239 @@ html[dir="rtl"] .bsv-drawer-bar span {
   }
 }
 
+/* ═══════════════════════════════════════════════════
+   AI STUDIO — NEURAL COMMAND LAB (.bai-*)
+   Strictly scoped to /ai-studio — distinctive futuristic AI personality
+   built within the Bias deep-navy / electric-blue / neon-cyan identity
+   ═══════════════════════════════════════════════════ */
+
+.bai-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.bai-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 6vw, 5.25rem) clamp(1rem, 4vw, 3rem);
+}
+
+.bai-section--workbench {
+  scroll-margin-top: 76px;
+  background: linear-gradient(180deg, #02071a 0%, #04102d 50%, #030c24 100%);
+}
+
+.bai-section--launchpad {
+  background: linear-gradient(180deg, #030c24 0%, #051336 100%);
+}
+
+.bai-section--stack {
+  background: linear-gradient(180deg, #051336 0%, #030e27 100%);
+}
+
+.bai-section--rail {
+  background: linear-gradient(180deg, #030e27 0%, #02081c 100%);
+}
+
+.bai-bg-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(115px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bai-bg-orb--start {
+  width: 520px;
+  height: 520px;
+  top: 10%;
+  inset-inline-start: -160px;
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.16) 0%, transparent 72%);
+}
+
+.bai-bg-orb--end {
+  width: 520px;
+  height: 520px;
+  bottom: 10%;
+  inset-inline-end: -160px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 72%);
+}
+
+.bai-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.92rem;
+  border-radius: 999px;
+  background: rgba(12, 34, 86, 0.58);
+  border: 1px solid rgba(0, 210, 255, 0.32);
+  backdrop-filter: blur(12px);
+  color: #7ee8ff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.bai-eyebrow--center {
+  margin-inline: auto;
+}
+
+.bai-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #00d2ff;
+  box-shadow: 0 0 12px #00d2ff;
+  animation: bmPulseDot 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.bai-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.bai-head-copy {
+  max-width: 700px;
+}
+
+.bai-section-title {
+  font-size: clamp(1.7rem, 3.1vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.22;
+  color: #f8fafc;
+  margin-bottom: 0.6rem;
+}
+
+.bai-title-grad {
+  background: linear-gradient(120deg, #f8fafc 18%, #7ee8ff 64%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bai-section-sub {
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+  line-height: 1.8;
+  color: rgba(203, 213, 225, 0.84);
+  margin: 0;
+}
+
+/* ── AI Studio Hero ── */
+.bai-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5.8rem, 8.6vw, 7.6rem) clamp(1rem, 4vw, 3rem) clamp(3.25rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(ellipse 65% 60% at 22% 48%, rgba(56, 102, 255, 0.28) 0%, rgba(2, 6, 23, 0) 70%),
+    radial-gradient(ellipse 48% 50% at 26% 52%, rgba(99, 102, 241, 0.18) 0%, rgba(2, 6, 23, 0) 72%),
+    radial-gradient(ellipse 52% 52% at 88% 24%, rgba(0, 195, 255, 0.15) 0%, rgba(2, 6, 23, 0) 72%),
+    linear-gradient(155deg, #02071a 0%, #051133 50%, #020617 100%);
+}
+
+html[dir="ltr"] .bai-hero {
+  background:
+    radial-gradient(ellipse 65% 60% at 78% 48%, rgba(56, 102, 255, 0.28) 0%, rgba(2, 6, 23, 0) 70%),
+    radial-gradient(ellipse 48% 50% at 74% 52%, rgba(99, 102, 241, 0.18) 0%, rgba(2, 6, 23, 0) 72%),
+    radial-gradient(ellipse 52% 52% at 12% 24%, rgba(0, 195, 255, 0.15) 0%, rgba(2, 6, 23, 0) 72%),
+    linear-gradient(205deg, #02071a 0%, #051133 50%, #020617 100%);
+}
+
+.bai-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bai-beam {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 999px;
+}
+
+.bai-beam--1 {
+  width: 560px;
+  top: 18%;
+  inset-inline-end: -130px;
+  background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.8), rgba(0, 210, 255, 0.9), transparent);
+  box-shadow: 0 0 28px rgba(0, 210, 255, 0.55);
+  transform: rotate(-32deg);
+  opacity: 0.55;
+}
+
+.bai-beam--2 {
+  width: 480px;
+  bottom: 12%;
+  inset-inline-start: -110px;
+  background: linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.8), rgba(99, 102, 241, 0.65), transparent);
+  transform: rotate(-28deg);
+  opacity: 0.45;
+}
+
+html[dir="ltr"] .bai-beam--1,
+html[dir="ltr"] .bai-beam--2 {
+  transform: rotate(32deg);
+}
+
+.bai-aura {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(100px);
+}
+
+.bai-aura--core {
+  width: 480px;
+  height: 480px;
+  top: 14%;
+  inset-inline-end: 18%;
+  background: radial-gradient(circle, rgba(0, 200, 255, 0.22) 0%, rgba(99, 102, 241, 0.14) 52%, transparent 74%);
+}
+
+.bai-aura--side {
+  width: 360px;
+  height: 360px;
+  bottom: 8%;
+  inset-inline-start: -60px;
+  background: radial-gradient(circle, rgba(56, 102, 255, 0.2) 0%, transparent 72%);
+}
+
+.bai-matrix-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(103, 232, 249, 0.16) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 45%, #000 10%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 45%, #000 10%, transparent 82%);
+  opacity: 0.55;
+}
+
+.bai-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 4vw, 3rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .bai-hero-layout {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 2.5rem;
+  }
+}
+
+.bai-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+}
+
+.bai-hero-title {
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.14;
+  color: #f8fafc;
+  margin-bottom: 1.1rem;
+}
+
+html[lang="ar"] .bai-hero-title {
+  line-height: 1.22;
+}
+
+.bai-title-accent {
+  background: linear-gradient(125deg, #00d2ff 0%, #38bdf8 46%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(0, 210, 255, 0.28));
+}
+
+.bai-hero-desc {
+  max-width: 550px;
+  font-size: clamp(0.95rem, 1.18vw, 1.05rem);
+  line-height: 1.82;
+  color: rgba(226, 232, 240, 0.85);
+  margin-bottom: 1.85rem;
+}
+
+.bai-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.82rem;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1.15rem;
+}
+
+@media (max-width: 520px) {
+  .bai-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bai-hero-actions .bhx-btn,
+  .bai-hero-actions > .b-magnetic-wrap {
+    width: 100%;
+  }
+}
+
+.bai-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(126, 232, 255, 0.88);
+  cursor: pointer;
+  text-align: start;
+  transition: color 0.2s ease;
+}
+
+.bai-inline-link:hover {
+  color: #f8fafc;
+}
+
+/* Neural Constellation Orb */
+.bai-orb-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.bai-orb-stage {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bai-orb-glow {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.34) 0%, rgba(99, 102, 241, 0.2) 48%, transparent 74%);
+  filter: blur(48px);
+}
+
+.bai-orbit {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  pointer-events: none;
+}
+
+.bai-orbit--1 {
+  inset: 6%;
+  border-style: dashed;
+  border-color: rgba(0, 210, 255, 0.28);
+  animation: bsvSpin 38s linear infinite;
+}
+
+.bai-orbit--2 {
+  inset: 17%;
+  border-color: rgba(129, 140, 248, 0.32);
+  animation: baiSpinRev 28s linear infinite;
+}
+
+.bai-orbit--3 {
+  inset: 28%;
+  border-color: rgba(0, 210, 255, 0.35);
+  box-shadow: 0 0 38px rgba(0, 195, 255, 0.16);
+}
+
+.bai-neural-svg {
+  position: relative;
+  z-index: 2;
+  width: 82%;
+  height: 82%;
+  filter: drop-shadow(0 0 18px rgba(0, 210, 255, 0.35));
+}
+
+.bai-core-badge {
+  position: absolute;
+  z-index: 3;
+  width: 118px;
+  height: 118px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, rgba(14, 52, 128, 0.92), rgba(4, 14, 42, 0.96));
+  border: 1.5px solid rgba(103, 232, 249, 0.65);
+  box-shadow: 0 0 46px rgba(0, 210, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #f8fafc;
+}
+
+.bai-core-badge svg {
+  color: #67e8f9;
+}
+
+.bai-core-badge strong {
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.bai-core-badge span {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7ee8ff;
+}
+
+.bai-orb-chips-desktop {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .bai-orb-chips-desktop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+}
+
+.bai-orb-chip {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.54rem 0.88rem;
+  border-radius: 999px;
+  background: linear-gradient(155deg, rgba(10, 28, 72, 0.84) 0%, rgba(4, 14, 40, 0.92) 100%);
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  backdrop-filter: blur(16px);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bai-orb-chip:hover {
+  border-color: rgba(103, 232, 249, 0.88);
+  box-shadow: 0 16px 38px rgba(0, 175, 255, 0.28);
+}
+
+.bai-orb-chip-icon {
+  color: #38e2ff;
+  display: inline-flex;
+}
+
+.bai-orb-chips-desktop .bai-orb-chip {
+  position: absolute;
+}
+
+.bai-orb-chip--tl { top: 8%; left: 0; }
+.bai-orb-chip--tr { top: 18%; right: -2%; }
+.bai-orb-chip--bl { bottom: 10%; left: 2%; }
+
+.bai-orb-chips-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .bai-orb-chips-mobile {
+    display: none;
+  }
+}
+
+/* ── Interactive AI Architecture Workbench ── */
+.bai-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bai-wb-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 960px) {
+  .bai-wb-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.bai-wb-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(7, 20, 52, 0.65);
+  border: 1px solid rgba(56, 175, 255, 0.2);
+  color: rgba(203, 213, 225, 0.86);
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.22s ease, color 0.22s ease;
+}
+
+.bai-wb-tab:hover,
+.bai-wb-tab.is-active {
+  color: #f8fafc;
+  border-color: rgba(0, 210, 255, 0.52);
+}
+
+.bai-wb-tab-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 195, 255, 0.2) 0%, rgba(99, 102, 241, 0.22) 100%);
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  border-radius: 16px;
+  z-index: 0;
+}
+
+.bai-wb-tab-icon,
+.bai-wb-tab-text {
+  position: relative;
+  z-index: 1;
+}
+
+.bai-wb-tab-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(0, 210, 255, 0.12);
+  border: 1px solid rgba(0, 210, 255, 0.28);
+  color: #38e2ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bai-wb-tab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bai-wb-tab-text small {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(126, 232, 255, 0.85);
+}
+
+.bai-wb-tab-text strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.bai-wb-console {
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(8, 24, 64, 0.78) 0%, rgba(2, 9, 28, 0.94) 100%);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.bai-wb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.35rem;
+  background: rgba(2, 9, 28, 0.78);
+  border-bottom: 1px solid rgba(56, 175, 255, 0.16);
+}
+
+.bai-wb-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.bai-wb-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.36);
+}
+
+.bai-wb-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #7ee8ff;
+}
+
+.bai-wb-maturity-pill {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(0, 210, 255, 0.14);
+  border: 1px solid rgba(0, 210, 255, 0.34);
+  color: #a5f3fc;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.bai-wb-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+}
+
+@media (min-width: 1024px) {
+  .bai-wb-body {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    align-items: center;
+    gap: 2.25rem;
+  }
+}
+
+.bai-wb-flow-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bai-wb-pane-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(126, 232, 255, 0.9);
+  letter-spacing: 0.03em;
+}
+
+.bai-flow-track {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  padding: 1.15rem;
+  border-radius: 18px;
+  background: rgba(2, 10, 32, 0.68);
+  border: 1px solid rgba(56, 175, 255, 0.18);
+}
+
+@media (min-width: 720px) {
+  .bai-flow-track {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+}
+
+.bai-flow-item {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.bai-flow-node {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 0.85rem 0.45rem;
+  border-radius: 14px;
+  background: rgba(10, 26, 68, 0.86);
+  border: 1px solid rgba(56, 175, 255, 0.24);
+}
+
+.bai-flow-idx {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #38e2ff;
+}
+
+.bai-flow-node strong {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.bai-flow-node small {
+  font-size: 0.66rem;
+  color: rgba(148, 163, 184, 0.86);
+}
+
+.bai-flow-link {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .bai-flow-link {
+    display: block;
+    position: relative;
+    width: 22px;
+    height: 2px;
+    background: rgba(0, 210, 255, 0.24);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+}
+
+.bai-flow-pulse {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 10px;
+  height: 6px;
+  border-radius: 999px;
+  background: #67e8f9;
+  box-shadow: 0 0 10px #00d2ff;
+}
+
+.bai-wb-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bai-tool-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #a5f3fc;
+  background: rgba(0, 210, 255, 0.08);
+  border: 1px solid rgba(0, 210, 255, 0.22);
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+}
+
+.bai-wb-info-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bai-wb-num-tag {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #7ee8ff;
+}
+
+.bai-wb-title {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 900;
+  color: #f8fafc;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.bai-wb-desc {
+  font-size: 0.92rem;
+  line-height: 1.78;
+  color: rgba(226, 232, 240, 0.85);
+  margin: 0;
+}
+
+.bai-wb-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.bai-wb-meter span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3866ff 0%, #00d2ff 65%, #818cf8 100%);
+  transform-origin: left center;
+}
+
+html[dir="rtl"] .bai-wb-meter span {
+  transform-origin: right center;
+}
+
+.bai-wb-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.2rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bai-wb-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.bai-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(0, 210, 255, 0.15);
+  border: 1px solid rgba(0, 210, 255, 0.34);
+  color: #38e2ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.bai-wb-actions {
+  margin-top: 0.45rem;
+}
+
+/* ── Live Prompt Launchpad ── */
+.bai-prompts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 680px) {
+  .bai-prompts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .bai-prompts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.bai-prompt-card {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  gap: 0.65rem;
+  padding: 1.3rem;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(10, 28, 72, 0.62) 0%, rgba(3, 12, 34, 0.86) 100%);
+  border: 1px solid rgba(56, 175, 255, 0.24);
+  backdrop-filter: blur(16px);
+  color: #f8fafc;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.bai-prompt-card:hover {
+  border-color: rgba(0, 210, 255, 0.65);
+  box-shadow: 0 18px 44px rgba(0, 145, 255, 0.2);
+}
+
+.bai-prompt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bai-prompt-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #7ee8ff;
+  background: rgba(0, 210, 255, 0.1);
+  border: 1px solid rgba(0, 210, 255, 0.26);
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+}
+
+.bai-prompt-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.22);
+  border: 1px solid rgba(103, 232, 249, 0.3);
+  color: #7ee8ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bai-prompt-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.bai-prompt-quote {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: rgba(203, 213, 225, 0.78);
+  margin: 0;
+}
+
+/* ── AI Tech Stack Matrix & Metrics ── */
+.bai-stack-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 680px) {
+  .bai-stack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .bai-stack-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.bai-stack-card {
+  height: 100%;
+  padding: 1.35rem;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(10, 28, 72, 0.62) 0%, rgba(3, 12, 34, 0.85) 100%);
+  border: 1px solid rgba(56, 175, 255, 0.22);
+  backdrop-filter: blur(18px);
+}
+
+.bai-stack-head {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  margin-bottom: 1rem;
+}
+
+.bai-stack-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(0, 210, 255, 0.12);
+  border: 1px solid rgba(0, 210, 255, 0.28);
+  color: #38e2ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bai-stack-head h3 {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.bai-stack-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bai-tech-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(3, 12, 34, 0.72);
+  border: 1px solid rgba(56, 165, 255, 0.16);
+}
+
+.bai-tech-row strong {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #e0f7ff;
+}
+
+.bai-tech-row span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(148, 163, 184, 0.88);
+  text-align: end;
+}
+
+.bai-metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(12, 34, 84, 0.56) 0%, rgba(5, 16, 44, 0.78) 100%);
+  border: 1px solid rgba(0, 210, 255, 0.28);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .bai-metrics-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.bai-metric-cell {
+  position: relative;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.bai-metric-cell:nth-child(n + 3) {
+  border-top: 1px solid rgba(103, 232, 249, 0.14);
+}
+
+.bai-metric-cell:nth-child(2n)::before {
+  content: '';
+  position: absolute;
+  top: 24%;
+  bottom: 24%;
+  width: 1px;
+  inset-inline-start: 0;
+  background: rgba(103, 232, 249, 0.14);
+}
+
+@media (min-width: 900px) {
+  .bai-metric-cell:nth-child(n + 3) { border-top: none; }
+  .bai-metric-cell.has-divider::before {
+    content: '';
+    position: absolute;
+    top: 24%;
+    bottom: 24%;
+    width: 1px;
+    inset-inline-start: 0;
+    background: rgba(103, 232, 249, 0.14);
+  }
+}
+
+.bai-metric-num {
+  display: inline-block;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  font-weight: 900;
+  color: #f8fafc;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+
+.bai-metric-num span {
+  background: linear-gradient(125deg, #00d2ff, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bai-metric-lbl {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(203, 213, 225, 0.82);
+  margin-top: 0.42rem;
+}
+
+/* ── 4-Stage Neural Delivery Rail ── */
+.bai-rail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 680px) {
+  .bai-rail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .bai-rail-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.bai-rail-card {
+  padding: 1.4rem;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(10, 28, 72, 0.56) 0%, rgba(3, 12, 34, 0.84) 100%);
+  border: 1px solid rgba(56, 175, 255, 0.22);
+  border-top: 2px solid rgba(0, 210, 255, 0.45);
+  backdrop-filter: blur(16px);
+}
+
+.bai-rail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.bai-rail-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(0, 210, 255, 0.1);
+  border: 1px solid rgba(0, 210, 255, 0.28);
+  color: #38e2ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bai-rail-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: rgba(126, 232, 255, 0.7);
+}
+
+.bai-rail-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 0.42rem;
+}
+
+.bai-rail-card p {
+  font-size: 0.86rem;
+  line-height: 1.72;
+  color: rgba(203, 213, 225, 0.82);
+  margin: 0;
+}
+
+/* ── AI Finale CTA ── */
+.bai-cta-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(180deg, #02081c 0%, #051133 55%, #020617 100%);
+}
+
+.bai-cta-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bai-cta-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 210, 255, 0.18);
+}
+
+.bai-cta-ring--1 {
+  width: 520px;
+  height: 520px;
+  border-style: dashed;
+}
+
+.bai-cta-ring--2 {
+  width: 720px;
+  height: 720px;
+  border-color: rgba(99, 102, 241, 0.16);
+}
+
+.bai-cta-glow {
+  position: absolute;
+  width: 480px;
+  height: 300px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(0, 200, 255, 0.24) 0%, rgba(99, 102, 241, 0.14) 55%, transparent 74%);
+  filter: blur(80px);
+}
+
+.bai-cta-card {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
+  padding: clamp(2.25rem, 5vw, 3.6rem) clamp(1.35rem, 4vw, 3rem);
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(10, 30, 78, 0.68) 0%, rgba(3, 12, 34, 0.88) 100%);
+  border: 1px solid rgba(0, 210, 255, 0.34);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.bai-cta-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: #f8fafc;
+  margin-bottom: 0.85rem;
+}
+
+.bai-cta-desc {
+  max-width: 560px;
+  margin: 0 auto 2rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.04rem);
+  line-height: 1.85;
+  color: rgba(226, 232, 240, 0.84);
+}
+
+.bai-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.82rem;
+}
+
+@media (max-width: 560px) {
+  .bai-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bai-cta-actions .bhx-btn,
+  .bai-cta-actions > .b-magnetic-wrap {
+    width: 100%;
+  }
+}
+
+@keyframes baiSpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bai-orbit--1,
+  .bai-orbit--2,
+  .bai-pulse-dot {
+    animation: none !important;
+  }
+}
+
 
 

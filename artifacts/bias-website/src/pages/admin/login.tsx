@@ -72,8 +72,7 @@ export default function AdminLogin() {
             <img src={`${import.meta.env.BASE_URL}logo-b.webp`} alt="" width={24} height={24} />
           </span>
           <span className="bx-brand-text" dir="ltr">
-            <strong>Bias</strong>
-            <em>.tech</em>
+            <strong>WBias</strong>
             <small>HQ</small>
           </span>
         </div>

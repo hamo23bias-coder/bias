@@ -148,7 +148,7 @@ export function Footer() {
               href="/"
               className="bft-logo"
               onClick={(e) => handleLinkClick(e, '/')}
-              aria-label={isAr ? 'Bias.tech الرئيسية' : 'Bias.tech Home'}
+              aria-label={isAr ? 'WBias الرئيسية' : 'WBias Home'}
             >
               <span className="bhd-logo-mark">
                 <img
@@ -161,9 +161,7 @@ export function Footer() {
                 />
               </span>
               <span className="bft-wordmark" dir="ltr">
-                <strong>Bias</strong>
-                <span className="bhd-wordmark-dot">.</span>
-                <span className="bhd-wordmark-ext">tech</span>
+                <strong>WBias</strong>
               </span>
             </a>
 

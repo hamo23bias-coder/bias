@@ -97,7 +97,7 @@ export function Navbar() {
             href="/"
             className="bhd-brand"
             onClick={(e) => handleLinkClick(e, '/')}
-            aria-label={isAr ? 'العودة إلى الرئيسية — Bias.tech' : 'Bias.tech Home'}
+            aria-label={isAr ? 'العودة إلى الرئيسية — WBias' : 'WBias Home'}
           >
             <span className="bhd-logo-mark">
               <img
@@ -109,9 +109,7 @@ export function Navbar() {
               />
             </span>
             <span className="bhd-wordmark" dir="ltr">
-              <strong>Bias</strong>
-              <span className="bhd-wordmark-dot">.</span>
-              <span className="bhd-wordmark-ext">tech</span>
+              <strong>WBias</strong>
             </span>
           </a>
 
@@ -243,9 +241,7 @@ export function Navbar() {
                     />
                   </span>
                   <span className="bhd-wordmark" dir="ltr">
-                    <strong>Bias</strong>
-                    <span className="bhd-wordmark-dot">.</span>
-                    <span className="bhd-wordmark-ext">tech</span>
+                    <strong>WBias</strong>
                   </span>
                 </a>
 

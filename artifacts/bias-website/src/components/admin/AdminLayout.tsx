@@ -127,14 +127,13 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   const renderNavContent = (isMobileDrawer = false) => (
     <>
       <div className="bx-brand-row">
-        <Link href="/admin/dashboard" className="bx-brand" aria-label="Bias.tech Control Center">
+        <Link href="/admin/dashboard" className="bx-brand" aria-label="WBias Control Center">
           <span className="bx-brand-mark">
             <img src={`${import.meta.env.BASE_URL}logo-b.webp`} alt="" width={22} height={22} />
           </span>
           {(!collapsed || isMobileDrawer) && (
             <span className="bx-brand-text" dir="ltr">
-              <strong>Bias</strong>
-              <em>.tech</em>
+              <strong>WBias</strong>
               <small>HQ</small>
             </span>
           )}
@@ -246,7 +245,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
               <Menu size={19} />
             </button>
             <div className="bx-breadcrumb">
-              <span dir="ltr">Bias.tech</span>
+              <span dir="ltr">WBias</span>
               <span className="bx-bc-sep">/</span>
               <strong>{currentNav ? currentNav.label[lang] : lang === 'ar' ? 'الإدارة' : 'Admin'}</strong>
             </div>

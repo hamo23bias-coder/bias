@@ -293,8 +293,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     document.body.style.fontFamily = lang === 'ar' ? "'Cairo', sans-serif" : "'Inter', sans-serif";
     document.title = lang === 'ar'
-      ? 'بياس — شركة حلول تقنية متكاملة'
-      : 'Bias — Full-Stack Tech Solutions';
+      ? 'بياس — شركة حلول تقنية متكاملة | WBias'
+      : 'WBias — Full-Stack Tech Solutions';
   }, [lang]);
 
   const t = (key: TranslationKey): string => translations[lang][key] as string;

@@ -137,12 +137,12 @@ export default function MarketingHub() {
       onBookClick={() => jumpToFormWithService(selectedServiceSlug)}
       seoTitle={
         isAr
-          ? 'بياس ماركتنج — خدمات التسويق الرقمي المتكاملة من Bias.tech'
-          : 'Bias Marketing — Digital Marketing & AI Growth Division of Bias.tech'
+          ? 'بياس ماركتنج — خدمات التسويق الرقمي المتكاملة من WBias'
+          : 'Bias Marketing — Digital Marketing & AI Growth Division of WBias'
       }
       seoDescription={
         isAr
-          ? '12 خدمة تسويق رقمي متكاملة من Bias.tech: استراتيجية التسويق، السوشيال ميديا، الإعلانات الممولة، SEO، المحتوى، الهوية، الفيديو، البودكاست، المؤثرين، التحليلات، وأتمتة AI.'
+          ? '12 خدمة تسويق رقمي متكاملة من WBias: استراتيجية التسويق، السوشيال ميديا، الإعلانات الممولة، SEO، المحتوى، الهوية، الفيديو، البودكاست، المؤثرين، التحليلات، وأتمتة AI.'
           : 'Explore 12 specialized digital marketing services by Bias Marketing: Strategy, Social Media, Paid Ads, SEO, Content, Branding, Video, Podcasts, UGC, Campaigns, Analytics & AI Automation.'
       }
     >

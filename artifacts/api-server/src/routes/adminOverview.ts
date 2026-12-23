@@ -143,7 +143,13 @@ function classifyTrafficSource(referrer: string | null | undefined): string {
     const parsed = new URL(raw);
     const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
     if (!host) return "Direct";
-    if (host.includes("bias-api-server.vercel.app") || host === "bias.tech" || host.endsWith(".bias.tech")) {
+    if (
+      host === "wbias.com" ||
+      host.endsWith(".wbias.com") ||
+      host.includes("bias-api-server.vercel.app") ||
+      host === "bias.tech" ||
+      host.endsWith(".bias.tech")
+    ) {
       return "Internal";
     }
     if (host.includes("google.")) return "Google";

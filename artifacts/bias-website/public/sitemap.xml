@@ -1,92 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bias-api-server.vercel.app/</loc>
+    <loc>https://wbias.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/services</loc>
+    <loc>https://wbias.com/services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/ai-studio</loc>
+    <loc>https://wbias.com/ai-studio</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/work</loc>
+    <loc>https://wbias.com/work</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/start-project</loc>
+    <loc>https://wbias.com/start-project</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing</loc>
+    <loc>https://wbias.com/marketing</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/marketing-strategy</loc>
+    <loc>https://wbias.com/marketing/marketing-strategy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/social-media-management</loc>
+    <loc>https://wbias.com/marketing/social-media-management</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/paid-advertising</loc>
+    <loc>https://wbias.com/marketing/paid-advertising</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/seo-optimization</loc>
+    <loc>https://wbias.com/marketing/seo-optimization</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/content-creation</loc>
+    <loc>https://wbias.com/marketing/content-creation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/graphic-design-branding</loc>
+    <loc>https://wbias.com/marketing/graphic-design-branding</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/video-production-editing</loc>
+    <loc>https://wbias.com/marketing/video-production-editing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/media-production-podcasts</loc>
+    <loc>https://wbias.com/marketing/media-production-podcasts</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/influencer-ugc-marketing</loc>
+    <loc>https://wbias.com/marketing/influencer-ugc-marketing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/digital-campaign-management</loc>
+    <loc>https://wbias.com/marketing/digital-campaign-management</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/marketing-analytics-reporting</loc>
+    <loc>https://wbias.com/marketing/marketing-analytics-reporting</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bias-api-server.vercel.app/marketing/ai-marketing-automation</loc>
+    <loc>https://wbias.com/marketing/ai-marketing-automation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

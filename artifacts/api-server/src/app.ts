@@ -50,7 +50,11 @@ app.use(
     },
   }),
 );
-const PRODUCTION_ORIGINS = ["https://bias-api-server.vercel.app"];
+const PRODUCTION_ORIGINS = [
+  "https://wbias.com",
+  "https://www.wbias.com",
+  "https://bias-api-server.vercel.app",
+];
 const DEV_LOCALHOST_ORIGINS = [
   "http://localhost:3000",
   "http://localhost:4173",

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://bias-api-server.vercel.app/sitemap.xml
+Sitemap: https://wbias.com/sitemap.xml

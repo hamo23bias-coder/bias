@@ -1,12 +1,13 @@
 import nodemailer from "nodemailer";
 import { logger } from "./logger";
 
-const SMTP_HOST = process.env.SMTP_HOST;
-const SMTP_PORT = parseInt(process.env.SMTP_PORT ?? "587", 10);
-const SMTP_USER = process.env.SMTP_USER;
+const SMTP_HOST = process.env.SMTP_HOST?.trim() || "smtp.hostinger.com";
+const SMTP_PORT = parseInt(process.env.SMTP_PORT?.trim() || "465", 10);
+const SMTP_USER = process.env.SMTP_USER?.trim();
 const SMTP_PASS = process.env.SMTP_PASS;
-const EMAIL_FROM = process.env.EMAIL_FROM ?? "noreply@bias.tech";
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? "admin@bias.tech";
+const EMAIL_FROM = process.env.EMAIL_FROM?.trim() || "admin@wbias.com";
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL?.trim() || "contact@wbias.com";
+const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL?.trim() || "support@wbias.com";
 
 function escapeHtml(value: string): string {
   return value
@@ -51,18 +52,21 @@ export async function sendProjectRequestConfirmation(to: string, name: string, p
   }
   const safeName = escapeHtml(name);
   const safeProjectType = escapeHtml(projectType);
+  const safeSupport = escapeHtml(SUPPORT_EMAIL);
   try {
     await transport.sendMail({
       from: EMAIL_FROM,
       to,
-      subject: "✅ تم استلام طلبك | Bias Tech",
+      replyTo: CONTACT_EMAIL,
+      subject: "✅ تم استلام طلبك | WBias",
       html: `
         <div dir="rtl" style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #6366f1;">شكراً ${safeName}!</h2>
           <p>تم استلام طلبك بخصوص <strong>${safeProjectType}</strong> بنجاح.</p>
           <p>سيتواصل معك فريقنا خلال 24-48 ساعة.</p>
+          <p>للمساعدة الفنية السريعة يمكنك مراسلتنا على <a href="mailto:${safeSupport}">${safeSupport}</a>.</p>
           <hr/>
-          <p style="color: #888; font-size: 12px;">فريق Bias Tech</p>
+          <p style="color: #888; font-size: 12px;">فريق WBias</p>
         </div>
       `,
     });
@@ -85,7 +89,8 @@ export async function notifyAdminNewLead(leadId: number, name: string, email: st
   try {
     await transport.sendMail({
       from: EMAIL_FROM,
-      to: ADMIN_EMAIL,
+      to: CONTACT_EMAIL,
+      replyTo: email,
       subject: `🔔 طلب جديد #${leadId}: ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px;">
@@ -118,18 +123,20 @@ export async function sendFollowUpEmail(to: string, name: string, leadId: number
     return false;
   }
   const safeName = escapeHtml(name);
+  const safeSupport = escapeHtml(SUPPORT_EMAIL);
   try {
     await transport.sendMail({
       from: EMAIL_FROM,
       to,
-      subject: "هل أنت بخير؟ لازلنا هنا | Bias Tech",
+      replyTo: CONTACT_EMAIL,
+      subject: "هل أنت بخير؟ لازلنا هنا | WBias",
       html: `
         <div dir="rtl" style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #6366f1;">مرحباً ${safeName}</h2>
           <p>لاحظنا أنك تقدمت بطلب مشروع قبل يومين ولم نتواصل معك بعد.</p>
-          <p>نعتذر عن التأخير! يمكنك التواصل معنا مباشرة على البريد الإلكتروني أو من خلال الموقع.</p>
+          <p>نعتذر عن التأخير! يمكنك التواصل معنا مباشرة على <a href="mailto:${safeSupport}">${safeSupport}</a> أو من خلال الموقع.</p>
           <hr/>
-          <p style="color: #888; font-size: 12px;">فريق Bias Tech | رقم الطلب #${leadId}</p>
+          <p style="color: #888; font-size: 12px;">فريق WBias | رقم الطلب #${leadId}</p>
         </div>
       `,
     });

@@ -94,7 +94,7 @@ export default function AdminLogin() {
             className="bx-input"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@bias.tech"
+            placeholder="you@wbias.com"
             required
             autoComplete="email"
             dir="ltr"

@@ -335,9 +335,9 @@ export function Navbar() {
                 </button>
 
                 <div className="bhd-drawer-contacts">
-                  <a href="mailto:hamo23bias@gmail.com" className="bhd-drawer-contact">
+                  <a href="mailto:hello@wbias.com" className="bhd-drawer-contact">
                     <Mail size={14} />
-                    <span dir="ltr">hamo23bias@gmail.com</span>
+                    <span dir="ltr">hello@wbias.com</span>
                   </a>
                   <a
                     href="https://wa.me/249914700024"

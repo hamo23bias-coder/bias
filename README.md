@@ -76,7 +76,7 @@ Key variables:
 | `GEMINI_API_KEY` | For AI Assistant / BI | Google Gemini API key |
 | `OPENAI_API_KEY` | For AI Studio | OpenAI API key (demo mode never charges key quota) |
 | `CRON_SECRET` | Yes (for Cron) | Bearer secret protecting `/api/cron/follow-up` |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Optional | SMTP settings for lead confirmations & follow-ups |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `CONTACT_EMAIL`, `SUPPORT_EMAIL` | Optional | Hostinger SMTP settings (`smtp.hostinger.com:465`, SSL) for lead confirmations, notifications & follow-ups |
 | `ADMIN_EMAIL`, `ADMIN_DEFAULT_PASSWORD` | Initial seed | Seeds the first admin account if table is empty |
 | `CORS_ORIGINS` | Optional | Additional comma-separated allowed origins |
 

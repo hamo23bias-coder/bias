@@ -90,7 +90,7 @@ export const MARKETING_CONTACT = {
   whatsappRaw: '249914700024',
   whatsappDisplay: '+249 914 700 024',
   whatsappUrl: 'https://wa.me/249914700024',
-  email: 'hamo23bias@gmail.com',
+  email: 'hello@wbias.com',
 } as const;
 
 export const MARKETING_PILLARS: MarketingPillarMeta[] = [

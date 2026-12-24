@@ -898,7 +898,7 @@ export function BiasAssistantWidget() {
                     {isAr ? 'اطلب استشارة الآن' : 'Start a Project'}
                   </button>
                   <a
-                    href="https://wa.me/249914700024"
+                    href="https://wa.me/201134223595"
                     target="_blank"
                     rel="noreferrer"
                     className="bias-chat-offline-btn bg-emerald-500/20 text-emerald-300 border border-emerald-400/25"

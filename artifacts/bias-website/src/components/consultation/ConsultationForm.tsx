@@ -226,7 +226,7 @@ export function ConsultationForm() {
 
           <div className="bct-success-actions">
             <a
-              href="https://wa.me/249914700024"
+              href="https://wa.me/201134223595"
               target="_blank"
               rel="noreferrer"
               className="bhx-btn bhx-btn--primary"

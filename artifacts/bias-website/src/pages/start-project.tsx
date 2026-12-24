@@ -4,6 +4,7 @@ import {
   Code2,
   Mail,
   MessageCircle,
+  PhoneCall,
   ShieldCheck,
   Sparkles,
   Target,
@@ -33,8 +34,14 @@ export default function StartProject() {
     {
       icon: <MessageCircle size={18} strokeWidth={1.9} />,
       label: t('cc_whatsapp'),
-      value: '+249 914 700 024',
-      href: 'https://wa.me/249914700024',
+      value: '+20 113 422 3595',
+      href: 'https://wa.me/201134223595',
+    },
+    {
+      icon: <PhoneCall size={18} strokeWidth={1.9} />,
+      label: isAr ? 'اتصال مباشر' : 'Direct Call',
+      value: '+20 113 422 3595',
+      href: 'tel:+201134223595',
     },
     {
       icon: <Code2 size={18} strokeWidth={1.9} />,

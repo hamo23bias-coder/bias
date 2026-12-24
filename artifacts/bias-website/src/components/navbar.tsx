@@ -8,6 +8,7 @@ import {
   Mail,
   Menu,
   MessageCircle,
+  PhoneCall,
   Send,
   Sparkles,
   X,
@@ -340,13 +341,20 @@ export function Navbar() {
                     <span dir="ltr">hello@wbias.com</span>
                   </a>
                   <a
-                    href="https://wa.me/249914700024"
+                    href="https://wa.me/201134223595"
                     target="_blank"
                     rel="noreferrer"
                     className="bhd-drawer-contact"
                   >
                     <MessageCircle size={14} />
-                    <span dir="ltr">+249 914 700 024</span>
+                    <span dir="ltr">+20 113 422 3595</span>
+                  </a>
+                  <a
+                    href="tel:+201134223595"
+                    className="bhd-drawer-contact"
+                  >
+                    <PhoneCall size={14} />
+                    <span dir="ltr">+20 113 422 3595</span>
                   </a>
                 </div>
               </div>

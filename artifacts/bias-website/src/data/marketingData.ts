@@ -87,9 +87,10 @@ export interface ShowcaseSlide {
 }
 
 export const MARKETING_CONTACT = {
-  whatsappRaw: '249914700024',
-  whatsappDisplay: '+249 914 700 024',
-  whatsappUrl: 'https://wa.me/249914700024',
+  whatsappRaw: '201134223595',
+  whatsappDisplay: '+20 113 422 3595',
+  whatsappUrl: 'https://wa.me/201134223595',
+  phoneUrl: 'tel:+201134223595',
   email: 'hello@wbias.com',
 } as const;
 

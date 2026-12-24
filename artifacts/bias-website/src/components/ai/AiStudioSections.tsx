@@ -312,7 +312,7 @@ export function AiFinaleCTA({ onNavigate }: { onNavigate: (path: string) => void
               <span>{t('nav_cta')}</span>
             </motion.button>
             <motion.a
-              href="https://wa.me/249914700024"
+              href="https://wa.me/201134223595"
               target="_blank"
               rel="noreferrer"
               className="bhx-btn bhx-btn--glass"

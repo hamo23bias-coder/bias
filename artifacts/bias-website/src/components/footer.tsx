@@ -11,6 +11,7 @@ import {
   Globe,
   Mail,
   MessageCircle,
+  PhoneCall,
   Send,
   Sparkles,
 } from 'lucide-react';
@@ -250,20 +251,30 @@ export function Footer() {
                 </button>
               </div>
 
-              <a
-                href="https://wa.me/249914700024"
-                target="_blank"
-                rel="noreferrer"
-                className="bft-contact-item bft-contact-link"
-              >
-                <span className="bft-contact-icon" aria-hidden="true">
-                  <MessageCircle size={16} />
-                </span>
-                <span className="bft-contact-body">
-                  <small>{t('cc_whatsapp')}</small>
-                  <strong dir="ltr">+249 914 700 024</strong>
-                </span>
-              </a>
+              <div className="bft-contact-item">
+                <a
+                  href="https://wa.me/201134223595"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bft-contact-link"
+                >
+                  <span className="bft-contact-icon" aria-hidden="true">
+                    <MessageCircle size={16} />
+                  </span>
+                  <span className="bft-contact-body">
+                    <small>{t('cc_whatsapp')}</small>
+                    <strong dir="ltr">+20 113 422 3595</strong>
+                  </span>
+                </a>
+                <a
+                  href="tel:+201134223595"
+                  className="bft-copy-btn"
+                  aria-label={isAr ? 'اتصال مباشر +20 113 422 3595' : 'Call +20 113 422 3595'}
+                  title={isAr ? 'اتصال مباشر' : 'Call now'}
+                >
+                  <PhoneCall size={14} />
+                </a>
+              </div>
 
               <a
                 href="https://github.com/hamo23bias-coder"

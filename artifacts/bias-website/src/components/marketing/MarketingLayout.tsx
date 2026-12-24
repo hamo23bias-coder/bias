@@ -630,15 +630,25 @@ export function MarketingLayout({
                   </button>
                 </div>
 
-                <a
-                  href={MARKETING_CONTACT.whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="bmx-contact-box bmx-contact-main"
-                >
-                  <MessageCircle size={14} />
-                  <span dir="ltr">{MARKETING_CONTACT.whatsappDisplay}</span>
-                </a>
+                <div className="bmx-contact-box">
+                  <a
+                    href={MARKETING_CONTACT.whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bmx-contact-main"
+                  >
+                    <MessageCircle size={14} />
+                    <span dir="ltr">{MARKETING_CONTACT.whatsappDisplay}</span>
+                  </a>
+                  <a
+                    href={MARKETING_CONTACT.phoneUrl}
+                    className="bmx-copy-btn"
+                    aria-label={isAr ? `اتصال مباشر ${MARKETING_CONTACT.whatsappDisplay}` : `Call ${MARKETING_CONTACT.whatsappDisplay}`}
+                    title={isAr ? 'اتصال مباشر' : 'Call now'}
+                  >
+                    <PhoneCall size={13} />
+                  </a>
+                </div>
 
                 <p className="bmx-contact-note">
                   {isAr ? 'الاستجابة خلال 24–48 ساعة عمل' : 'Response within 24–48 business hours'}

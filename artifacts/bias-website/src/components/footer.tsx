@@ -39,7 +39,7 @@ export function Footer() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hamo23bias@gmail.com');
+      await navigator.clipboard.writeText('info@wbias.com');
       setCopiedEmail(true);
       window.setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
@@ -230,13 +230,13 @@ export function Footer() {
             <h3 className="bft-col-title">{t('footer_contact')}</h3>
             <div className="bft-contact-list">
               <div className="bft-contact-item">
-                <a href="mailto:hamo23bias@gmail.com" className="bft-contact-link">
+                <a href="mailto:info@wbias.com" className="bft-contact-link">
                   <span className="bft-contact-icon" aria-hidden="true">
                     <Mail size={16} />
                   </span>
                   <span className="bft-contact-body">
                     <small>{t('cc_email')}</small>
-                    <strong dir="ltr">hamo23bias@gmail.com</strong>
+                    <strong dir="ltr">info@wbias.com</strong>
                   </span>
                 </a>
                 <button

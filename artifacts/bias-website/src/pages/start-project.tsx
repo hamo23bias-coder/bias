@@ -27,8 +27,8 @@ export default function StartProject() {
     {
       icon: <Mail size={18} strokeWidth={1.9} />,
       label: t('cc_email'),
-      value: 'hamo23bias@gmail.com',
-      href: 'mailto:hamo23bias@gmail.com',
+      value: 'contact@wbias.com',
+      href: 'mailto:contact@wbias.com',
     },
     {
       icon: <MessageCircle size={18} strokeWidth={1.9} />,

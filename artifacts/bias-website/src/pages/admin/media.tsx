@@ -64,7 +64,12 @@ export default function AdminMedia() {
           return (
             <article key={asset.path} className="bx-media-card">
               <div className="bx-media-thumb bx-media-checker">
-                <img src={asset.path} alt={asset.label} loading="lazy" />
+                <img
+                  src={asset.path}
+                  alt={asset.label}
+                  loading="lazy"
+                  className={asset.path.startsWith('/brand/') ? 'is-logo' : undefined}
+                />
               </div>
               <div className="bx-media-body">
                 <div className="bx-cell-flex">

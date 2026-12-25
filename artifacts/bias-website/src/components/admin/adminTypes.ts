@@ -212,7 +212,10 @@ export const STATIC_MEDIA_ASSETS: Array<{
   group: 'brand' | 'tech' | 'marketing';
   note: string;
 }> = [
-  { path: '/logo-b.webp', label: 'Bias Mark', group: 'brand', note: 'Primary Logo' },
+  { path: '/brand/wbias-lockup.webp', label: 'WBIAS Official Lockup', group: 'brand', note: 'Full Logo (WebP)' },
+  { path: '/brand/wbias-mark.webp', label: 'WB Monogram Mark', group: 'brand', note: 'Header & App Mark' },
+  { path: '/brand/wbias-lockup.png', label: 'WBIAS Lockup Master', group: 'brand', note: '1024px Lossless PNG' },
+  { path: '/brand/wbias-mark.png', label: 'WB Monogram Master', group: 'brand', note: '512px Lossless PNG' },
   { path: '/og-image.jpg', label: 'OpenGraph Cover', group: 'brand', note: 'Social Share' },
   { path: '/hero-platform.webp', label: 'Hero 3D Platform', group: 'tech', note: 'Home Hero' },
   { path: '/dashboard.webp', label: 'Analytics Preview', group: 'tech', note: 'Home Showcase' },

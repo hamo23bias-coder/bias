@@ -210,10 +210,11 @@ export function MarketingLayout({
             >
               <span className="bmx-logo-frame">
                 <img
-                  src={`${import.meta.env.BASE_URL}logo-b.webp`}
+                  src={`${import.meta.env.BASE_URL}brand/wbias-mark-marketing.webp`}
                   alt=""
-                  width={26}
-                  height={26}
+                  width={30}
+                  height={30}
+                  decoding="async"
                   className="bmx-logo-img"
                 />
               </span>
@@ -406,10 +407,30 @@ export function MarketingLayout({
               transition={{ duration: 0.28, ease: EASE_PREMIUM }}
             >
               <div className="bmx-drawer-head">
-                <span className="bmx-wordmark" dir="ltr">
-                  <strong>Bias</strong>
-                  <span className="bmx-wordmark-tag">MARKETING</span>
-                </span>
+                <a
+                  href={`${import.meta.env.BASE_URL}marketing`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openRoute('/marketing');
+                  }}
+                  className="bmx-brand"
+                  aria-label="Bias Marketing Home"
+                >
+                  <span className="bmx-logo-frame">
+                    <img
+                      src={`${import.meta.env.BASE_URL}brand/wbias-mark-marketing.webp`}
+                      alt=""
+                      width={30}
+                      height={30}
+                      decoding="async"
+                      className="bmx-logo-img"
+                    />
+                  </span>
+                  <span className="bmx-wordmark" dir="ltr">
+                    <strong>Bias</strong>
+                    <span className="bmx-wordmark-tag">MARKETING</span>
+                  </span>
+                </a>
                 <button
                   type="button"
                   className="bmx-drawer-close"
@@ -553,10 +574,12 @@ export function MarketingLayout({
               >
                 <span className="bmx-logo-frame">
                   <img
-                    src={`${import.meta.env.BASE_URL}logo-b.webp`}
+                    src={`${import.meta.env.BASE_URL}brand/wbias-mark-marketing.webp`}
                     alt=""
-                    width={26}
-                    height={26}
+                    width={30}
+                    height={30}
+                    loading="lazy"
+                    decoding="async"
                     className="bmx-logo-img"
                   />
                 </span>

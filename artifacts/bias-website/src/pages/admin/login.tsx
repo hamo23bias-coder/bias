@@ -68,11 +68,15 @@ export default function AdminLogin() {
 
       <form className="bx-login-card" onSubmit={handleSubmit}>
         <div className="bx-login-brand">
-          <span className="bx-brand-mark">
-            <img src={`${import.meta.env.BASE_URL}logo-b.webp`} alt="" width={24} height={24} />
-          </span>
+          <img
+            src={`${import.meta.env.BASE_URL}brand/wbias-lockup.webp`}
+            alt={isAr ? 'شعار WBIAS الرسمي' : 'WBIAS Official Logo'}
+            width={132}
+            height={113}
+            decoding="async"
+            className="bx-login-lockup"
+          />
           <span className="bx-brand-text" dir="ltr">
-            <strong>WBias</strong>
             <small>HQ</small>
           </span>
         </div>

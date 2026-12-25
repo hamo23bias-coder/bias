@@ -42,13 +42,15 @@ function PageFallback() {
     <div
       role="status"
       aria-label="Loading"
-      style={{
-        minHeight: '60vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
+      className="wbias-page-fallback"
     >
+      <img
+        src={`${import.meta.env.BASE_URL}brand/wbias-mark.webp`}
+        alt="WBias"
+        width={48}
+        height={48}
+        className="wbias-page-fallback-logo"
+      />
       <div className="adm-loading-spinner" />
     </div>
   );

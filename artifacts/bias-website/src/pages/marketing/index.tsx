@@ -384,12 +384,22 @@ export default function MarketingHub() {
                       backgroundColor: '#242424',
                     }}
                   >
-                    <div>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#FF6B35' }}>
-                        BIAS / MARKETING
-                      </div>
-                      <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#F5F5F5' }}>
-                        {isAr ? 'قسم التسويق الرقمي المدعوم بهندسة Bias.tech' : 'Marketing Division Backed by Bias.tech Engineering'}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.68rem' }}>
+                      <img
+                        src={`${import.meta.env.BASE_URL}brand/wbias-mark-marketing.webp`}
+                        alt=""
+                        width={30}
+                        height={30}
+                        decoding="async"
+                        style={{ width: 30, height: 30, objectFit: 'contain', display: 'block', flexShrink: 0 }}
+                      />
+                      <div>
+                        <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#FF6B35' }}>
+                          BIAS / MARKETING
+                        </div>
+                        <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#F5F5F5' }}>
+                          {isAr ? 'قسم التسويق الرقمي المدعوم بهندسة Bias.tech' : 'Marketing Division Backed by Bias.tech Engineering'}
+                        </div>
                       </div>
                     </div>
                     <motion.button

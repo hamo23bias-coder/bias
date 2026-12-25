@@ -6,7 +6,7 @@ const SMTP_PORT = parseInt(process.env.SMTP_PORT?.trim() || "465", 10);
 const SMTP_USER = process.env.SMTP_USER?.trim();
 const SMTP_PASS = process.env.SMTP_PASS;
 const EMAIL_FROM_RAW = process.env.EMAIL_FROM?.trim() || "admin@wbias.com";
-const EMAIL_FROM = EMAIL_FROM_RAW.includes("<") ? EMAIL_FROM_RAW : `WBias <${EMAIL_FROM_RAW}>`;
+const EMAIL_FROM = EMAIL_FROM_RAW.includes("<") ? EMAIL_FROM_RAW : `WBIAS <${EMAIL_FROM_RAW}>`;
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL?.trim() || "contact@wbias.com";
 const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL?.trim() || "support@wbias.com";
 const DEFAULT_ADMIN_LEADS_URL = "https://wbias.com/admin/leads";
@@ -75,7 +75,7 @@ export async function sendProjectRequestConfirmation(to: string, name: string, p
   const safeName = escapeHtml(name);
   const safeProjectType = escapeHtml(projectType);
   const safeSupport = escapeHtml(SUPPORT_EMAIL);
-  const subject = "تم استلام طلبك | WBias";
+  const subject = "تم استلام طلبك | WBIAS";
   try {
     await transport.sendMail({
       from: EMAIL_FROM,
@@ -87,7 +87,7 @@ export async function sendProjectRequestConfirmation(to: string, name: string, p
         `تم استلام طلبك بخصوص "${projectType}" بنجاح.`,
         "سيتواصل معك فريقنا خلال 24 إلى 48 ساعة عمل.",
         `للمساعدة الفنية السريعة: ${SUPPORT_EMAIL}`,
-        "فريق WBias - https://wbias.com",
+        "فريق WBIAS - https://wbias.com",
       ].join("\n\n"),
       html: wrapHtmlDocument(
         subject,
@@ -97,7 +97,7 @@ export async function sendProjectRequestConfirmation(to: string, name: string, p
           <p style="line-height:1.8; margin:0 0 14px;">سيتواصل معك فريقنا خلال 24 إلى 48 ساعة عمل.</p>
           <p style="line-height:1.8; margin:0 0 18px;">للمساعدة الفنية السريعة يمكنك مراسلتنا على <a href="mailto:${safeSupport}" style="color:#0284c7;">${safeSupport}</a>.</p>
           <hr style="border:none; border-top:1px solid #e2e8f0; margin:18px 0;" />
-          <p style="color:#64748b; font-size:12px; margin:0;">فريق WBias · <a href="https://wbias.com" style="color:#64748b;">wbias.com</a></p>
+          <p style="color:#64748b; font-size:12px; margin:0;">فريق WBIAS · <a href="https://wbias.com" style="color:#64748b;">wbias.com</a></p>
         `,
       ),
     });
@@ -158,7 +158,7 @@ export async function notifyAdminNewLead(leadId: number, name: string, email: st
              style="display:inline-block; padding:11px 22px; background:#0284c7; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold;">
             عرض الطلب في لوحة التحكم
           </a>
-          <p style="color:#64748b; font-size:12px; margin:18px 0 0;">إشعار تلقائي من نموذج التواصل في موقع WBias (wbias.com).</p>
+          <p style="color:#64748b; font-size:12px; margin:18px 0 0;">إشعار تلقائي من نموذج التواصل في موقع WBIAS (wbias.com).</p>
         `,
       ),
     });
@@ -179,7 +179,7 @@ export async function sendFollowUpEmail(to: string, name: string, leadId: number
   }
   const safeName = escapeHtml(name);
   const safeSupport = escapeHtml(SUPPORT_EMAIL);
-  const subject = "متابعة طلبك | WBias";
+  const subject = "متابعة طلبك | WBIAS";
   try {
     await transport.sendMail({
       from: EMAIL_FROM,
@@ -190,7 +190,7 @@ export async function sendFollowUpEmail(to: string, name: string, leadId: number
         `مرحباً ${name}`,
         `لاحظنا أنك تقدمت بطلب مشروع (#${leadId}) قبل يومين ولم نتمكن من التواصل معك بعد.`,
         `نعتذر عن التأخير، يمكنك التواصل معنا مباشرة على ${SUPPORT_EMAIL} أو عبر الموقع https://wbias.com.`,
-        "فريق WBias",
+        "فريق WBIAS",
       ].join("\n\n"),
       html: wrapHtmlDocument(
         subject,
@@ -199,7 +199,7 @@ export async function sendFollowUpEmail(to: string, name: string, leadId: number
           <p style="line-height:1.8; margin:0 0 10px;">لاحظنا أنك تقدمت بطلب مشروع قبل يومين ولم نتواصل معك بعد.</p>
           <p style="line-height:1.8; margin:0 0 18px;">نعتذر عن التأخير! يمكنك التواصل معنا مباشرة على <a href="mailto:${safeSupport}" style="color:#0284c7;">${safeSupport}</a> أو من خلال الموقع.</p>
           <hr style="border:none; border-top:1px solid #e2e8f0; margin:18px 0;" />
-          <p style="color:#64748b; font-size:12px; margin:0;">فريق WBias · رقم الطلب #${leadId}</p>
+          <p style="color:#64748b; font-size:12px; margin:0;">فريق WBIAS · رقم الطلب #${leadId}</p>
         `,
       ),
     });

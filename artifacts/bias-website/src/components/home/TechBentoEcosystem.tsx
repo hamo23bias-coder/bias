@@ -55,7 +55,7 @@ export function TechBentoEcosystem({
             </span>
             <span className="bh-bento-live-pill">
               <span className="bh-pulse-dot" />
-              <span>Bias AI</span>
+              <span>WBIAS AI</span>
             </span>
           </div>
 
@@ -138,7 +138,7 @@ export function TechBentoEcosystem({
                 className="b-btn-main"
                 style={{ padding: '0.78rem 1.4rem', fontSize: '0.88rem' }}
               >
-                <span>{isAr ? 'استكشف Bias AI Studio' : 'Explore Bias AI Studio'}</span>
+                <span>{isAr ? 'استكشف WBIAS Studio' : 'Explore WBIAS Studio'}</span>
                 <ArrowIcon size={16} />
               </button>
             </MagneticButton>

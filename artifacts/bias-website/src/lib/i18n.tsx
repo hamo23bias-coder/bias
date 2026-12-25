@@ -75,7 +75,7 @@ const translations = {
     case_subtitle: 'نماذج من مشاريعنا التي ساهمت في تحويل أفكار عملائنا إلى نتائج ملموسة وقابلة للقياس.',
     case_view: 'عرض المشروع',
     case_tech: 'التفاصيل التقنية',
-    company_heading: 'شركة بياس — نؤمن أن كل فكرة تستحق أن تُبنى بشكل صحيح.',
+    company_heading: 'WBIAS — نؤمن أن كل فكرة تستحق أن تُبنى بشكل صحيح.',
     company_p1: 'نعمل على بناء المنتجات الرقمية من الفكرة إلى الإطلاق — من تصميم المعمارية وبناء النماذج الأولى، إلى التطوير الكامل والنشر والدعم المستمر.',
     company_p2: 'نؤمن بقوة التقنية: الأفكار الرائعة تستحق برمجة محترفة وتجربة مستخدم تترك أثراً.',
     val_precision: 'الدقة',
@@ -206,7 +206,7 @@ const translations = {
     case_subtitle: 'Samples of our projects that transformed client ideas into measurable, tangible results.',
     case_view: 'View Project',
     case_tech: 'Technical Details',
-    company_heading: 'Bias — We believe every idea deserves to be built right.',
+    company_heading: 'WBIAS — We believe every idea deserves to be built right.',
     company_p1: 'We build digital products from idea to launch — from architecture design and prototyping, to full development, deployment, and ongoing support.',
     company_p2: 'We believe in the power of technology: great ideas deserve professional engineering and user experiences that leave an impact.',
     val_precision: 'Precision',
@@ -293,8 +293,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     document.body.style.fontFamily = lang === 'ar' ? "'Cairo', sans-serif" : "'Inter', sans-serif";
     document.title = lang === 'ar'
-      ? 'بياس — شركة حلول تقنية متكاملة | WBias'
-      : 'WBias — Full-Stack Tech Solutions';
+      ? 'WBIAS — شركة حلول تقنية متكاملة'
+      : 'WBIAS — Full-Stack Tech Solutions';
   }, [lang]);
 
   const t = (key: TranslationKey): string => translations[lang][key] as string;

@@ -43,12 +43,12 @@ const PATH_OPTIONS: PathChoice[] = [
     hint: { ar: 'RAG، مساعدات ذكية، أتمتة', en: 'RAG, smart advisors, automation' },
     route: '/ai-studio',
     secondaryRoute: '/start-project',
-    title: { ar: 'استوديو الذكاء الاصطناعي (Bias AI Studio)', en: 'Bias AI Studio' },
+    title: { ar: 'استوديو الذكاء الاصطناعي (WBIAS Studio)', en: 'WBIAS Studio' },
     summary: {
       ar: 'مناسب لك إذا كنت تريد أتمتة المهام المتكررة، بناء مساعد محادثة مرتبط ببياناتك، أو دمج نماذج لغوية متقدمة في منتجك.',
       en: 'Ideal when you want to automate workflows, connect an intelligent assistant to internal knowledge, or embed LLMs into your product.',
     },
-    ctaLabel: { ar: 'استكشف Bias AI Studio', en: 'Explore AI Studio' },
+    ctaLabel: { ar: 'استكشف WBIAS Studio', en: 'Explore WBIAS Studio' },
     secondaryLabel: { ar: 'ابدأ طلب مشروع AI', en: 'Start AI Project' },
     deliverables: {
       ar: ['وكلاء AI مخصصون ومترابطون', 'أنظمة استرجاع RAG دقيقة', 'معالجة لغة عربية وإنجليزية'],
@@ -100,16 +100,16 @@ const PATH_OPTIONS: PathChoice[] = [
     hint: { ar: 'إعلانات، SEO، محتوى، فيديو', en: 'Ads, SEO, content, video' },
     route: '/marketing',
     secondaryRoute: '/marketing/ai-marketing-automation',
-    title: { ar: 'قسم Bias Marketing المتكامل', en: 'Bias Marketing Division' },
+    title: { ar: 'قسم WBIAS Digital المتكامل', en: 'WBIAS Digital Division' },
     summary: {
       ar: 'لدينا قسم متخصص يضم 12 خدمة تسويقية (استراتيجية، إعلانات ممولة، SEO، فيديو، وبودكاست) مترابطة مع فريقنا التقني.',
       en: 'Our dedicated marketing division delivers 12 specialized services spanning strategy, paid media, SEO, video, podcasts, and AI automation.',
     },
-    ctaLabel: { ar: 'انتقل إلى Bias Marketing', en: 'Go to Bias Marketing' },
+    ctaLabel: { ar: 'انتقل إلى WBIAS Digital', en: 'Go to WBIAS Digital' },
     secondaryLabel: { ar: 'أتمتة التسويق بالـ AI', en: 'AI Marketing Track' },
     deliverables: {
-      ar: ['12 خدمة تسويقية متخصصة', 'موجّه اختيار سريع للخدمة', 'تكامل مباشر مع Bias.tech'],
-      en: ['12 specialized marketing services', 'Interactive service recommender', 'Direct Bias.tech engineering sync'],
+      ar: ['12 خدمة تسويقية متخصصة', 'موجّه اختيار سريع للخدمة', 'تكامل مباشر مع WBIAS Development'],
+      en: ['12 specialized marketing services', 'Interactive service recommender', 'Direct WBIAS Development sync'],
     },
   },
 ];

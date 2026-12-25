@@ -114,8 +114,8 @@ export function ServicesHero({ onSelectCategory, onStartProject }: ServicesHeroP
               <span className="bsv-eyebrow-dot" />
               <span>
                 {isAr
-                  ? 'دليل خدمات Bias.tech — 15 تخصصاً هندسياً'
-                  : 'Bias.tech Capabilities — 15 Engineering Disciplines'}
+                  ? 'دليل خدمات WBIAS Development — 15 تخصصاً هندسياً'
+                  : 'WBIAS Development Capabilities — 15 Engineering Disciplines'}
               </span>
             </div>
 

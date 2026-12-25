@@ -356,7 +356,7 @@ export default function Services() {
             <div className="bhs-mkt-copy">
               <div className="bhs-mkt-kicker">
                 <span className="bm-pulse-dot" />
-                <span>BIAS / MARKETING</span>
+                <span>WBIAS / DIGITAL</span>
               </div>
               <h2 className="bhs-mkt-title">
                 {isAr
@@ -365,8 +365,8 @@ export default function Services() {
               </h2>
               <p className="bhs-mkt-desc">
                 {isAr
-                  ? 'تصفح 12 خدمة تسويقية متخصصة ضمن قسم Bias Marketing — مبنية لتتكامل مع مشاريع الويب والذكاء الاصطناعي.'
-                  : 'Explore 12 dedicated digital marketing services inside Bias Marketing — engineered to pair with web builds and AI automation.'}
+                  ? 'تصفح 12 خدمة تسويقية متخصصة ضمن قسم WBIAS Digital — مبنية لتتكامل مع مشاريع الويب والذكاء الاصطناعي.'
+                  : 'Explore 12 dedicated digital marketing services inside WBIAS Digital — engineered to pair with web builds and AI automation.'}
               </p>
             </div>
 
@@ -390,7 +390,7 @@ export default function Services() {
                     window.scrollTo({ top: 0 });
                   }}
                 >
-                  <span>{isAr ? 'دخول قسم Bias Marketing' : 'Explore Bias Marketing'}</span>
+                  <span>{isAr ? 'دخول قسم WBIAS Digital' : 'Explore WBIAS Digital'}</span>
                   <ArrowIcon size={16} />
                 </motion.button>
               </div>

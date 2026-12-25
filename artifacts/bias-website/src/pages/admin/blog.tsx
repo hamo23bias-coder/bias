@@ -35,7 +35,7 @@ const EMPTY: FormState = {
   excerpt: '',
   content: '',
   coverImageUrl: '',
-  author: 'Bias Tech',
+  author: 'WBIAS',
   tags: '',
   published: false,
 };

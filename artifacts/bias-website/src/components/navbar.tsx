@@ -98,7 +98,7 @@ export function Navbar() {
             href="/"
             className="bhd-brand"
             onClick={(e) => handleLinkClick(e, '/')}
-            aria-label={isAr ? 'العودة إلى الرئيسية — WBias' : 'WBias Home'}
+            aria-label={isAr ? 'العودة إلى الرئيسية — WBIAS' : 'WBIAS Home'}
           >
             <span className="bhd-logo-mark">
               <img
@@ -111,7 +111,7 @@ export function Navbar() {
               />
             </span>
             <span className="bhd-wordmark" dir="ltr">
-              <strong>WBias</strong>
+              <strong>WBIAS</strong>
             </span>
           </a>
 
@@ -244,7 +244,7 @@ export function Navbar() {
                     />
                   </span>
                   <span className="bhd-wordmark" dir="ltr">
-                    <strong>WBias</strong>
+                    <strong>WBIAS</strong>
                   </span>
                 </a>
 
@@ -284,8 +284,8 @@ export function Navbar() {
                       <span>
                         {item.isMarketing
                           ? isAr
-                            ? 'قسم التسويق (Bias Marketing)'
-                            : 'Bias Marketing Division'
+                            ? 'قسم التسويق (WBIAS Digital)'
+                            : 'WBIAS Digital Division'
                           : item.label}
                       </span>
                     </span>
@@ -314,15 +314,15 @@ export function Navbar() {
                       new CustomEvent('bias:open-assistant', {
                         detail: {
                           prompt: isAr
-                            ? 'مرحباً، أريد استشارة سريعة حول خدمات Bias.tech.'
-                            : 'Hi, I would like quick guidance on Bias.tech services.',
+                            ? 'مرحباً، أريد استشارة سريعة حول خدمات WBIAS.'
+                            : 'Hi, I would like quick guidance on WBIAS services.',
                         },
                       }),
                     );
                   }}
                 >
                   <Sparkles size={15} />
-                  <span>{isAr ? 'مستشار Bias الذكي' : 'Bias AI Advisor'}</span>
+                  <span>{isAr ? 'مستشار WBIAS AI الذكي' : 'WBIAS AI Advisor'}</span>
                 </button>
               </div>
 

@@ -86,7 +86,7 @@ export function AiArchitectureWorkbench() {
           </div>
           <div className="bai-wb-status" dir="ltr">
             <span className="bai-pulse-dot" />
-            <span>BIAS_AI :: {current.code}</span>
+            <span>WBIAS_AI :: {current.code}</span>
           </div>
           <div className="bai-wb-maturity-pill" dir="ltr">
             {Math.round(current.pct * 100)}%

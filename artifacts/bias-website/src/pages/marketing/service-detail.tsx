@@ -46,21 +46,21 @@ export default function MarketingServiceDetail() {
   if (!service) {
     return (
       <MarketingLayout
-        seoTitle={isAr ? 'الخدمة غير موجودة — بياس ماركتنج' : 'Service Not Found — Bias Marketing'}
+        seoTitle={isAr ? 'الخدمة غير موجودة — WBIAS Digital' : 'Service Not Found — WBIAS Digital'}
       >
         <section className="bm-section-dark bm-ambient-stage" style={{ minHeight: '70vh', display: 'flex', alignItems: 'center' }}>
           <div className="bm-orb bm-orb--primary" aria-hidden="true" />
           <div className="bm-container" style={{ textAlign: 'center', maxWidth: 560 }}>
             <div style={{ color: '#FF6B35', fontWeight: 800, fontSize: '0.88rem', marginBottom: '0.75rem' }}>
-              BIAS MARKETING
+              WBIAS DIGITAL
             </div>
             <h1 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '1rem' }}>
               {isAr ? 'لم يتم العثور على هذه الخدمة' : 'Marketing Service Not Found'}
             </h1>
             <p style={{ color: '#B5B5B5', marginBottom: '1.75rem' }}>
               {isAr
-                ? 'يمكنك العودة إلى صفحة Bias Marketing الرئيسية لاستعراض جميع الخدمات الـ 12.'
-                : 'Return to the Bias Marketing hub to explore all 12 digital marketing services.'}
+                ? 'يمكنك العودة إلى صفحة WBIAS Digital الرئيسية لاستعراض جميع الخدمات الـ 12.'
+                : 'Return to the WBIAS Digital hub to explore all 12 digital marketing services.'}
             </p>
             <button
               type="button"
@@ -68,7 +68,7 @@ export default function MarketingServiceDetail() {
               className="bm-btn-primary"
             >
               <BackArrow size={17} />
-              <span>{isAr ? 'العودة إلى Bias Marketing' : 'Back to Bias Marketing'}</span>
+              <span>{isAr ? 'العودة إلى WBIAS Digital' : 'Back to WBIAS Digital'}</span>
             </button>
           </div>
         </section>
@@ -95,7 +95,7 @@ export default function MarketingServiceDetail() {
 
   return (
     <MarketingLayout
-      seoTitle={`${service.title[lang]} — ${isAr ? 'بياس ماركتنج' : 'Bias Marketing'}`}
+      seoTitle={`${service.title[lang]} — WBIAS Digital`}
       seoDescription={service.shortDesc[lang]}
       onBookClick={jumpToForm}
     >
@@ -109,9 +109,9 @@ export default function MarketingServiceDetail() {
         <div className="bm-container" style={{ position: 'relative', zIndex: 2 }}>
           {/* Breadcrumb */}
           <nav aria-label={isAr ? 'مسار الصفحة' : 'Breadcrumb'} className="bmd-breadcrumb">
-            <button type="button" onClick={() => navigate('/')}>Bias.tech</button>
+            <button type="button" onClick={() => navigate('/')}>WBIAS</button>
             <span aria-hidden="true">/</span>
-            <button type="button" onClick={() => navigate('/marketing')}>Bias Marketing</button>
+            <button type="button" onClick={() => navigate('/marketing')}>WBIAS Digital</button>
             <span aria-hidden="true">/</span>
             <span className="is-current">{service.title[lang]}</span>
           </nav>
@@ -164,8 +164,8 @@ export default function MarketingServiceDetail() {
                   whileTap={{ scale: 0.97 }}
                   href={`${MARKETING_CONTACT.whatsappUrl}?text=${encodeURIComponent(
                     isAr
-                      ? `مرحباً فريق Bias Marketing، أرغب في الاستفسار عن خدمة: ${service.title.ar}`
-                      : `Hello Bias Marketing team, I would like to inquire about: ${service.title.en}`,
+                      ? `مرحباً فريق WBIAS Digital، أرغب في الاستفسار عن خدمة: ${service.title.ar}`
+                      : `Hello WBIAS Digital team, I would like to inquire about: ${service.title.en}`,
                   )}`}
                   target="_blank"
                   rel="noreferrer"
@@ -200,7 +200,7 @@ export default function MarketingServiceDetail() {
                         decoding="async"
                         className="bmd-media-brand-mark"
                       />
-                      <span>BIAS MARKETING</span>
+                      <span>WBIAS DIGITAL</span>
                     </span>
                     <span>{pillar ? pillar.label[lang] : ''}</span>
                   </div>
@@ -416,7 +416,7 @@ export default function MarketingServiceDetail() {
           </div>
 
           <h2 className="bmd-related-heading">
-            {isAr ? 'خدمات مكملة داخل Bias Marketing' : 'Complementary Services Within Bias Marketing'}
+            {isAr ? 'خدمات مكملة داخل WBIAS Digital' : 'Complementary Services Within WBIAS Digital'}
           </h2>
           <div className="bmd-related-grid">
             {relatedServices.map((rel) => (

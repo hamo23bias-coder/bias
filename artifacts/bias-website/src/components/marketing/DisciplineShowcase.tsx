@@ -176,7 +176,7 @@ function SocialStudioDemo({ isAr, prefersReduced }: { isAr: boolean; prefersRedu
         <div className={`bmd-social-frame is-${format}`} dir="ltr">
           <div className="bmd-social-frame-top">
             <span className="bmd-mini-avatar">B</span>
-            <span>@bias.marketing</span>
+            <span>@wbias.digital</span>
             <span className="bmd-format-badge">{format.toUpperCase()}</span>
           </div>
           <motion.div
@@ -546,7 +546,7 @@ function AiMarketingPipelineDemo({ isAr, prefersReduced }: { isAr: boolean; pref
   return (
     <div className="bmd-card is-ai-bridge">
       <div className="bmd-head">
-        <span className="bmd-tag is-ai"><Bot size={14} /><span>{isAr ? 'تكامل Bias Marketing × Bias.tech AI' : 'Bias Marketing × Bias.tech AI Flow'}</span></span>
+        <span className="bmd-tag is-ai"><Bot size={14} /><span>{isAr ? 'تكامل WBIAS Digital × WBIAS AI' : 'WBIAS Digital × WBIAS AI Flow'}</span></span>
       </div>
       <div className="bmd-ai-track" dir="ltr">
         {nodes.map((n, idx) => (

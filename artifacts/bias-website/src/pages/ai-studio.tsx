@@ -48,11 +48,11 @@ export default function AiStudio() {
               <span>{isAr ? 'قدراتنا في الذكاء الاصطناعي' : 'AI Engineering Workbench'}</span>
             </div>
             <h2 className="bai-section-title bai-title-grad">
-              {isAr ? 'ما نبنيه لكم داخل Bias AI Studio' : 'What We Engineer Inside Bias AI Studio'}
+              {isAr ? 'ما نبنيه لكم داخل WBIAS Studio' : 'What We Engineer Inside WBIAS Studio'}
             </h2>
             <p className="bai-section-sub">
               {isAr
-                ? 'استعرض معمارية كل قدرة، مسار المعالجة الهندسي، والتقنيات المستخدمة ثم ناقشها مباشرةً مع مستشار Bias الذكي.'
+                ? 'استعرض معمارية كل قدرة، مسار المعالجة الهندسي، والتقنيات المستخدمة ثم ناقشها مباشرةً مع مستشار WBIAS AI الذكي.'
                 : 'Explore each AI system architecture, live signal pipeline, and stack—then launch the live advisor to scope your build.'}
             </p>
           </div>

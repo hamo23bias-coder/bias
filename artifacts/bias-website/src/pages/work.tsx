@@ -380,8 +380,8 @@ export default function Work() {
                 <span className="bm-pulse-dot" />
                 <span>
                   {isAr
-                    ? 'استكشف قسم التسويق (Bias Marketing)'
-                    : 'Explore Bias Marketing'}
+                    ? 'استكشف قسم التسويق (WBIAS Digital)'
+                    : 'Explore WBIAS Digital'}
                 </span>
                 <ArrowIcon size={15} />
               </motion.button>

@@ -83,8 +83,8 @@ export function AiStudioHero({ onExploreWorkbench, onStartProject }: AiStudioHer
               <span className="bai-pulse-dot" />
               <span>
                 {isAr
-                  ? 'BIAS AI STUDIO — مختبر هندسة الذكاء الاصطناعي'
-                  : 'BIAS AI STUDIO — Neural Engineering Lab'}
+                  ? 'WBIAS Studio — مختبر WBIAS Labs لهندسة الذكاء الاصطناعي'
+                  : 'WBIAS Studio — WBIAS Labs Neural Engineering'}
               </span>
             </div>
 
@@ -124,7 +124,7 @@ export function AiStudioHero({ onExploreWorkbench, onStartProject }: AiStudioHer
                   }
                 >
                   <Sparkles size={16} strokeWidth={2.2} />
-                  <span>{isAr ? 'جرّب مستشار Bias الذكي' : 'Launch Live AI Advisor'}</span>
+                  <span>{isAr ? 'جرّب مستشار WBIAS AI الذكي' : 'Launch Live AI Advisor'}</span>
                 </button>
               </MagneticButton>
 
@@ -205,7 +205,7 @@ export function AiStudioHero({ onExploreWorkbench, onStartProject }: AiStudioHer
               {/* Glowing Central Neural Core */}
               <div className="bai-core-badge">
                 <Cpu size={24} strokeWidth={1.7} />
-                <strong dir="ltr">BIAS AI</strong>
+                <strong dir="ltr">WBIAS AI</strong>
                 <span>{isAr ? 'جاهز للإنتاج' : 'PRODUCTION'}</span>
               </div>
 

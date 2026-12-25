@@ -13,12 +13,12 @@ const PUBLIC_ROUTES: Array<{
   division: 'core' | 'tech' | 'marketing' | 'ai';
   note: { ar: string; en: string };
 }> = [
-  { path: '/', label: { ar: 'الصفحة الرئيسية', en: 'Home Page' }, division: 'core', note: { ar: 'واجهة Bias.tech المعتمدة', en: 'Approved Bias.tech Home' } },
+  { path: '/', label: { ar: 'الصفحة الرئيسية', en: 'Home Page' }, division: 'core', note: { ar: 'واجهة WBIAS المعتمدة', en: 'Approved WBIAS Home' } },
   { path: '/services', label: { ar: 'خدماتنا التقنية', en: 'Services Catalog' }, division: 'tech', note: { ar: '15 خدمة تقنية تفاعلية', en: '15 interactive tech services' } },
   { path: '/ai-studio', label: { ar: 'استوديو الذكاء الاصطناعي', en: 'AI Studio' }, division: 'ai', note: { ar: 'مختبر AI وتجربة النماذج', en: 'Neural lab & AI workbench' } },
   { path: '/work', label: { ar: 'أعمالنا / المشاريع', en: 'Our Work / Portfolio' }, division: 'tech', note: { ar: 'معرض الأعمال الرقمي', en: 'Interactive project exhibition' } },
   { path: '/start-project', label: { ar: 'اطلب استشارة', en: 'Request a Consultation' }, division: 'tech', note: { ar: 'نموذج الاستشارة المرتبط بـ API', en: 'Guided form wired to POST /api/project-requests' } },
-  { path: '/marketing', label: { ar: 'مركز Bias Marketing', en: 'Bias Marketing Hub' }, division: 'marketing', note: { ar: 'الصفحة الرئيسية للتسويق الرقمي', en: 'Digital Marketing division hub' } },
+  { path: '/marketing', label: { ar: 'مركز WBIAS Digital', en: 'WBIAS Digital Hub' }, division: 'marketing', note: { ar: 'الصفحة الرئيسية للتسويق الرقمي', en: 'Digital Marketing division hub' } },
 ];
 
 export default function AdminPages() {
@@ -106,7 +106,7 @@ export default function AdminPages() {
         <div className="bx-panel bx-panel-flush">
           <div className="bx-panel-head bx-panel-pad">
             <div className="bx-panel-title">
-              <h2>{isAr ? 'خدمات Bias.tech التقنية (15 خدمة)' : 'Bias.tech Technical Services (15)'}</h2>
+              <h2>{isAr ? 'خدمات WBIAS Development التقنية (15 خدمة)' : 'WBIAS Development Technical Services (15)'}</h2>
             </div>
             <a href="/services" target="_blank" rel="noreferrer" className="bx-link-sm">
               {isAr ? 'فتح الكتالوج' : 'Open catalog'} <ExternalLink size={12} />

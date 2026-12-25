@@ -137,13 +137,13 @@ export default function MarketingHub() {
       onBookClick={() => jumpToFormWithService(selectedServiceSlug)}
       seoTitle={
         isAr
-          ? 'بياس ماركتنج — خدمات التسويق الرقمي المتكاملة من WBias'
-          : 'Bias Marketing — Digital Marketing & AI Growth Division of WBias'
+          ? 'WBIAS Digital — خدمات التسويق الرقمي المتكاملة من WBIAS'
+          : 'WBIAS Digital — Digital Marketing & AI Growth Division of WBIAS'
       }
       seoDescription={
         isAr
-          ? '12 خدمة تسويق رقمي متكاملة من WBias: استراتيجية التسويق، السوشيال ميديا، الإعلانات الممولة، SEO، المحتوى، الهوية، الفيديو، البودكاست، المؤثرين، التحليلات، وأتمتة AI.'
-          : 'Explore 12 specialized digital marketing services by Bias Marketing: Strategy, Social Media, Paid Ads, SEO, Content, Branding, Video, Podcasts, UGC, Campaigns, Analytics & AI Automation.'
+          ? '12 خدمة تسويق رقمي متكاملة من WBIAS: استراتيجية التسويق، السوشيال ميديا، الإعلانات الممولة، SEO، المحتوى، الهوية، الفيديو، البودكاست، المؤثرين، التحليلات، وأتمتة AI.'
+          : 'Explore 12 specialized digital marketing services by WBIAS Digital: Strategy, Social Media, Paid Ads, SEO, Content, Branding, Video, Podcasts, UGC, Campaigns, Analytics & AI Automation.'
       }
     >
       {/* ═══ 1. HERO SECTION (#171717 Charcoal + Ambient Glows + Grain) ═══ */}
@@ -364,7 +364,7 @@ export default function MarketingHub() {
                 >
                   <img
                     src={`${import.meta.env.BASE_URL}marketing/hero-studio.webp`}
-                    alt={isAr ? 'استوديو العمل الإبداعي والتسويقي في Bias Marketing' : 'Bias Marketing creative strategy workspace'}
+                    alt={isAr ? 'استوديو العمل الإبداعي والتسويقي في WBIAS Digital' : 'WBIAS Digital creative strategy workspace'}
                     width={1376}
                     height={768}
                     loading="eager"
@@ -395,10 +395,10 @@ export default function MarketingHub() {
                       />
                       <div>
                         <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#FF6B35' }}>
-                          BIAS / MARKETING
+                          WBIAS / DIGITAL
                         </div>
                         <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#F5F5F5' }}>
-                          {isAr ? 'قسم التسويق الرقمي المدعوم بهندسة Bias.tech' : 'Marketing Division Backed by Bias.tech Engineering'}
+                          {isAr ? 'قسم التسويق الرقمي المدعوم بهندسة WBIAS Development' : 'Marketing Division Backed by WBIAS Development'}
                         </div>
                       </div>
                     </div>
@@ -419,7 +419,7 @@ export default function MarketingHub() {
                         fontFamily: 'inherit',
                       }}
                     >
-                      {isAr ? 'Bias.tech الرئيسية' : 'Bias.tech Main'}
+                      {isAr ? 'WBIAS الرئيسية' : 'WBIAS Main'}
                     </motion.button>
                   </div>
                 </div>
@@ -764,7 +764,7 @@ export default function MarketingHub() {
             style={{ maxWidth: 720, marginBottom: '2.5rem' }}
           >
             <span className="bm-eyebrow-tag bm-eyebrow-tag--dark">
-              {isAr ? 'الميزة التنافسية في Bias Marketing' : 'Why Bias Marketing'}
+              {isAr ? 'الميزة التنافسية في WBIAS Digital' : 'Why WBIAS Digital'}
             </span>
             <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '0.75rem' }}>
               {isAr
@@ -830,7 +830,7 @@ export default function MarketingHub() {
               </h2>
               <p style={{ fontSize: '0.98rem', color: '#D4D4D4', lineHeight: 1.85, marginBottom: '1.75rem' }}>
                 {isAr
-                  ? 'أخبرنا عن نشاطك والخدمة الأقرب لاحتياجك، وسيعود إليك فريق Bias Marketing خلال 24–48 ساعة عمل بتوصيات مخصصة دون أي التزام.'
+                  ? 'أخبرنا عن نشاطك والخدمة الأقرب لاحتياجك، وسيعود إليك فريق WBIAS Digital خلال 24–48 ساعة عمل بتوصيات مخصصة دون أي التزام.'
                   : 'Share your business goal and preferred track. Our team responds within 24–48 business hours with structured next steps—no obligation.'}
               </p>
 

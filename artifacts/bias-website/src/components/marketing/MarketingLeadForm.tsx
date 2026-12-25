@@ -142,8 +142,8 @@ export function MarketingLeadForm({
   if (submitted) {
     const whatsappHref = `${MARKETING_CONTACT.whatsappUrl}?text=${encodeURIComponent(
       isAr
-        ? `مرحباً فريق Bias Marketing، أرسلت للتو طلب استشارة بخصوص (${submittedServiceName}) باسم ${name}.`
-        : `Hello Bias Marketing team, I just submitted a consultation request for (${submittedServiceName}) under ${name}.`,
+        ? `مرحباً فريق WBIAS Digital، أرسلت للتو طلب استشارة بخصوص (${submittedServiceName}) باسم ${name}.`
+        : `Hello WBIAS Digital team, I just submitted a consultation request for (${submittedServiceName}) under ${name}.`,
     )}`;
 
     return (
@@ -168,10 +168,10 @@ export function MarketingLeadForm({
         </h3>
         <p style={{ fontSize: '0.92rem', color: '#4D4D4D', maxWidth: 420, margin: '0 auto 1.5rem' }}>
           {isAr
-            ? `شكراً ${name}. سيتواصل معك فريق Bias Marketing بخصوص (${submittedServiceName}) خلال 24–48 ساعة عمل عبر ${
+            ? `شكراً ${name}. سيتواصل معك فريق WBIAS Digital بخصوص (${submittedServiceName}) خلال 24–48 ساعة عمل عبر ${
                 contactMethod === 'whatsapp' ? 'الواتساب' : 'الاتصال الهاتفي'
               }.`
-            : `Thank you, ${name}. Our Bias Marketing strategists will reach out regarding (${submittedServiceName}) within 24–48 business hours via ${
+            : `Thank you, ${name}. Our WBIAS Digital strategists will reach out regarding (${submittedServiceName}) within 24–48 business hours via ${
                 contactMethod === 'whatsapp' ? 'WhatsApp' : 'phone call'
               }.`}
         </p>

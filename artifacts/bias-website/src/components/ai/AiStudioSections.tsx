@@ -39,7 +39,7 @@ export function AiLiveLaunchpad() {
           <div className="bai-head-copy">
             <div className="bai-eyebrow">
               <Sparkles size={13} />
-              <span>{isAr ? 'تجربة فورية مع مستشار Bias الذكي' : 'Live Bias AI Advisor'}</span>
+              <span>{isAr ? 'تجربة فورية مع مستشار WBIAS AI الذكي' : 'Live WBIAS AI Advisor'}</span>
             </div>
             <h2 className="bai-section-title bai-title-grad">
               {isAr
@@ -48,8 +48,8 @@ export function AiLiveLaunchpad() {
             </h2>
             <p className="bai-section-sub">
               {isAr
-                ? 'اختر أي سيناريو ليُفتح مستشار Bias الذكي مباشرةً بالسؤال جاهزاً ومساعدتك على تخطيط الحل الأنسب.'
-                : 'Pick a starter scenario to open the live Bias AI Advisor with your question pre-loaded.'}
+                ? 'اختر أي سيناريو ليُفتح مستشار WBIAS AI الذكي مباشرةً بالسؤال جاهزاً ومساعدتك على تخطيط الحل الأنسب.'
+                : 'Pick a starter scenario to open the live WBIAS AI Advisor with your question pre-loaded.'}
             </p>
           </div>
         </div>
@@ -270,7 +270,7 @@ export function AiFinaleCTA({ onNavigate }: { onNavigate: (path: string) => void
         >
           <div className="bai-eyebrow bai-eyebrow--center">
             <span className="bai-pulse-dot" />
-            <span>{isAr ? 'ابدأ مع Bias AI Studio' : 'Build with Bias AI Studio'}</span>
+            <span>{isAr ? 'ابدأ مع WBIAS Studio' : 'Build with WBIAS Studio'}</span>
           </div>
           <h2 className="bai-cta-title">
             {isAr ? 'ابدأ مشروع AI اليوم' : 'Start Your AI Project Today'}
@@ -295,7 +295,7 @@ export function AiFinaleCTA({ onNavigate }: { onNavigate: (path: string) => void
                 }
               >
                 <Sparkles size={16} />
-                <span>{isAr ? 'جرّب مستشار Bias الذكي الآن' : 'Try Live Bias AI Advisor'}</span>
+                <span>{isAr ? 'جرّب مستشار WBIAS AI الذكي الآن' : 'Try Live WBIAS AI Advisor'}</span>
               </button>
             </MagneticButton>
             <motion.button

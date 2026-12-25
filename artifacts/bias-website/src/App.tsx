@@ -46,7 +46,7 @@ function PageFallback() {
     >
       <img
         src={`${import.meta.env.BASE_URL}brand/wbias-mark.webp`}
-        alt="WBias"
+        alt="WBIAS"
         width={48}
         height={48}
         className="wbias-page-fallback-logo"

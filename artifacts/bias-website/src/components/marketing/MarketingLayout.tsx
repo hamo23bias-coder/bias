@@ -99,11 +99,11 @@ export function MarketingLayout({
 
   useEffect(() => {
     const defaultTitle = isAr
-      ? 'بياس ماركتنج — قسم التسويق الرقمي من WBias'
-      : 'Bias Marketing — Digital Marketing Division of WBias';
+      ? 'WBIAS Digital — قسم التسويق الرقمي من WBIAS'
+      : 'WBIAS Digital — Digital Marketing Division of WBIAS';
     const defaultDesc = isAr
-      ? 'قسم التسويق الرقمي المتكامل داخل WBias: الاستراتيجية، السوشيال ميديا، الإعلانات الممولة، SEO، الإنتاج الإعلامي، وأتمتة التسويق بالذكاء الاصطناعي.'
-      : 'Full-service digital marketing division of WBias covering strategy, social media, paid media, SEO, video & podcasts, analytics, and AI marketing automation.';
+      ? 'قسم التسويق الرقمي المتكامل داخل WBIAS: الاستراتيجية، السوشيال ميديا، الإعلانات الممولة، SEO، الإنتاج الإعلامي، وأتمتة التسويق بالذكاء الاصطناعي.'
+      : 'Full-service digital marketing division of WBIAS covering strategy, social media, paid media, SEO, video & podcasts, analytics, and AI marketing automation.';
 
     const finalTitle = seoTitle || defaultTitle;
     const finalDesc = seoDescription || defaultDesc;
@@ -123,10 +123,10 @@ export function MarketingLayout({
 
     return () => {
       const parentTitle = isAr
-        ? 'بياس — شركة حلول تقنية متكاملة | WBias'
-        : 'WBias — Full-Stack Tech Solutions';
+        ? 'WBIAS — شركة حلول تقنية متكاملة'
+        : 'WBIAS — Full-Stack Tech Solutions';
       const parentDesc =
-        'WBias — AI Systems, Data Analytics, Web & Mobile Software Engineering.';
+        'WBIAS — AI Systems, Data Analytics, Web & Mobile Software Engineering.';
       document.title = parentTitle;
       updateMeta('meta[name="description"]', parentDesc);
       updateMeta('meta[property="og:title"]', parentTitle);
@@ -206,7 +206,7 @@ export function MarketingLayout({
                 openRoute('/marketing');
               }}
               className="bmx-brand"
-              aria-label="Bias Marketing Home"
+              aria-label="WBIAS Digital Home"
             >
               <span className="bmx-logo-frame">
                 <img
@@ -219,8 +219,8 @@ export function MarketingLayout({
                 />
               </span>
               <span className="bmx-wordmark" dir="ltr">
-                <strong>Bias</strong>
-                <span className="bmx-wordmark-tag">MARKETING</span>
+                <strong>WBIAS</strong>
+                <span className="bmx-wordmark-tag">DIGITAL</span>
               </span>
             </a>
 
@@ -228,17 +228,17 @@ export function MarketingLayout({
               type="button"
               onClick={() => openRoute('/')}
               className="bmx-parent-pill"
-              title={isAr ? 'العودة إلى منصة WBias' : 'Back to WBias main platform'}
+              title={isAr ? 'العودة إلى منصة WBIAS' : 'Back to WBIAS main platform'}
             >
               <span className="bmx-parent-dot" aria-hidden="true" />
-              <span dir="ltr">WBias</span>
+              <span dir="ltr">WBIAS</span>
             </button>
           </div>
 
           {/* Center Desktop Navigation with Mega Dropdown */}
           <nav
             className="bmx-nav"
-            aria-label={isAr ? 'تنقل بياس ماركتنج' : 'Bias Marketing navigation'}
+            aria-label={isAr ? 'تنقل WBIAS Digital' : 'WBIAS Digital navigation'}
           >
             {/* Interactive Services Mega Menu Trigger */}
             <div ref={megaRef} className="bmx-mega-wrap">
@@ -387,7 +387,7 @@ export function MarketingLayout({
             className="bmx-drawer-root"
             role="dialog"
             aria-modal="true"
-            aria-label={isAr ? 'قائمة Bias Marketing' : 'Bias Marketing menu'}
+            aria-label={isAr ? 'قائمة WBIAS Digital' : 'WBIAS Digital menu'}
           >
             <motion.div
               className="bmx-drawer-backdrop"
@@ -414,7 +414,7 @@ export function MarketingLayout({
                     openRoute('/marketing');
                   }}
                   className="bmx-brand"
-                  aria-label="Bias Marketing Home"
+                  aria-label="WBIAS Digital Home"
                 >
                   <span className="bmx-logo-frame">
                     <img
@@ -427,8 +427,8 @@ export function MarketingLayout({
                     />
                   </span>
                   <span className="bmx-wordmark" dir="ltr">
-                    <strong>Bias</strong>
-                    <span className="bmx-wordmark-tag">MARKETING</span>
+                    <strong>WBIAS</strong>
+                    <span className="bmx-wordmark-tag">DIGITAL</span>
                   </span>
                 </a>
                 <button
@@ -443,7 +443,7 @@ export function MarketingLayout({
 
               <div className="bmx-drawer-links">
                 <button type="button" onClick={() => openRoute('/marketing')} className="bmx-drawer-link">
-                  <span>{isAr ? 'الرئيسية — Bias Marketing' : 'Bias Marketing Home'}</span>
+                  <span>{isAr ? 'الرئيسية — WBIAS Digital' : 'WBIAS Digital Home'}</span>
                   <ArrowIcon size={15} />
                 </button>
                 <button type="button" onClick={() => scrollToSection('services-catalog')} className="bmx-drawer-link">
@@ -465,7 +465,7 @@ export function MarketingLayout({
                 <button type="button" onClick={() => openRoute('/')} className="bmx-drawer-link is-parent">
                   <span className="bmx-drawer-parent-label">
                     <span className="bmx-parent-dot" aria-hidden="true" />
-                    <span>{isAr ? 'العودة إلى Bias.tech' : 'Back to Bias.tech'}</span>
+                    <span>{isAr ? 'العودة إلى WBIAS' : 'Back to WBIAS'}</span>
                   </span>
                   <ArrowUpRight size={15} />
                 </button>
@@ -584,15 +584,15 @@ export function MarketingLayout({
                   />
                 </span>
                 <span className="bmx-wordmark" dir="ltr">
-                  <strong>Bias</strong>
-                  <span className="bmx-wordmark-tag">MARKETING</span>
+                  <strong>WBIAS</strong>
+                  <span className="bmx-wordmark-tag">DIGITAL</span>
                 </span>
               </a>
 
               <p className="bmx-footer-desc">
                 {isAr
-                  ? 'قسم التسويق الرقمي في شركة Bias.tech — يجمع الاستراتيجية، الإبداع الإنتاجي، الحملات الممولة، وأتمتة الذكاء الاصطناعي.'
-                  : 'The digital marketing division of Bias.tech — uniting strategy, creative production, paid growth, and AI workflow automation.'}
+                  ? 'قسم التسويق الرقمي في WBIAS — يجمع الاستراتيجية، الإبداع الإنتاجي، الحملات الممولة، وأتمتة الذكاء الاصطناعي.'
+                  : 'The digital marketing division of WBIAS — uniting strategy, creative production, paid growth, and AI workflow automation.'}
               </p>
 
               <button
@@ -601,7 +601,7 @@ export function MarketingLayout({
                 className="bmx-return-card"
               >
                 <span className="bmx-parent-dot" aria-hidden="true" />
-                <span>{isAr ? 'الانتقال إلى منصة Bias.tech الأم' : 'Visit Bias.tech Main Platform'}</span>
+                <span>{isAr ? 'الانتقال إلى منصة WBIAS الأم' : 'Visit WBIAS Main Platform'}</span>
                 <ArrowUpRight size={14} />
               </button>
             </div>
@@ -683,7 +683,7 @@ export function MarketingLayout({
                   {isAr ? 'الخدمات التقنية' : 'Tech Services'}
                 </button>
                 <button type="button" onClick={() => openRoute('/ai-studio')}>
-                  {isAr ? 'Bias AI Studio' : 'Bias AI Studio'}
+                  {isAr ? 'WBIAS Studio' : 'WBIAS Studio'}
                 </button>
                 <button type="button" onClick={() => openRoute('/work')}>
                   {isAr ? 'معرض الأعمال' : 'Our Work'}
@@ -695,8 +695,8 @@ export function MarketingLayout({
           {/* Bottom Bar */}
           <div className="bmx-footer-bottom">
             <span>
-              &copy; {new Date().getFullYear()} Bias Marketing —{' '}
-              {isAr ? 'قسم التسويق الرقمي من WBias' : 'Digital Marketing Division of WBias'}
+              &copy; {new Date().getFullYear()} WBIAS Digital —{' '}
+              {isAr ? 'قسم التسويق الرقمي من WBIAS' : 'Digital Marketing Division of WBIAS'}
             </span>
 
             <button type="button" onClick={scrollToTop} className="bmx-top-btn">

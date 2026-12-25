@@ -189,7 +189,7 @@ export default function AdminLeads() {
     if (tag === 'marketing') return <span className="bx-div-pill is-marketing">Marketing</span>;
     if (tag === 'aiAssistant') return <span className="bx-div-pill is-emerald">AI Assistant</span>;
     if (tag === 'ai') return <span className="bx-div-pill is-ai">AI Studio</span>;
-    return <span className="bx-div-pill is-tech">Bias.tech</span>;
+    return <span className="bx-div-pill is-tech">WBIAS Development</span>;
   };
 
   return (
@@ -255,8 +255,8 @@ export default function AdminLeads() {
             aria-label={isAr ? 'تصفية حسب القسم' : 'Filter by division'}
           >
             <option value="all">{isAr ? `جميع الأقسام (${counts.all})` : `All Divisions (${counts.all})`}</option>
-            <option value="tech">{isAr ? `التطوير والويب (${counts.tech})` : `Bias.tech (${counts.tech})`}</option>
-            <option value="marketing">{isAr ? `Bias Marketing (${counts.marketing})` : `Bias Marketing (${counts.marketing})`}</option>
+            <option value="tech">{isAr ? `التطوير والويب (${counts.tech})` : `WBIAS Development (${counts.tech})`}</option>
+            <option value="marketing">{isAr ? `WBIAS Digital (${counts.marketing})` : `WBIAS Digital (${counts.marketing})`}</option>
             <option value="ai">{isAr ? `AI Studio (${counts.ai})` : `AI Studio (${counts.ai})`}</option>
             <option value="aiAssistant">{isAr ? `المساعد الذكي (${counts.aiAssistant})` : `AI Assistant (${counts.aiAssistant})`}</option>
           </select>

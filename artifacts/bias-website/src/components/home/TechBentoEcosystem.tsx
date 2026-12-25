@@ -289,7 +289,7 @@ export function TechBentoEcosystem({
             </h3>
             <p className="bh-bento-desc">
               {isAr
-                ? 'نُسلّم منتجات جاهزة للإنتاج بأحدث التقنيات (React, TypeScript, Node.js, Flutter, Python, PostgreSQL) مع أمان وأداء عالٍ.'
+                ? 'نُسلّم منتجات جاهزة للإنتاج بأحدث التقنيات (React, TypeScript, Node.js, Flutter, Python, PostgreSQL) بأمان عالٍ وأداء متميز.'
                 : 'Production-grade software built with modern stacks (React, TypeScript, Node.js, Flutter, Python, PostgreSQL), hardened for security and speed.'}
             </p>
             <div style={{ marginTop: '1.15rem' }}>

@@ -42,7 +42,7 @@ const PROJECTS = [
     nameKey: 'svc1_name' as const,
     categoryAr: 'ذكاء اصطناعي واسترجاع بيانات',
     categoryEn: 'AI & Knowledge Retrieval',
-    descAr: 'نظام ذكاء اصطناعي يقرأ ويلخص ويجيب على أسئلة من أرشيف قانوني ضخم باللغتين العربية والإنجليزية بدقة 94.7%.',
+    descAr: 'نظام ذكاء اصطناعي يقرأ ويلخص ويجيب عن أسئلة من أرشيف قانوني ضخم باللغتين العربية والإنجليزية بدقة 94.7%.',
     descEn: 'An AI system that reads, summarizes and answers questions from a large legal archive in Arabic & English with 94.7% accuracy.',
     visual: (
       <div className="bhs-case-wire bhs-case-wire--rag" dir="ltr" aria-hidden="true">

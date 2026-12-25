@@ -122,7 +122,7 @@ export default function AdminLogin() {
 
         <button type="submit" className="bx-btn-primary bx-login-submit" disabled={pending}>
           <Lock size={15} />
-          <span>{pending ? (isAr ? 'جاري التحقق...' : 'Verifying...') : (isAr ? 'تسجيل الدخول الآمن' : 'Sign In Securely')}</span>
+          <span>{pending ? (isAr ? 'جارٍ التحقق...' : 'Verifying...') : (isAr ? 'تسجيل الدخول الآمن' : 'Sign In Securely')}</span>
         </button>
 
         <div className="bx-login-foot">

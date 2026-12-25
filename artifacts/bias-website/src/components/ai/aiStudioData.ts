@@ -210,7 +210,7 @@ export const AI_STACK_GROUPS = [
 export const AI_METRICS = [
   { num: 94.7, decimals: 1, suffix: '%', label: { ar: 'أعلى دقة نموذج', en: 'Top Model Accuracy' } },
   { num: 20, decimals: 0, suffix: '+', label: { ar: 'نموذج AI مُطوَّر', en: 'AI Models Built' } },
-  { num: 5, decimals: 0, suffix: '+', label: { ar: 'لغة مدعومة', en: 'Languages Supported' } },
+  { num: 5, decimals: 0, suffix: '+', label: { ar: 'لغات مدعومة', en: 'Languages Supported' } },
   { num: 100, decimals: 0, suffix: '%', label: { ar: 'مشاريع مُسلَّمة في وقتها', en: 'On-Time Delivery' } },
 ];
 

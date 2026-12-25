@@ -259,7 +259,7 @@ export default function AdminBlog() {
               <div className="bx-modal-foot">
                 <button type="button" className="bx-btn-secondary" onClick={() => setShowForm(false)}>{isAr ? 'إلغاء' : 'Cancel'}</button>
                 <button type="submit" className="bx-btn-primary" disabled={saving}>
-                  {saving ? (isAr ? 'جاري الحفظ...' : 'Saving...') : editId ? (isAr ? 'حفظ التعديلات' : 'Save Changes') : (isAr ? 'إنشاء المقال' : 'Create Article')}
+                  {saving ? (isAr ? 'جارٍ الحفظ...' : 'Saving...') : editId ? (isAr ? 'حفظ التعديلات' : 'Save Changes') : (isAr ? 'إنشاء المقال' : 'Create Article')}
                 </button>
               </div>
             </form>

@@ -32,7 +32,7 @@ export default function AdminSystem() {
       const res = await api.get<AdminOverviewData>('/admin/overview?range=30d');
       setData(res);
     } catch (err) {
-      setError(err instanceof Error ? err.message : isAr ? 'تعذر فحص حالة النظام' : 'Failed to load system status');
+      setError(err instanceof Error ? err.message : isAr ? 'تعذّر فحص حالة النظام' : 'Failed to load system status');
     } finally {
       setLoading(false);
       setRefreshing(false);

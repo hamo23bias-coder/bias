@@ -234,7 +234,7 @@ export default function AdminPortfolio() {
               <div className="bx-modal-foot">
                 <button type="button" className="bx-btn-secondary" onClick={() => setShowForm(false)}>{isAr ? 'إلغاء' : 'Cancel'}</button>
                 <button type="submit" className="bx-btn-primary" disabled={saving}>
-                  {saving ? (isAr ? 'جاري الحفظ...' : 'Saving...') : editId ? (isAr ? 'حفظ التعديلات' : 'Save Changes') : (isAr ? 'إضافة المشروع' : 'Create Project')}
+                  {saving ? (isAr ? 'جارٍ الحفظ...' : 'Saving...') : editId ? (isAr ? 'حفظ التعديلات' : 'Save Changes') : (isAr ? 'إضافة المشروع' : 'Create Project')}
                 </button>
               </div>
             </form>

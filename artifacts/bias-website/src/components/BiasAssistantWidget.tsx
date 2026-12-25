@@ -570,7 +570,7 @@ export function BiasAssistantWidget() {
         throw new Error(
           errData.error ||
             (isAr
-              ? 'تعذر الاتصال بالمساعد الذكي حالياً.'
+              ? 'تعذّر الاتصال بالمساعد الذكي حالياً.'
               : 'Unable to reach the AI assistant right now.'),
         );
       }
@@ -735,7 +735,7 @@ export function BiasAssistantWidget() {
     } catch {
       setLeadSubmitError(
         isAr
-          ? 'تعذر إرسال الطلب الآن. يمكنك المحاولة مجدداً أو الإرسال عبر صفحة ابدأ مشروعك.'
+          ? 'تعذّر إرسال الطلب الآن. يمكنك المحاولة مجدداً أو الإرسال عبر صفحة ابدأ مشروعك.'
           : 'Could not submit right now. Please try again or use Start Project.',
       );
     }
@@ -960,7 +960,7 @@ export function BiasAssistantWidget() {
                   ) : isStreaming && msg.role === 'assistant' ? (
                     <span className="inline-flex items-center gap-2 text-slate-400">
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      <span>{isAr ? 'جاري التحليل...' : 'Thinking...'}</span>
+                      <span>{isAr ? 'جارٍ التحليل...' : 'Thinking...'}</span>
                     </span>
                   ) : null}
                 </div>
@@ -1058,7 +1058,7 @@ export function BiasAssistantWidget() {
                     required
                     value={activeDraft.name}
                     onChange={(e) => setActiveDraft({ ...activeDraft, name: e.target.value })}
-                    placeholder={isAr ? 'الاسم' : 'Full Name'}
+                    placeholder={isAr ? 'الاسم الكامل' : 'Full Name'}
                     className="bias-chat-lead-input"
                   />
                   <div className="bias-chat-lead-grid-2">
@@ -1076,7 +1076,7 @@ export function BiasAssistantWidget() {
                       dir="ltr"
                       value={activeDraft.phone ?? ''}
                       onChange={(e) => setActiveDraft({ ...activeDraft, phone: e.target.value })}
-                      placeholder={isAr ? 'واتساب / هاتف' : 'Phone (optional)'}
+                      placeholder={isAr ? 'واتساب / هاتف (اختياري)' : 'Phone (optional)'}
                       className="bias-chat-lead-input"
                     />
                   </div>
@@ -1125,7 +1125,7 @@ export function BiasAssistantWidget() {
                 >
                   {isSubmittingLead
                     ? isAr
-                      ? 'جاري الإرسال...'
+                      ? 'جارٍ الإرسال...'
                       : 'Submitting...'
                     : isAr
                       ? 'تأكيد وإرسال الطلب لفريق WBIAS'

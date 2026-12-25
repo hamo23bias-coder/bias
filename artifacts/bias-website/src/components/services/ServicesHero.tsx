@@ -149,7 +149,7 @@ export function ServicesHero({ onSelectCategory, onStartProject }: ServicesHeroP
                   onClick={() => onSelectCategory('all')}
                 >
                   <ArrowDown size={16} strokeWidth={2.2} />
-                  <span>{isAr ? 'استكشف الـ 15 خدمة' : 'Explore All 15 Services'}</span>
+                  <span>{isAr ? 'استكشف الخدمات الـ 15' : 'Explore All 15 Services'}</span>
                 </button>
               </MagneticButton>
               <motion.button

@@ -133,7 +133,7 @@ export function MarketingLeadForm({
     } catch {
       setErrorMessage(
         isAr
-          ? 'تعذر إرسال الطلب الآن. يرجى المحاولة مجدداً أو مراسلتنا مباشرة عبر واتساب.'
+          ? 'تعذّر إرسال الطلب الآن. يرجى المحاولة مجدداً أو مراسلتنا مباشرة عبر واتساب.'
           : 'Could not submit your request right now. Please try again or reach us directly on WhatsApp.',
       );
     }
@@ -169,7 +169,7 @@ export function MarketingLeadForm({
         <p style={{ fontSize: '0.92rem', color: '#4D4D4D', maxWidth: 420, margin: '0 auto 1.5rem' }}>
           {isAr
             ? `شكراً ${name}. سيتواصل معك فريق WBIAS Digital بخصوص (${submittedServiceName}) خلال 24–48 ساعة عمل عبر ${
-                contactMethod === 'whatsapp' ? 'الواتساب' : 'الاتصال الهاتفي'
+                contactMethod === 'whatsapp' ? 'واتساب' : 'الاتصال الهاتفي'
               }.`
             : `Thank you, ${name}. Our WBIAS Digital strategists will reach out regarding (${submittedServiceName}) within 24–48 business hours via ${
                 contactMethod === 'whatsapp' ? 'WhatsApp' : 'phone call'
@@ -281,7 +281,7 @@ export function MarketingLeadForm({
 
           <div>
             <label htmlFor={`${formId}-email`} style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#171717', marginBottom: '0.35rem' }}>
-              {isAr ? 'البريد الإلكتروني *' : 'Work Email *'}
+              {isAr ? 'البريد الإلكتروني *' : 'Email *'}
             </label>
             <input
               id={`${formId}-email`}
@@ -412,7 +412,7 @@ export function MarketingLeadForm({
                   ? 'إخفاء التفاصيل الإضافية'
                   : 'Hide optional details'
                 : isAr
-                  ? 'إضافة رابط الموقع أو ملاحظات الحملة (اختياري)'
+                  ? 'إضافة المدينة أو رابط الموقع أو ملاحظات الحملة (اختياري)'
                   : 'Add website link, city & campaign notes (optional)'}
             </span>
           </button>
@@ -483,7 +483,7 @@ export function MarketingLeadForm({
                   className="bm-textarea"
                   placeholder={
                     isAr
-                      ? 'ما المنتج الذي تسوقه حالياً؟ وما الهدف الأساسي خلال الـ 90 يوماً القادمة؟'
+                      ? 'ما المنتج الذي تسوقه حالياً؟ وما الهدف الأساسي خلال التسعين يوماً القادمة؟'
                       : 'What offer are you promoting and what is your main 90-day goal?'
                   }
                   value={notes}
@@ -502,7 +502,7 @@ export function MarketingLeadForm({
         >
           {isPending
             ? isAr
-              ? 'جاري إرسال طلبك...'
+              ? 'جارٍ إرسال طلبك...'
               : 'Submitting Request...'
             : isAr
               ? 'احصل على استشارة وخطة مقترحة'

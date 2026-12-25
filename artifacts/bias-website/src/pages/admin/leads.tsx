@@ -69,7 +69,7 @@ export default function AdminLeads() {
       const rows = await api.get<Lead[]>('/admin/leads');
       setLeads(rows);
     } catch (err) {
-      setError(err instanceof Error ? err.message : isAr ? 'تعذر تحميل الطلبات' : 'Failed to load leads');
+      setError(err instanceof Error ? err.message : isAr ? 'تعذّر تحميل الطلبات' : 'Failed to load leads');
     } finally {
       setLoading(false);
     }

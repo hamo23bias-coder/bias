@@ -17,7 +17,7 @@ export default function AdminUsers() {
     api
       .get<AdminUserRecord[]>('/admin/users')
       .then(setUsers)
-      .catch((err) => setError(err instanceof Error ? err.message : isAr ? 'تعذر تحميل المستخدمين' : 'Failed to load admin users'))
+      .catch((err) => setError(err instanceof Error ? err.message : isAr ? 'تعذّر تحميل المستخدمين' : 'Failed to load admin users'))
       .finally(() => setLoading(false));
   }, [isAr]);
 

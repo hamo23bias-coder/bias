@@ -149,7 +149,7 @@ function StrategyRoadmapDemo({ isAr, title }: { isAr: boolean; title: string }) 
 /* ── 02. Social Studio Feed Preview ── */
 function SocialStudioDemo({ isAr, prefersReduced }: { isAr: boolean; prefersReduced: boolean }) {
   const [format, setFormat] = useState<'reel' | 'carousel' | 'story'>('reel');
-  const days = isAr ? ['أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'سبت'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Sat'];
+  const days = isAr ? ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'سبت'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Sat'];
   const slots = [
     { d: 0, t: 'Reel' },
     { d: 1, t: 'Carousel' },
@@ -368,7 +368,7 @@ function BrandingSpecimenDemo({ isAr }: { isAr: boolean }) {
         </div>
         <div className="bmd-type-spec">
           <div className="bmd-type-head"><Type size={13} /><span>{isAr ? 'توازن الخطوط والتباين' : 'Typographic Hierarchy'}</span></div>
-          <div className="bmd-type-sample-lg">{isAr ? 'Aa ابجد' : 'Aa Bb Gg'}</div>
+          <div className="bmd-type-sample-lg">{isAr ? 'Aa أبجد' : 'Aa Bb Gg'}</div>
           <small>{isAr ? 'نظام ألوان وخطوط وقوالب قابلة للتطبيق عبر جميع المنصات.' : 'Cohesive color, type & layout tokens built to scale everywhere.'}</small>
         </div>
       </div>

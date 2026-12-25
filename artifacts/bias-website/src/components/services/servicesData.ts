@@ -80,7 +80,7 @@ export const ALL_SERVICES: ServiceItem[] = [
     crossRoute: '/ai-studio',
     crossLabel: { ar: 'تجربة وكلاء WBIAS AI', en: 'Try WBIAS AI Agents' },
     bestFit: {
-      ar: 'الفرق التي تحتاج وكلاء مستقلين ينفذون مهاماً متعددة الخطوات ويتفاعلون مع أدوات الشركة.',
+      ar: 'الفرق التي تحتاج وكلاء مستقلين ينفذون مهامَّ متعددة الخطوات ويتفاعلون مع أدوات الشركة.',
       en: 'Organizations automating multi-step operations with tool-calling AI agents.',
     },
     deliverables: {

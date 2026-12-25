@@ -73,7 +73,7 @@ export default function AdminAiKeys() {
       const list = await api.get<ApiKeyRecord[]>('/admin/api-keys');
       setKeys(list);
     } catch (err) {
-      setError(err instanceof Error ? err.message : isAr ? 'تعذر تحميل المفاتيح' : 'Failed to load API keys');
+      setError(err instanceof Error ? err.message : isAr ? 'تعذّر تحميل المفاتيح' : 'Failed to load API keys');
     } finally {
       setLoading(false);
     }
@@ -175,7 +175,7 @@ export default function AdminAiKeys() {
                 {health.modelVerified
                   ? isAr ? 'متحقق ومتاح' : 'Verified'
                   : health.configured
-                    ? isAr ? 'مكوّن (تعذر التحقق)' : 'Configured (Unverified)'
+                    ? isAr ? 'مكوّن (تعذّر التحقق)' : 'Configured (Unverified)'
                     : isAr ? 'غير مضبوط' : 'Not Configured'}
               </strong>
             </div>
@@ -253,7 +253,7 @@ export default function AdminAiKeys() {
               <div className="bx-modal-foot">
                 <button type="button" className="bx-btn-secondary" onClick={() => setShowCreate(false)}>{isAr ? 'إلغاء' : 'Cancel'}</button>
                 <button type="submit" className="bx-btn-primary" disabled={creating}>
-                  {creating ? (isAr ? 'جاري الإصدار...' : 'Creating...') : (isAr ? 'إصدار المفتاح' : 'Issue Key')}
+                  {creating ? (isAr ? 'جارٍ الإصدار...' : 'Creating...') : (isAr ? 'إصدار المفتاح' : 'Issue Key')}
                 </button>
               </div>
             </form>

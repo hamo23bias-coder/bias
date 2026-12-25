@@ -232,7 +232,7 @@ export function ConsultationForm() {
               className="bhx-btn bhx-btn--primary"
             >
               <MessageCircle size={16} />
-              <span>{isAr ? 'متابعة سريعة عبر WhatsApp' : 'Fast Follow-up on WhatsApp'}</span>
+              <span>{isAr ? 'متابعة سريعة عبر واتساب' : 'Fast Follow-up on WhatsApp'}</span>
             </a>
             <button
               type="button"
@@ -559,7 +559,7 @@ export function ConsultationForm() {
                         {isPending ? (
                           <>
                             <Loader2 size={16} className="bct-spinner" />
-                            <span>{isAr ? 'جاري إرسال الطلب...' : 'Sending Request...'}</span>
+                            <span>{isAr ? 'جارٍ إرسال الطلب...' : 'Sending Request...'}</span>
                           </>
                         ) : (
                           <>

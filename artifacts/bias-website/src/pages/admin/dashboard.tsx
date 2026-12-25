@@ -140,7 +140,7 @@ export default function AdminDashboard() {
       const res = await api.get<AdminOverviewData>(`/admin/overview?${qs}`);
       setData(res);
     } catch (err) {
-      setError(err instanceof Error ? err.message : isAr ? 'تعذر تحميل البيانات' : 'Failed to load overview');
+      setError(err instanceof Error ? err.message : isAr ? 'تعذّر تحميل البيانات' : 'Failed to load overview');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -165,7 +165,7 @@ export default function AdminDashboard() {
         err instanceof Error
           ? err.message
           : isAr
-            ? 'تعذر تشغيل تحليل الذكاء الاصطناعي حالياً.'
+            ? 'تعذّر تشغيل تحليل الذكاء الاصطناعي حالياً.'
             : 'Unable to run AI insights right now.',
       );
     } finally {
@@ -225,7 +225,7 @@ export default function AdminDashboard() {
             <Sparkles size={15} aria-hidden="true" />
             <span>
               {aiLoading
-                ? isAr ? 'جاري التحليل...' : 'Analyzing...'
+                ? isAr ? 'جارٍ التحليل...' : 'Analyzing...'
                 : isAr ? 'تحليل ذكاء الأعمال (AI BI)' : 'Generate AI BI'}
             </span>
           </button>
@@ -245,7 +245,7 @@ export default function AdminDashboard() {
         <div className="bx-state-card is-error">
           <AlertTriangle size={22} />
           <div>
-            <strong>{isAr ? 'تعذر تحميل بيانات لوحة القيادة' : 'Unable to load dashboard data'}</strong>
+            <strong>{isAr ? 'تعذّر تحميل بيانات لوحة القيادة' : 'Unable to load dashboard data'}</strong>
             <p>{error}</p>
           </div>
           <button type="button" className="bx-btn-secondary" onClick={() => void loadOverview(query, false)}>

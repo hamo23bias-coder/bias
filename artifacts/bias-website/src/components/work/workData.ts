@@ -30,7 +30,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     title_ar: 'مساعد مبيعات بالذكاء الاصطناعي',
     title_en: 'AI Sales Assistant',
     desc_ar:
-      'وكيل ذكاء اصطناعي يؤهل العملاء المحتملين، يجيب على أسئلة المنتج ويحجز الاجتماعات بشكل مستقل عبر WhatsApp والويب.',
+      'وكيل ذكاء اصطناعي يؤهل العملاء المحتملين، يجيب عن أسئلة المنتج ويحجز الاجتماعات بشكل مستقل عبر WhatsApp والويب.',
     desc_en:
       'An intelligent AI agent that qualifies leads, answers product questions, and books meetings autonomously across WhatsApp and web chat.',
     category: 'AI Agents',
@@ -126,7 +126,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     title_ar: 'وكيل ذكاء المستندات',
     title_en: 'Document Intelligence Agent',
     desc_ar:
-      'نظام AI مدعوم بـ RAG يقرأ ويلخص ويجيب على أسئلة من أرشيف قانوني ضخم باللغتين العربية والإنجليزية.',
+      'نظام AI مدعوم بـ RAG يقرأ ويلخص ويجيب عن أسئلة من أرشيف قانوني ضخم باللغتين العربية والإنجليزية.',
     desc_en:
       'RAG-powered AI system that reads, summarizes, and answers questions from a 50,000-document legal archive in Arabic and English.',
     category: 'AI Solutions',

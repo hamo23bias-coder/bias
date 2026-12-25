@@ -34,7 +34,7 @@ export default function AdminMarketing() {
         title="WBIAS Digital"
         subtitle={
           isAr
-            ? 'متابعة أداء قسم التسويق الرقمي الـ 12 وطلبات التسويق الواردة خلال آخر 30 يوماً.'
+            ? 'متابعة أداء خدمات التسويق الرقمي الـ 12 وطلبات التسويق الواردة خلال آخر 30 يوماً.'
             : 'Performance snapshot of the 12 WBIAS Digital disciplines and incoming marketing leads (30d).'
         }
         badge={

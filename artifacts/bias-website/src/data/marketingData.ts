@@ -198,7 +198,7 @@ export const CAMPAIGN_TRACKS: CampaignTrackPreset[] = [
       en: 'Technical SEO & Organic Demand Track',
     },
     headline: {
-      ar: 'تصدر نتائج البحث عندما يبحث عميلك عن خدمتك بقصد شراء حقيقي.',
+      ar: 'تصدّر نتائج البحث عندما يبحث عميلك عن خدمتك بقصد شراء حقيقي.',
       en: 'Capture High-Intent Search Demand With Technical SEO & Authority Content.',
     },
     subheadline: {
@@ -240,7 +240,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       en: 'A clear commercial blueprint linking brand positioning, channel mix, and sales targets',
     },
     shortDesc: {
-      ar: 'تشخيص السوق والمنافسين، تعريف شرائح العملاء المثالية، وبناء خطة تنفيذ رباعية متكاملة.',
+      ar: 'تشخيص السوق والمنافسين، تعريف شرائح العملاء المثالية، وبناء خطة تنفيذ ربع سنوية متكاملة.',
       en: 'Market and competitor diagnostics, ideal customer profiling, and an actionable quarterly execution roadmap.',
     },
     idealFor: {
@@ -302,7 +302,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     faq: [
       {
         question: { ar: 'كم يستغرق إعداد استراتيجية التسويق؟', en: 'How long does a marketing strategy take?' },
-        answer: { ar: 'عادةً من 10 إلى 14 يوم عمل من جلسة الانطلاق حتى تسليم خارطة الـ 90 يوماً.', en: 'Typically 10 to 14 business days from kickoff to the full 90-day roadmap delivery.' },
+        answer: { ar: 'عادةً من 10 إلى 14 يوم عمل من جلسة الانطلاق حتى تسليم خارطة 90 يوماً.', en: 'Typically 10 to 14 business days from kickoff to the full 90-day roadmap delivery.' },
       },
       {
         question: { ar: 'هل يمكن تنفيذ الخطة معكم مباشرة بعد انتهائها؟', en: 'Can WBIAS Digital execute the strategy afterward?' },
@@ -418,7 +418,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       en: 'Campaign architecture, creative variation testing, and bid management focused on qualified leads and sales.',
     },
     idealFor: {
-      ar: 'الأعمال الجاهزة لاستقبال عملاء جدد فوراً عبر استمارات الطلب، الواتساب، أو المتاجر الإلكترونية.',
+      ar: 'الأعمال الجاهزة لاستقبال عملاء جدد فوراً عبر استمارات الطلب، واتساب، أو المتاجر الإلكترونية.',
       en: 'Businesses ready for immediate qualified lead flow via forms, WhatsApp funnels, or e-commerce checkout.',
     },
     problemSolved: {
@@ -483,7 +483,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
         answer: { ar: 'يعتمد على السوق والمنافسة، ونوضح لك في جلسة التشخيص الحد الواقعي الذي يكفي للاختبار والتعلم.', en: 'It depends on industry competition; during discovery we model a realistic test budget before you commit.' },
       },
       {
-        question: { ar: 'هل تصممون الإعلانات والصفحات الهبوطية أيضاً؟', en: 'Do you also produce the ad creatives and landing pages?' },
+        question: { ar: 'هل تصممون الإعلانات وصفحات الهبوط أيضاً؟', en: 'Do you also produce the ad creatives and landing pages?' },
         answer: { ar: 'نعم، نوفر التصميم والمونتاج الإعلاني، كما نبني صفحات هبوط مخصصة عند الحاجة.', en: 'Yes, we produce the ad visuals/videos and can build dedicated conversion landing pages.' },
       },
     ],
@@ -509,7 +509,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       en: 'Businesses aiming to reduce long-term CAC by building an evergreen organic search asset.',
     },
     problemSolved: {
-      ar: 'مواقع جميلة شكلياً لكنها غائبة عن نتائج البحث أو تعاني من مشاكل سرعة وفهرسة وضعف هيكلة المحتوى.',
+      ar: 'مواقع جميلة شكلياً لكنها غائبة عن نتائج البحث أو تعاني من مشكلات في السرعة والفهرسة وضعف هيكلة المحتوى.',
       en: 'Fixes slow, poorly indexed websites missing high-intent buyer searches.',
     },
     deliverables: {
@@ -766,7 +766,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       en: 'High-retention Reels/TikTok editing, product explainers, motion graphics, and paid video ad variations.',
     },
     idealFor: {
-      ar: 'العلامات التجارية والمؤسسين وصناع المحتوى الذين يريدون تحويل اللقطات إلى فيديوهات عالية الجودة.',
+      ar: 'العلامات التجارية والمؤسسين وصنّاع المحتوى الذين يريدون تحويل اللقطات إلى فيديوهات عالية الجودة.',
       en: 'Brands, founders, and commerce teams turning raw footage or product demos into sharp video ads.',
     },
     problemSolved: {
@@ -936,7 +936,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       en: 'Authentic creator and UGC storytelling engineered to boost ad trust and creative variety',
     },
     shortDesc: {
-      ar: 'اختيار المؤثرين وصناع محتوى UGC المناسبين، كتابة ملخصات التصوير، مراجعة الجودة، وترخيص المحتوى للإعلانات.',
+      ar: 'اختيار المؤثرين وصنّاع محتوى UGC المناسبين، كتابة ملخصات التصوير، مراجعة الجودة، وترخيص المحتوى للإعلانات.',
       en: 'Creator vetting, UGC briefing, script direction, usage-rights management, and whitelisting coordination.',
     },
     idealFor: {
@@ -949,7 +949,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     },
     deliverables: {
       ar: [
-        'ترشيح قائمة من صناع المحتوى والمؤثرين وفق جودة التفاعل الفعلي وليس عدد المتابعين فقط',
+        'ترشيح قائمة من صنّاع المحتوى والمؤثرين وفق جودة التفاعل الفعلي وليس عدد المتابعين فقط',
         'كتابة ملخص التصوير (Creative Brief) والرسائل الإلزامية والنقاط الإبداعية',
         'إدارة التنسيق، المراجعة، والتعديلات حتى استلام مقاطع جاهزة',
         'تجهيز نسخ UGC مخصصة للاستخدام في الحملات الممولة (Spark Ads / Whitelisting)',
@@ -965,7 +965,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       {
         step: '01',
         title: { ar: 'تحديد المعايير والبحث', en: 'Creator Sourcing & Vetting' },
-        description: { ar: 'فرز الصناع المتوافقين مع شريحة عملائك وأسلوب منتجك.', en: 'Identify and vet creators matching your demographic and product tone.' },
+        description: { ar: 'فرز الصنّاع المتوافقين مع شريحة عملائك وأسلوب منتجك.', en: 'Identify and vet creators matching your demographic and product tone.' },
       },
       {
         step: '02',
@@ -1006,7 +1006,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       },
       {
         question: { ar: 'هل تناسب هذه الخدمة شركات B2B أيضاً؟', en: 'Does UGC or creator marketing work for B2B?' },
-        answer: { ar: 'نعم، عبر صناع محتوى تقنيين أو متخصصين في الأعمال على LinkedIn وYouTube.', en: 'Yes—via domain practitioners, tech reviewers, and LinkedIn subject-matter creators.' },
+        answer: { ar: 'نعم، عبر صنّاع محتوى تقنيين أو متخصصين في الأعمال على LinkedIn وYouTube.', en: 'Yes—via domain practitioners, tech reviewers, and LinkedIn subject-matter creators.' },
       },
     ],
   },
@@ -1125,7 +1125,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       ar: [
         'تدقيق وإعداد Google Analytics 4 وGoogle Tag Manager وأحداث التحويل',
         'دليل ومعيار تسمية روابط UTM عبر جميع الحملات والقنوات',
-        'ربط نماذج الموقع وأحداث الواتساب والمكالمات بسجل التحليلات',
+        'ربط نماذج الموقع وأحداث واتساب والمكالمات بسجل التحليلات',
         'لوحة متابعة تنفيذية واضحة (Dashboard) تعرض القمع بالكامل',
       ],
       en: [
@@ -1139,7 +1139,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       {
         step: '01',
         title: { ar: 'خريطة الأحداث', en: 'Measurement Plan' },
-        description: { ar: 'تحديد نقاط التحويل الجوهرية في الموقع أو التطبيق أو الواتساب.', en: 'Define every critical conversion milestone across web, app, and messaging.' },
+        description: { ar: 'تحديد نقاط التحويل الجوهرية في الموقع أو التطبيق أو واتساب.', en: 'Define every critical conversion milestone across web, app, and messaging.' },
       },
       {
         step: '02',
@@ -1197,7 +1197,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       en: 'Exclusive WBIAS Advantage: Wire campaigns to AI qualification agents and instant workflow automation',
     },
     shortDesc: {
-      ar: 'أتمتة استقبال العملاء وتأهيلهم عبر الواتساب والويب، ربط النماذج بـ CRM، وتوليد مسارات متابعة وتقارير ذكية.',
+      ar: 'أتمتة استقبال العملاء وتأهيلهم عبر واتساب والويب، ربط النماذج بـ CRM، وتوليد مسارات متابعة وتقارير ذكية.',
       en: 'Automated WhatsApp/web lead qualification, CRM syncing, AI-assisted nurture flows, and automated reporting.',
     },
     idealFor: {
@@ -1205,12 +1205,12 @@ export const MARKETING_SERVICES: MarketingService[] = [
       en: 'Teams receiving steady inbound leads who lose conversions to slow manual follow-ups.',
     },
     problemSolved: {
-      ar: 'ضياع قيمة الإعلانات المدفوعة عندما يتأخر الرد على العميل لساعات أو تضيع بياناته بين الإكسيل والواتساب.',
+      ar: 'ضياع قيمة الإعلانات المدفوعة عندما يتأخر الرد على العميل لساعات أو تضيع بياناته بين جداول Excel وواتساب.',
       en: 'Prevents paid ad leakage caused by slow manual replies and disconnected spreadsheets.',
     },
     deliverables: {
       ar: [
-        'تطوير وربط تدفقات أتمتة (n8n / APIs / Webhooks) لنقل الطلبات فورياً للـ CRM والـ Slack/البريد',
+        'تطوير وربط تدفقات أتمتة (n8n / APIs / Webhooks) لنقل الطلبات فورياً إلى CRM وSlack والبريد الإلكتروني',
         'مساعد محادثة ذكي مخصص (AI Agent) للإجابة الأولية وتأهيل العميل قبل التحويل للمبيعات',
         'تسلسلات متابعة تلقائية (Follow-up Sequences) بالبريد أو رسائل التنبيه',
         'لوحة إشراف وتحكم تضمن بقاء المراجعة البشرية والخصوصية في صميم النظام',
@@ -1259,7 +1259,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
     faq: [
       {
         question: { ar: 'هل يستبدل وكيل الذكاء الاصطناعي فريق المبيعات؟', en: 'Does AI automation replace our sales team?' },
-        answer: { ar: 'لا، دوره الترحيب الفوري، الإجابة على الأسئلة الأساسية، وجمع متطلبات العميل ليبدأ فريقك المكالمة وهو جاهز تماماً.', en: 'No—it handles instant greeting, baseline Q&A, and scope capture so your sales team steps into informed calls.' },
+        answer: { ar: 'لا، دوره الترحيب الفوري، الإجابة عن الأسئلة الأساسية، وجمع متطلبات العميل ليبدأ فريقك المكالمة وهو جاهز تماماً.', en: 'No—it handles instant greeting, baseline Q&A, and scope capture so your sales team steps into informed calls.' },
       },
       {
         question: { ar: 'ما الأدوات التي تبنون عليها الأتمتة؟', en: 'What stack do you use for marketing automation?' },
@@ -1483,7 +1483,7 @@ export const MARKETING_HUB_FAQ: MarketingFaqItem[] = [
       en: 'How quickly will your team respond after I submit the consultation form?',
     },
     answer: {
-      ar: 'يتواصل معك فريقنا عبر الواتساب أو الهاتف أو البريد خلال 24 إلى 48 ساعة عمل لتحديد موعد جلسة التشخيص.',
+      ar: 'يتواصل معك فريقنا عبر واتساب أو الهاتف أو البريد خلال 24 إلى 48 ساعة عمل لتحديد موعد جلسة التشخيص.',
       en: 'Our team responds via WhatsApp, phone, or email within 24 to 48 business hours to schedule your discovery call.',
     },
   },

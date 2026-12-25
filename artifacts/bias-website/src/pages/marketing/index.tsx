@@ -299,7 +299,7 @@ export default function MarketingHub() {
                   className="bm-btn-secondary-dark"
                   style={{ minHeight: 48, paddingInline: '1.4rem', fontSize: '0.95rem' }}
                 >
-                  {isAr ? 'استعرض الـ 12 خدمة' : 'Explore All 12 Services'}
+                  {isAr ? 'استعرض الخدمات الـ 12' : 'Explore All 12 Services'}
                 </motion.button>
               </motion.div>
 
@@ -730,7 +730,7 @@ export default function MarketingHub() {
             </span>
             <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '0.6rem' }}>
               {isAr
-                ? 'أجب على 3 أسئلة سريعة لنرشّح لك المسار الأنسب'
+                ? 'أجب عن 3 أسئلة سريعة لنرشّح لك المسار الأنسب'
                 : 'Answer 3 Quick Questions to Match Your Ideal Track'}
             </h2>
             <p style={{ fontSize: '0.96rem', color: '#C8C8C8', lineHeight: 1.75 }}>
@@ -768,7 +768,7 @@ export default function MarketingHub() {
             </span>
             <h2 className="bm-h2" style={{ color: '#F5F5F5', marginBottom: '0.75rem' }}>
               {isAr
-                ? 'وكالة تسويق ولدت من قلب شركة برمجة وذكاء اصطناعي'
+                ? 'وكالة تسويق وُلدت من قلب شركة برمجة وذكاء اصطناعي'
                 : 'A Marketing Division Built Inside a Software & AI Engineering Firm'}
             </h2>
             <p style={{ fontSize: '0.98rem', color: '#D4D4D4', lineHeight: 1.8 }}>

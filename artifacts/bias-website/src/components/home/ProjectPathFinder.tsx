@@ -153,7 +153,7 @@ export function ProjectPathFinder({ onNavigate }: ProjectPathFinderProps) {
       </h3>
       <p className="bh-finder-sub">
         {isAr
-          ? 'اختر مساراً واحداً لنظهر لك مباشرةً الأنسب لك وخطوة البداية الواضحة.'
+          ? 'اختر مساراً واحداً لنظهر لك مباشرةً المسار الأنسب وخطوة البداية الواضحة.'
           : 'Pick one track and we will highlight the best starting destination immediately.'}
       </p>
 

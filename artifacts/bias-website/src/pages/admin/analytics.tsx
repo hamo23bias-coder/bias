@@ -47,7 +47,7 @@ export default function AdminAnalytics() {
       const res = await api.get<AdminOverviewData>(`/admin/overview?${buildOverviewQueryString(q)}`);
       setData(res);
     } catch (err) {
-      setError(err instanceof Error ? err.message : isAr ? 'تعذر تحميل التحليلات' : 'Failed to load analytics');
+      setError(err instanceof Error ? err.message : isAr ? 'تعذّر تحميل التحليلات' : 'Failed to load analytics');
     } finally {
       setLoading(false);
       setRefreshing(false);

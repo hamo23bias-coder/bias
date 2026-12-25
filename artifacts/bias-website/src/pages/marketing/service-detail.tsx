@@ -191,7 +191,17 @@ export default function MarketingServiceDetail() {
                     className="bm-showcase-img"
                   />
                   <div className="bmd-media-caption">
-                    <span className="bmd-media-brand" dir="ltr">BIAS MARKETING</span>
+                    <span className="bmd-media-brand" dir="ltr">
+                      <img
+                        src={`${import.meta.env.BASE_URL}brand/wbias-mark-marketing.webp`}
+                        alt=""
+                        width={22}
+                        height={22}
+                        decoding="async"
+                        className="bmd-media-brand-mark"
+                      />
+                      <span>BIAS MARKETING</span>
+                    </span>
                     <span>{pillar ? pillar.label[lang] : ''}</span>
                   </div>
                 </div>

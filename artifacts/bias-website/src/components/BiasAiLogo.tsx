@@ -7,10 +7,14 @@ interface BiasAiLogoProps {
 
 export function BiasAiLogo({
   size = 32,
+  variant = 'default',
   isActive = false,
   className = '',
 }: BiasAiLogoProps) {
-  const logoSrc = `${import.meta.env.BASE_URL}brand/wbias-mark.webp`;
+  const logoSrc =
+    variant === 'marketing'
+      ? `${import.meta.env.BASE_URL}brand/wbias-mark-marketing.webp`
+      : `${import.meta.env.BASE_URL}brand/wbias-mark.webp`;
 
   return (
     <span

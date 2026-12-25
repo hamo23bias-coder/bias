@@ -42,8 +42,8 @@ export default function AdminMedia() {
           [
             { key: 'all', label: isAr ? 'الكل' : 'All', count: STATIC_MEDIA_ASSETS.length },
             { key: 'brand', label: isAr ? 'الهوية' : 'Brand', count: STATIC_MEDIA_ASSETS.filter((a) => a.group === 'brand').length },
-            { key: 'tech', label: 'Bias.tech', count: STATIC_MEDIA_ASSETS.filter((a) => a.group === 'tech').length },
-            { key: 'marketing', label: 'Bias Marketing', count: STATIC_MEDIA_ASSETS.filter((a) => a.group === 'marketing').length },
+            { key: 'tech', label: 'WBIAS Development', count: STATIC_MEDIA_ASSETS.filter((a) => a.group === 'tech').length },
+            { key: 'marketing', label: 'WBIAS Digital', count: STATIC_MEDIA_ASSETS.filter((a) => a.group === 'marketing').length },
           ] as const
         ).map((tab) => (
           <button

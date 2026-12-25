@@ -63,12 +63,12 @@ export function Footer() {
   const ecosystemLinks = [
     {
       path: '/ai-studio',
-      label: isAr ? 'Bias AI Studio' : 'Bias AI Studio',
+      label: isAr ? 'WBIAS Studio' : 'WBIAS Studio',
       sub: isAr ? 'وكلاء AI وأنظمة RAG' : 'AI Agents & RAG Labs',
     },
     {
       path: '/marketing',
-      label: isAr ? 'بياس ماركتنج (التسويق)' : 'Bias Marketing',
+      label: isAr ? 'WBIAS Digital (التسويق)' : 'WBIAS Digital',
       sub: isAr ? '12 خدمة نمو وتسويق رقمي' : '12 Digital Growth Services',
       isMarketing: true,
     },
@@ -128,8 +128,8 @@ export function Footer() {
                   new CustomEvent('bias:open-assistant', {
                     detail: {
                       prompt: isAr
-                        ? 'مرحباً، أريد مساعدة في اختيار الخدمة المناسبة لمشروعي من Bias.tech.'
-                        : 'Hi, can you help me pick the right Bias.tech service for my project?',
+                        ? 'مرحباً، أريد مساعدة في اختيار الخدمة المناسبة لمشروعي من WBIAS.'
+                        : 'Hi, can you help me pick the right WBIAS service for my project?',
                     },
                   }),
                 )
@@ -149,7 +149,7 @@ export function Footer() {
               href="/"
               className="bft-logo"
               onClick={(e) => handleLinkClick(e, '/')}
-              aria-label={isAr ? 'WBias الرئيسية' : 'WBias Home'}
+              aria-label={isAr ? 'WBIAS الرئيسية' : 'WBIAS Home'}
             >
               <img
                 src={`${import.meta.env.BASE_URL}brand/wbias-lockup.webp`}
@@ -294,7 +294,7 @@ export function Footer() {
         <div className="bft-bottom-bar">
           <div className="bft-legal">
             <span>
-              &copy; {year} {isAr ? 'بياس' : 'Bias'} — {t('footer_rights')}
+              &copy; {year} WBIAS — {t('footer_rights')}
             </span>
           </div>
 

@@ -71,7 +71,7 @@ export default function AdminAnalytics() {
 
   const divisionBars = data
     ? [
-        { name: 'Bias.tech', views: data.divisionViews.tech },
+        { name: 'WBIAS Development', views: data.divisionViews.tech },
         { name: 'Marketing', views: data.divisionViews.marketing },
         { name: 'AI Studio', views: data.divisionViews.ai },
         { name: isAr ? 'الرئيسية/عام' : 'Core', views: data.divisionViews.core },
@@ -218,7 +218,7 @@ export default function AdminAnalytics() {
                 >
                   <option value="all">{isAr ? 'كل الأقسام' : 'All'}</option>
                   <option value="core">{isAr ? 'عام' : 'Core'}</option>
-                  <option value="tech">Bias.tech</option>
+                  <option value="tech">WBIAS Development</option>
                   <option value="marketing">Marketing</option>
                   <option value="ai">AI Studio</option>
                 </select>

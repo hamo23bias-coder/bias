@@ -192,8 +192,8 @@ export default function StartProject() {
                 </div>
                 <p>
                   {isAr
-                    ? 'ناقش فكرتك مباشرةً مع مستشار Bias الذكي لمساعدتك في تحديد المسار الأنسب قبل إرسال الطلب.'
-                    : 'Chat with the live Bias AI Advisor to clarify your scope before submitting.'}
+                    ? 'ناقش فكرتك مباشرةً مع مستشار WBIAS AI الذكي لمساعدتك في تحديد المسار الأنسب قبل إرسال الطلب.'
+                    : 'Chat with the live WBIAS AI Advisor to clarify your scope before submitting.'}
                 </p>
                 <button
                   type="button"
@@ -211,7 +211,7 @@ export default function StartProject() {
                   }
                 >
                   <Sparkles size={14} />
-                  <span>{isAr ? 'تشغيل مستشار Bias الذكي' : 'Open Bias AI Advisor'}</span>
+                  <span>{isAr ? 'تشغيل مستشار WBIAS AI الذكي' : 'Open WBIAS AI Advisor'}</span>
                 </button>
               </SpotlightCard>
             </motion.aside>

@@ -127,8 +127,8 @@ export const MARKETING_PILLARS: MarketingPillarMeta[] = [
     index: '04',
     label: { ar: 'البيانات والذكاء الاصطناعي للتسويق', en: 'Marketing Analytics & AI' },
     summary: {
-      ar: 'ربط التسويق مباشرة ببنية Bias.tech الهندسية عبر القياس الدقيق والأتمتة الذكية.',
-      en: 'Direct integration with Bias.tech engineering for clean attribution and AI workflow automation.',
+      ar: 'ربط التسويق مباشرة ببنية WBIAS Development الهندسية عبر القياس الدقيق والأتمتة الذكية.',
+      en: 'Direct integration with WBIAS Development engineering for clean attribution and AI workflow automation.',
     },
   },
 ];
@@ -140,16 +140,16 @@ export const CAMPAIGN_TRACKS: CampaignTrackPreset[] = [
     defaultServiceSlug: 'marketing-strategy',
     chipLabel: { ar: 'نمو شامل', en: 'Full Growth' },
     eyebrow: {
-      ar: 'قسم التسويق الرقمي في Bias.tech',
-      en: 'The Digital Marketing Division of Bias.tech',
+      ar: 'قسم التسويق الرقمي في WBIAS',
+      en: 'The Digital Marketing Division of WBIAS',
     },
     headline: {
       ar: 'نحوّل ميزانيتك التسويقية إلى نظام استحواذ ونمو قابل للقياس.',
       en: 'Turn Your Marketing Spend Into a Measurable Acquisition System.',
     },
     subheadline: {
-      ar: 'نجمع بين الاستراتيجية، الإبداع الإنتاجي، الحملات الممولة، وأتمتة الذكاء الاصطناعي من Bias.tech لنبني لعلامتك مسار عملاء واضح من الانطباع الأول حتى الإغلاق.',
-      en: 'We unite strategy, creative production, paid acquisition, and Bias.tech AI automation to build a clear customer journey from first impression to closed revenue.',
+      ar: 'نجمع بين الاستراتيجية، الإبداع الإنتاجي، الحملات الممولة، وأتمتة الذكاء الاصطناعي من WBIAS AI لنبني لعلامتك مسار عملاء واضح من الانطباع الأول حتى الإغلاق.',
+      en: 'We unite strategy, creative production, paid acquisition, and WBIAS AI automation to build a clear customer journey from first impression to closed revenue.',
     },
   },
   {
@@ -202,8 +202,8 @@ export const CAMPAIGN_TRACKS: CampaignTrackPreset[] = [
       en: 'Capture High-Intent Search Demand With Technical SEO & Authority Content.',
     },
     subheadline: {
-      ar: 'تدقيق تقني كامل لموقعك، هيكلة صفحات الخدمات، وبناء محتوى عربي وإنجليزي متوافق مع محركات البحث بمشاركة فريق هندسة الويب في Bias.tech.',
-      en: 'Technical site audits, commercial service-page architecture, and bilingual search content built alongside Bias.tech web engineers.',
+      ar: 'تدقيق تقني كامل لموقعك، هيكلة صفحات الخدمات، وبناء محتوى عربي وإنجليزي متوافق مع محركات البحث بمشاركة فريق WBIAS Development.',
+      en: 'Technical site audits, commercial service-page architecture, and bilingual search content built alongside WBIAS Development engineers.',
     },
   },
   {
@@ -212,8 +212,8 @@ export const CAMPAIGN_TRACKS: CampaignTrackPreset[] = [
     defaultServiceSlug: 'ai-marketing-automation',
     chipLabel: { ar: 'تسويق الذكاء الاصطناعي', en: 'AI Marketing' },
     eyebrow: {
-      ar: 'ميزة Bias الفريدة — التسويق المدعوم بالذكاء الاصطناعي',
-      en: 'The Bias Advantage — AI Marketing & Automation',
+      ar: 'ميزة WBIAS الفريدة — التسويق المدعوم بالذكاء الاصطناعي',
+      en: 'The WBIAS Advantage — AI Marketing & Automation',
     },
     headline: {
       ar: 'أتمتة رحلة العميل وتأهيل الطلبات بالذكاء الاصطناعي على مدار الساعة.',
@@ -284,7 +284,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       {
         step: '04',
         title: { ar: 'التسليم والتفعيل', en: 'Roadmap Handover' },
-        description: { ar: 'تسليم الخطة جاهزة للتنفيذ عبر فريقك أو عبر فريق Bias Marketing.', en: 'Deliver execution-ready playbook for internal teams or Bias execution.' },
+        description: { ar: 'تسليم الخطة جاهزة للتنفيذ عبر فريقك أو عبر فريق WBIAS Digital.', en: 'Deliver execution-ready playbook for internal teams or WBIAS Digital execution.' },
       },
     ],
     benefits: {
@@ -305,7 +305,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
         answer: { ar: 'عادةً من 10 إلى 14 يوم عمل من جلسة الانطلاق حتى تسليم خارطة الـ 90 يوماً.', en: 'Typically 10 to 14 business days from kickoff to the full 90-day roadmap delivery.' },
       },
       {
-        question: { ar: 'هل يمكن تنفيذ الخطة معكم مباشرة بعد انتهائها؟', en: 'Can Bias Marketing execute the strategy afterward?' },
+        question: { ar: 'هل يمكن تنفيذ الخطة معكم مباشرة بعد انتهائها؟', en: 'Can WBIAS Digital execute the strategy afterward?' },
         answer: { ar: 'نعم، تُصمم الخطة لتعمل بسلاسة مع باقاتنا الشهرية في المحتوى والإعلانات والـ SEO.', en: 'Yes. The blueprint transitions directly into our monthly creative, paid media, SEO, and AI retainers.' },
       },
       {
@@ -465,12 +465,12 @@ export const MARKETING_SERVICES: MarketingService[] = [
       ar: [
         'تدفق أسرع للعملاء المحتملين منذ الأسابيع الأولى للتشغيل',
         'شفافية كاملة في الأرقام لأن الحساب الإعلاني يبقى مملوكاً لك',
-        'إمكانية بناء صفحات هبوط سريعة بواسطة فريق هندسة الويب في Bias',
+        'إمكانية بناء صفحات هبوط سريعة بواسطة فريق WBIAS Development',
       ],
       en: [
         'Faster pipeline velocity from the first weeks of active flight',
         'Full transparency—you retain 100% ownership of ad accounts and historical data',
-        'Seamless pairing with high-speed landing pages built by Bias engineers',
+        'Seamless pairing with high-speed landing pages built by WBIAS Development',
       ],
     },
     faq: [
@@ -550,12 +550,12 @@ export const MARKETING_SERVICES: MarketingService[] = [
     ],
     benefits: {
       ar: [
-        'تنفيذ التعديلات التقنية بسلاسة بفضل تكاملنا مع مطوري Bias.tech',
+        'تنفيذ التعديلات التقنية بسلاسة بفضل تكاملنا مع مطوري WBIAS Development',
         'زيارات عضوية مستمرة لا تتوقف بمجرد إيقاف ميزانية الإعلان اليومية',
         'رفع جودة وسرعة تجربة المستخدم على الجوال وسطح المكتب',
       ],
       en: [
-        'Technical fixes shipped directly without friction thanks to Bias.tech engineering synergy',
+        'Technical fixes shipped directly without friction thanks to WBIAS Development synergy',
         'Compounding organic traffic that keeps working beyond daily ad budgets',
         'Better mobile speed and clarity for every visitor landing on your site',
       ],
@@ -571,7 +571,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       },
       {
         question: { ar: 'هل تديرون أيضاً صفحات الهبوط البطيئة على مواقع قديمة؟', en: 'Can you help if our current website is slow?' },
-        answer: { ar: 'نعم، فريق الويب في Bias يستطيع تسريع موقعك الحالي أو إعادة بناء صفحات الأداء الأساسية.', en: 'Yes—our Bias engineering team can optimize your existing stack or rebuild bottleneck templates.' },
+        answer: { ar: 'نعم، فريق WBIAS Development يستطيع تسريع موقعك الحالي أو إعادة بناء صفحات الأداء الأساسية.', en: 'Yes—our WBIAS Development team can optimize your existing stack or rebuild bottleneck templates.' },
       },
     ],
   },
@@ -658,7 +658,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       },
       {
         question: { ar: 'كيف تتأكدون من دقة المصطلحات التقنية أو المتخصصة؟', en: 'How do you handle technical or specialized B2B industries?' },
-        answer: { ar: 'يعمل كتابنا جنباً إلى جنب مع مهندسي ومحللي Bias لضمان دقة كل مصطلح.', en: 'Our writers collaborate directly with Bias domain engineers and strategists for technical accuracy.' },
+        answer: { ar: 'يعمل كتابنا جنباً إلى جنب مع مهندسي ومحللي WBIAS لضمان دقة كل مصطلح.', en: 'Our writers collaborate directly with WBIAS domain engineers and strategists for technical accuracy.' },
       },
     ],
   },
@@ -1160,19 +1160,19 @@ export const MARKETING_SERVICES: MarketingService[] = [
     benefits: {
       ar: [
         'معرفة دقيقة لمصدر كل عميل محتمل قبل قرار زيادة الميزانية',
-        'استفادة مباشرة من خبرة Bias في هندسة البيانات والتحليلات',
+        'استفادة مباشرة من خبرة WBIAS في هندسة البيانات والتحليلات',
         'تقارير واضحة خالية من المصطلحات المعقدة أو التجميل الشكلي',
       ],
       en: [
         'Know exactly which campaigns generate qualified requests before scaling budget',
-        'Backed directly by Bias data engineering and analytics expertise',
+        'Backed directly by WBIAS data engineering and analytics expertise',
         'Clear executive reporting free of inflated vanity metrics',
       ],
     },
     faq: [
       {
         question: { ar: 'هل يمكنكم ربط البيانات مع نظام CRM أو لوحة تحكم لدينا؟', en: 'Can you connect analytics directly to our CRM or admin dashboard?' },
-        answer: { ar: 'نعم، فريق التطوير في Bias يربط حقول الـ UTM والمصادر مباشرة مع الـ CRM وقاعدة البيانات.', en: 'Yes—our engineering team pipes UTM and campaign attribution straight into your CRM or database.' },
+        answer: { ar: 'نعم، فريق WBIAS Development يربط حقول الـ UTM والمصادر مباشرة مع الـ CRM وقاعدة البيانات.', en: 'Yes—our engineering team pipes UTM and campaign attribution straight into your CRM or database.' },
       },
       {
         question: { ar: 'لماذا لا تكفي تقارير Meta أو Google Ads وحدها؟', en: 'Why aren’t native Meta or Google ad reports enough?' },
@@ -1193,8 +1193,8 @@ export const MARKETING_SERVICES: MarketingService[] = [
     image: 'marketing/ai-growth-lab.webp',
     title: { ar: 'التسويق بالذكاء الاصطناعي والأتمتة', en: 'AI Marketing & Automation' },
     tagline: {
-      ar: 'ميزة Bias الحصرية: ربط حملاتك بوكلاء ذكاء اصطناعي وتدفقات أتمتة ترد وتؤهل العملاء فوراً',
-      en: 'Exclusive Bias Advantage: Wire campaigns to AI qualification agents and instant workflow automation',
+      ar: 'ميزة WBIAS الحصرية: ربط حملاتك بوكلاء ذكاء اصطناعي وتدفقات أتمتة ترد وتؤهل العملاء فوراً',
+      en: 'Exclusive WBIAS Advantage: Wire campaigns to AI qualification agents and instant workflow automation',
     },
     shortDesc: {
       ar: 'أتمتة استقبال العملاء وتأهيلهم عبر الواتساب والويب، ربط النماذج بـ CRM، وتوليد مسارات متابعة وتقارير ذكية.',
@@ -1231,7 +1231,7 @@ export const MARKETING_SERVICES: MarketingService[] = [
       {
         step: '02',
         title: { ar: 'تصميم الأتمتة والوكيل', en: 'Agent & Workflow Build' },
-        description: { ar: 'بناء تدفقات الأتمتة وقواعد التأهيل بواسطة مهندسي الذكاء الاصطناعي في Bias.', en: 'Build custom n8n pipelines and AI prompt guardrails with Bias AI engineers.' },
+        description: { ar: 'بناء تدفقات الأتمتة وقواعد التأهيل بواسطة مهندسي WBIAS AI.', en: 'Build custom n8n pipelines and AI prompt guardrails with WBIAS AI engineers.' },
       },
       {
         step: '03',
@@ -1248,12 +1248,12 @@ export const MARKETING_SERVICES: MarketingService[] = [
       ar: [
         'استجابة فورية للعميل المحتمل خلال ثوانٍ بدلاً من ساعات',
         'توفير وقت فريق المبيعات عبر استلام عملاء مؤهلين بمعلومات كاملة',
-        'ميزة هندسية حقيقية يقدمها نفس فريق الذكاء الاصطناعي في Bias.tech',
+        'ميزة هندسية حقيقية يقدمها نفس فريق WBIAS AI',
       ],
       en: [
         'Instant response to incoming prospects in seconds instead of hours',
         'Frees sales teams to focus on qualified conversations with full context',
-        'Delivered natively by the core AI engineering team at Bias.tech',
+        'Delivered natively by the core WBIAS AI engineering team',
       ],
     },
     faq: [
@@ -1339,10 +1339,10 @@ export const CREATIVE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     index: '04',
     serviceSlug: 'ai-marketing-automation',
     image: 'marketing/ai-growth-lab.webp',
-    category: { ar: 'التكامل الهندسي وأتمتة AI', en: 'Bias Tech & AI Marketing Synergy' },
+    category: { ar: 'التكامل الهندسي وأتمتة AI', en: 'WBIAS AI & Digital Synergy' },
     title: {
-      ar: 'حين يلتقي الإبداع التسويقي ببنية الذكاء الاصطناعي والبرمجة في Bias.tech',
-      en: 'Where Marketing Execution Meets Bias.tech Software & AI Engineering',
+      ar: 'حين يلتقي الإبداع التسويقي ببنية WBIAS AI وWBIAS Development',
+      en: 'Where Marketing Execution Meets WBIAS Development & AI Engineering',
     },
     summary: {
       ar: 'نربط حملاتك مباشرة بصفحات عالية السرعة، مساعدي تأهيل بالذكاء الاصطناعي، وأتمتة CRM بحيث لا تضيع أي فرصة عميل محتمل.',
@@ -1396,8 +1396,8 @@ export const WHY_BIAS_MARKETING = [
     index: '01',
     title: { ar: 'تسويق مدعوم بفريق هندسة وAI', en: 'Backed by In-House Software & AI Engineers' },
     description: {
-      ar: 'لا تتوقف مهمتنا عند تصميم إعلان؛ بل نملك القدرة داخل Bias.tech على بناء صفحات الهبوط السريعة، ربط الـ CRM، وتنفيذ الأتمتة بالذكاء الاصطناعي.',
-      en: 'We do not stop at ad graphics—our Bias.tech engineers can ship fast landing pages, CRM routing, and AI lead automation in one team.',
+      ar: 'لا تتوقف مهمتنا عند تصميم إعلان؛ بل نملك القدرة داخل WBIAS على بناء صفحات الهبوط السريعة، ربط الـ CRM، وتنفيذ الأتمتة بالذكاء الاصطناعي.',
+      en: 'We do not stop at ad graphics—our WBIAS engineers can ship fast landing pages, CRM routing, and AI lead automation in one team.',
     },
   },
   {
@@ -1429,12 +1429,12 @@ export const WHY_BIAS_MARKETING = [
 export const MARKETING_HUB_FAQ: MarketingFaqItem[] = [
   {
     question: {
-      ar: 'ما علاقة Bias Marketing بشركة Bias.tech الرئيسية؟',
-      en: 'How does Bias Marketing relate to Bias.tech?',
+      ar: 'ما علاقة WBIAS Digital بشركة WBIAS الرئيسية؟',
+      en: 'How does WBIAS Digital relate to WBIAS?',
     },
     answer: {
-      ar: 'Bias Marketing هو قسم التسويق الرقمي المتخصص داخل Bias.tech. يعمل بتكامل مباشر مع فرق تطوير الويب والذكاء الاصطناعي والأتمتة، ما يتيح لك الجمع بين الحملات الإبداعية والتنفيذ التقني تحت سقف واحد.',
-      en: 'Bias Marketing is the specialized digital marketing division within Bias.tech. It collaborates directly with our software, data, and AI teams so strategy, creative, landing pages, and automation live under one roof.',
+      ar: 'WBIAS Digital هو قسم التسويق الرقمي المتخصص داخل WBIAS. يعمل بتكامل مباشر مع فرق WBIAS Development وWBIAS AI وWBIAS Cloud، ما يتيح لك الجمع بين الحملات الإبداعية والتنفيذ التقني تحت سقف واحد.',
+      en: 'WBIAS Digital is the specialized digital marketing division within WBIAS. It collaborates directly with WBIAS Development, WBIAS AI, and WBIAS Cloud teams so strategy, creative, landing pages, and automation live under one roof.',
     },
   },
   {

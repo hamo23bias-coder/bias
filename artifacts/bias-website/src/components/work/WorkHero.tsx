@@ -45,7 +45,7 @@ export function WorkHero({
   ];
 
   return (
-    <section className="bwk-hero" aria-label={isAr ? 'معرض أعمال Bias' : 'Bias Portfolio Exhibition'}>
+    <section className="bwk-hero" aria-label={isAr ? 'معرض أعمال WBIAS' : 'WBIAS Portfolio Exhibition'}>
       <div className="bwk-hero-bg" aria-hidden="true">
         <div className="bwk-streak bwk-streak--1" />
         <div className="bwk-streak bwk-streak--2" />
@@ -67,8 +67,8 @@ export function WorkHero({
               <Sparkles size={13} />
               <span>
                 {isAr
-                  ? 'معرض Bias الرقمي — مشاريع حقيقية ومنتجة'
-                  : 'Bias Digital Exhibition — Real Shipped Work'}
+                  ? 'معرض WBIAS الرقمي — مشاريع حقيقية ومنتجة'
+                  : 'WBIAS Portfolio Exhibition — Real Shipped Work'}
               </span>
             </div>
 

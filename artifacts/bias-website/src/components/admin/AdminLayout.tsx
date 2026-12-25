@@ -48,7 +48,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: { ar: 'العملاء والنمو', en: 'Requests & Growth' },
     items: [
       { href: '/admin/leads', label: { ar: 'الطلبات والاستشارات', en: 'Leads & Consultations' }, icon: Inbox },
-      { href: '/admin/marketing', label: { ar: 'Bias Marketing', en: 'Bias Marketing' }, icon: Megaphone, accent: 'orange' },
+      { href: '/admin/marketing', label: { ar: 'WBIAS Digital', en: 'WBIAS Digital' }, icon: Megaphone, accent: 'orange' },
     ],
   },
   {
@@ -127,7 +127,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   const renderNavContent = (isMobileDrawer = false) => (
     <>
       <div className="bx-brand-row">
-        <Link href="/admin/dashboard" className="bx-brand" aria-label="WBias Control Center">
+        <Link href="/admin/dashboard" className="bx-brand" aria-label="WBIAS Control Center">
           <span className="bx-brand-mark">
             <img
               src={`${import.meta.env.BASE_URL}brand/wbias-mark.webp`}
@@ -139,7 +139,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           </span>
           {(!collapsed || isMobileDrawer) && (
             <span className="bx-brand-text" dir="ltr">
-              <strong>WBias</strong>
+              <strong>WBIAS</strong>
               <small>HQ</small>
             </span>
           )}
@@ -251,7 +251,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
               <Menu size={19} />
             </button>
             <div className="bx-breadcrumb">
-              <span dir="ltr">WBias</span>
+              <span dir="ltr">WBIAS</span>
               <span className="bx-bc-sep">/</span>
               <strong>{currentNav ? currentNav.label[lang] : lang === 'ar' ? 'الإدارة' : 'Admin'}</strong>
             </div>

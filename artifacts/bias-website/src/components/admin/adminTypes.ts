@@ -219,7 +219,7 @@ export const STATIC_MEDIA_ASSETS: Array<{
   { path: '/og-image.jpg', label: 'OpenGraph Cover', group: 'brand', note: 'Social Share' },
   { path: '/hero-platform.webp', label: 'Hero 3D Platform', group: 'tech', note: 'Home Hero' },
   { path: '/dashboard.webp', label: 'Analytics Preview', group: 'tech', note: 'Home Showcase' },
-  { path: '/marketing/hero-studio.webp', label: 'Marketing Studio', group: 'marketing', note: 'Bias Marketing' },
+  { path: '/marketing/hero-studio.webp', label: 'Marketing Studio', group: 'marketing', note: 'WBIAS Digital' },
   { path: '/marketing/social-studio.webp', label: 'Social Studio', group: 'marketing', note: 'Social Media' },
   { path: '/marketing/paid-ads.webp', label: 'Paid Ads Console', group: 'marketing', note: 'Paid Ads' },
   { path: '/marketing/seo-growth.webp', label: 'SEO Growth', group: 'marketing', note: 'SEO' },

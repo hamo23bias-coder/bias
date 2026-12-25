@@ -156,7 +156,7 @@ function computeRecommendation(answers: AnswerMap): {
       primarySlug: 'ai-marketing-automation',
       secondarySlugs: ['marketing-analytics-reporting', 'digital-campaign-management'],
       reason: {
-        ar: 'اختيارك يركّز على الكفاءة والأتمتة؛ هذا المسار يربط حملاتك بوكلاء AI لتأهيل العملاء والمتابعة الفورية داخل Bias.tech.',
+        ar: 'اختيارك يركّز على الكفاءة والأتمتة؛ هذا المسار يربط حملاتك بوكلاء AI لتأهيل العملاء والمتابعة الفورية داخل WBIAS.',
         en: 'Your answers prioritize speed and leverage—this track wires your campaigns directly to AI lead qualifiers and automated follow-ups.',
       },
     };

@@ -263,7 +263,7 @@ export function HomeCompanyManifesto() {
           >
             <div className="bhs-eyebrow">
               <span className="bhs-eyebrow-dot" />
-              <span>{isAr ? 'عن شركة بياس' : 'About Bias.tech'}</span>
+              <span>{isAr ? 'عن شركة WBIAS' : 'About WBIAS'}</span>
             </div>
             <h2 className="bhs-company-heading">{t('company_heading')}</h2>
             <p className="bhs-company-p">{t('company_p1')}</p>
@@ -408,7 +408,7 @@ export function HomeMarketingBridge({ onNavigate }: NavigateProps) {
           <div className="bhs-mkt-copy">
             <div className="bhs-mkt-kicker">
               <span className="bm-pulse-dot" />
-              <span>BIAS / MARKETING</span>
+              <span>WBIAS / DIGITAL</span>
             </div>
             <h2 className="bhs-mkt-title">
               {isAr
@@ -417,7 +417,7 @@ export function HomeMarketingBridge({ onNavigate }: NavigateProps) {
             </h2>
             <p className="bhs-mkt-desc">
               {isAr
-                ? '12 خدمة تسويقية متخصصة تشمل إدارة التواصل الاجتماعي، الإعلانات الممولة، SEO، صناعة المحتوى، الفيديو والبودكاست، التحليلات، وربط الحملات بمساعدات Bias الذكية.'
+                ? '12 خدمة تسويقية متخصصة تشمل إدارة التواصل الاجتماعي، الإعلانات الممولة، SEO، صناعة المحتوى، الفيديو والبودكاست، التحليلات، وربط الحملات بمساعدات WBIAS AI الذكية.'
                 : '12 specialized marketing services spanning social media, paid acquisition, SEO, content & video production, podcasts, analytics, and AI workflow automation.'}
             </p>
           </div>
@@ -443,7 +443,7 @@ export function HomeMarketingBridge({ onNavigate }: NavigateProps) {
                   window.scrollTo({ top: 0 });
                 }}
               >
-                <span>{isAr ? 'استكشف Bias Marketing' : 'Explore Bias Marketing'}</span>
+                <span>{isAr ? 'استكشف WBIAS Digital' : 'Explore WBIAS Digital'}</span>
                 <ArrowIcon size={16} />
               </motion.button>
               <motion.button

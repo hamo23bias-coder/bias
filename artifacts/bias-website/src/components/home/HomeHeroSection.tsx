@@ -51,7 +51,7 @@ export function HomeHeroSection({ onNavigate }: HomeHeroSectionProps) {
     },
     {
       icon: <Rocket size={24} strokeWidth={1.9} />,
-      title: isAr ? 'مستقبل أفضل مع Bias' : 'Better Future with Bias',
+      title: isAr ? 'مستقبل أفضل مع WBIAS' : 'Better Future with WBIAS',
       sub: isAr ? 'شريكك التقني' : 'Your long-term tech partner',
       withArrow: true,
     },
@@ -158,7 +158,7 @@ export function HomeHeroSection({ onNavigate }: HomeHeroSectionProps) {
       visual: (
         <div className="bhx-fcard-status">
           <span className="bhx-status-dot" />
-          <span>{isAr ? 'Bias Marketing · متكامل' : 'Bias Marketing · Active'}</span>
+          <span>{isAr ? 'WBIAS Digital · متكامل' : 'WBIAS Digital · Active'}</span>
         </div>
       ),
     },
@@ -195,8 +195,8 @@ export function HomeHeroSection({ onNavigate }: HomeHeroSectionProps) {
               <span className="bhx-eyebrow-dot" />
               <span>
                 {isAr
-                  ? 'Bias.tech — ذكاء اصطناعي، برمجيات وتسويق رقمي'
-                  : 'Bias.tech — AI, Software & Digital Growth'}
+                  ? 'WBIAS — ذكاء اصطناعي، برمجيات وتسويق رقمي'
+                  : 'WBIAS — AI, Software & Digital Growth'}
               </span>
             </motion.div>
 
@@ -283,8 +283,8 @@ export function HomeHeroSection({ onNavigate }: HomeHeroSectionProps) {
                     src={`${import.meta.env.BASE_URL}hero-platform.webp`}
                     alt={
                       isAr
-                        ? 'منصة بيانات ثلاثية الأبعاد مضيئة من Bias.tech'
-                        : 'Bias.tech illuminated 3D AI data platform'
+                        ? 'منصة بيانات ثلاثية الأبعاد مضيئة من WBIAS'
+                        : 'WBIAS illuminated 3D AI data platform'
                     }
                     width={1344}
                     height={756}

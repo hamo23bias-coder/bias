@@ -65,7 +65,7 @@ export default function Home() {
           >
             <div className="bhs-eyebrow">
               <span className="bhs-eyebrow-dot" />
-              <span>{lang === 'ar' ? 'منظومة Bias.tech الهندسية' : 'The Bias.tech Ecosystem'}</span>
+              <span>{lang === 'ar' ? 'منظومة WBIAS الهندسية' : 'The WBIAS Ecosystem'}</span>
             </div>
             <h2 className="bhs-title bhs-title-grad">
               {lang === 'ar'

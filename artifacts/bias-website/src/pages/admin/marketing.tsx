@@ -31,15 +31,15 @@ export default function AdminMarketing() {
   return (
     <AdminLayout>
       <AdminPageHeader
-        title="Bias Marketing"
+        title="WBIAS Digital"
         subtitle={
           isAr
             ? 'متابعة أداء قسم التسويق الرقمي الـ 12 وطلبات التسويق الواردة خلال آخر 30 يوماً.'
-            : 'Performance snapshot of the 12 Bias Marketing disciplines and incoming marketing leads (30d).'
+            : 'Performance snapshot of the 12 WBIAS Digital disciplines and incoming marketing leads (30d).'
         }
         badge={
           <span className="bx-div-pill is-marketing">
-            <Megaphone size={12} /> Bias Marketing
+            <Megaphone size={12} /> WBIAS Digital
           </span>
         }
         action={
@@ -65,7 +65,7 @@ export default function AdminMarketing() {
               <span className="bx-muted-xs">{isAr ? 'تشمل المركز والخدمات الـ 12' : 'Hub + 12 discipline pages'}</span>
             </div>
             <div className="bx-kpi-card is-static">
-              <span className="bx-muted-xs">{isAr ? 'طلبات Bias Marketing (30 ي)' : 'Marketing Leads (30d)'}</span>
+              <span className="bx-muted-xs">{isAr ? 'طلبات WBIAS Digital (30 ي)' : 'WBIAS Digital Leads (30d)'}</span>
               <div className="bx-kpi-val" dir="ltr">
                 {formatCompactNumber(data?.leads.inRange.byDivision.marketing ?? 0)}
               </div>
@@ -88,7 +88,7 @@ export default function AdminMarketing() {
           <div className="bx-panel bx-panel-flush">
             <div className="bx-panel-head bx-panel-pad">
               <div className="bx-panel-title">
-                <h2>{isAr ? 'دليل خدمات Bias Marketing الـ 12 (بيانات الزيارات الحقيقية)' : '12 Bias Marketing Services (Real Views)'}</h2>
+                <h2>{isAr ? 'دليل خدمات WBIAS Digital الـ 12 (بيانات الزيارات الحقيقية)' : '12 WBIAS Digital Services (Real Views)'}</h2>
               </div>
             </div>
             <div className="bx-table-scroll">

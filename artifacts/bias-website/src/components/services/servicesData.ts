@@ -48,7 +48,7 @@ export const ALL_SERVICES: ServiceItem[] = [
     tags: ['LLM', 'RAG', 'Computer Vision', 'NLP'],
     featured: true,
     crossRoute: '/ai-studio',
-    crossLabel: { ar: 'زيارة Bias AI Studio', en: 'Visit Bias AI Studio' },
+    crossLabel: { ar: 'زيارة WBIAS Studio', en: 'Visit WBIAS Studio' },
     bestFit: {
       ar: 'الشركات التي ترغب في توظيف بياناتها الداخلية لبناء ميزات ذكية أو نماذج مخصصة للإنتاج.',
       en: 'Teams ready to turn internal knowledge into production-grade AI capabilities and custom models.',
@@ -78,7 +78,7 @@ export const ALL_SERVICES: ServiceItem[] = [
     filledSegments: 5,
     tags: ['Agents', 'LangChain', 'AutoGPT', 'MCP'],
     crossRoute: '/ai-studio',
-    crossLabel: { ar: 'تجربة وكلاء Bias AI', en: 'Try Bias AI Agents' },
+    crossLabel: { ar: 'تجربة وكلاء WBIAS AI', en: 'Try WBIAS AI Agents' },
     bestFit: {
       ar: 'الفرق التي تحتاج وكلاء مستقلين ينفذون مهاماً متعددة الخطوات ويتفاعلون مع أدوات الشركة.',
       en: 'Organizations automating multi-step operations with tool-calling AI agents.',
@@ -439,7 +439,7 @@ export const ALL_SERVICES: ServiceItem[] = [
     filledSegments: 5,
     tags: ['Shopify', 'WooCommerce', 'Medusa', 'Payments'],
     crossRoute: '/marketing',
-    crossLabel: { ar: 'تنمية المبيعات عبر Bias Marketing', en: 'Grow Sales with Bias Marketing' },
+    crossLabel: { ar: 'تنمية المبيعات عبر WBIAS Digital', en: 'Grow Sales with WBIAS Digital' },
     bestFit: {
       ar: 'العلامات التجارية الراغبة في متجر إلكتروني سريع ومتكامل مع بوابات الدفع والشحن.',
       en: 'Brands launching fast online stores integrated with local payments, shipping, and analytics.',

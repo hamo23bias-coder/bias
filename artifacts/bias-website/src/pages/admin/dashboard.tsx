@@ -175,8 +175,8 @@ export default function AdminDashboard() {
 
   const leadDivisionChart = data
     ? [
-        { name: 'Bias.tech', value: data.leads.inRange.byDivision.tech, color: DIVISION_COLORS.tech },
-        { name: 'Bias Marketing', value: data.leads.inRange.byDivision.marketing, color: DIVISION_COLORS.marketing },
+        { name: 'WBIAS Development', value: data.leads.inRange.byDivision.tech, color: DIVISION_COLORS.tech },
+        { name: 'WBIAS Digital', value: data.leads.inRange.byDivision.marketing, color: DIVISION_COLORS.marketing },
         { name: 'AI Studio', value: data.leads.inRange.byDivision.ai, color: DIVISION_COLORS.ai },
         { name: isAr ? 'المساعد الذكي' : 'AI Assistant', value: data.leads.inRange.byDivision.aiAssistant, color: DIVISION_COLORS.aiAssistant },
       ].filter((d) => d.value > 0)
@@ -192,7 +192,7 @@ export default function AdminDashboard() {
   const divisionLabel = (d: string) => {
     if (d === 'marketing') return 'Marketing';
     if (d === 'ai') return 'AI Studio';
-    if (d === 'tech') return 'Bias.tech';
+    if (d === 'tech') return 'WBIAS Development';
     return isAr ? 'عام' : 'Core';
   };
 
@@ -422,15 +422,15 @@ export default function AdminDashboard() {
                   <p className="bx-ai-summary">{insights.executiveSummary}</p>
                   <div className="bx-ai-divisions">
                     <div className="bx-mini-stat is-blue">
-                      <span>Bias Development</span>
+                      <span>WBIAS Development</span>
                       <strong>{insights.divisionDemand.biasTechCount}</strong>
                     </div>
                     <div className="bx-mini-stat is-orange">
-                      <span>Bias Marketing</span>
+                      <span>WBIAS Digital</span>
                       <strong>{insights.divisionDemand.biasMarketingCount}</strong>
                     </div>
                     <div className="bx-mini-stat is-cyan">
-                      <span>AI Studio</span>
+                      <span>WBIAS Studio</span>
                       <strong>{insights.divisionDemand.aiStudioCount}</strong>
                     </div>
                     <div className="bx-mini-stat is-emerald">

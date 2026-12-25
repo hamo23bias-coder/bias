@@ -251,7 +251,7 @@ router.post(
       }
 
       const systemInstruction =
-        "You are a senior Business Intelligence analyst for Bias.tech. Output strictly factual Arabic analysis grounded ONLY in the supplied JSON numbers and leads. Never invent counts, conversion numbers, or fake leads. Classify leads into biasTechCount (Development), biasMarketingCount (Marketing), aiStudioCount (AI), and count how many have '[AI Assistant]' in projectType for aiAssistantLeadCount. Prioritize open ('new' or 'contacted') leads only as advisory suggestions.";
+        "You are a senior Business Intelligence analyst for WBIAS. Output strictly factual Arabic analysis grounded ONLY in the supplied JSON numbers and leads. Never invent counts, conversion numbers, or fake leads. Classify leads into biasTechCount (Development), biasMarketingCount (Marketing), aiStudioCount (AI), and count how many have '[AI Assistant]' in projectType for aiAssistantLeadCount. Prioritize open ('new' or 'contacted') leads only as advisory suggestions.";
 
       const trafficSummary = {
         totalViews,
@@ -284,7 +284,7 @@ router.post(
             ai.models.generateContent({
               model: GEMINI_MODEL,
               contents: [
-                "حلّل بيانات الأداء والعملاء المحتملين التالية لمنصة Bias.tech وأقسامها (Bias Development وBias AI Studio وBias Marketing) وأنتج تقريراً تنفيذياً دقيقاً باللغة العربية.",
+                "حلّل بيانات الأداء والعملاء المحتملين التالية لمنصة WBIAS وأقسامها (WBIAS Development وWBIAS Studio وWBIAS Digital) وأنتج تقريراً تنفيذياً دقيقاً باللغة العربية.",
                 boundedBi.boundedDatasetJson,
               ].join("\n\n"),
           config: {
@@ -324,7 +324,7 @@ router.post(
                 recommendedActions: {
                   type: Type.ARRAY,
                   items: { type: Type.STRING },
-                  description: "Up to 3 concrete advisory actions for the Bias team.",
+                  description: "Up to 3 concrete advisory actions for the WBIAS team.",
                 },
                 leadPriorities: {
                   type: Type.ARRAY,

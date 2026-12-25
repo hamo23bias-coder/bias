@@ -758,7 +758,7 @@ export function BiasAssistantWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={isAr ? 'فتح مستشار Bias الذكي' : 'Open Bias AI Advisor'}
+          aria-label={isAr ? 'فتح مستشار WBIAS AI الذكي' : 'Open WBIAS AI Advisor'}
           className={`bias-chat-launcher ${isMarketingTheme ? 'bias-chat-launcher--marketing' : ''}`}
           style={{
             background: isMarketingTheme ? 'rgba(23, 23, 23, 0.94)' : 'rgba(10, 16, 34, 0.94)',
@@ -776,7 +776,7 @@ export function BiasAssistantWidget() {
               variant={isMarketingTheme ? 'marketing' : 'default'}
             />
           </span>
-          <span>{isAr ? 'مستشار Bias الذكي' : 'Bias AI Advisor'}</span>
+          <span>{isAr ? 'مستشار WBIAS AI الذكي' : 'WBIAS AI Advisor'}</span>
         </button>
       )}
 
@@ -784,7 +784,7 @@ export function BiasAssistantWidget() {
       {open && (
         <div
           role="dialog"
-          aria-label={isAr ? 'مستشار Bias الذكي' : 'Bias AI Advisor'}
+          aria-label={isAr ? 'مستشار WBIAS AI الذكي' : 'WBIAS AI Advisor'}
           className="bias-chat-drawer"
           style={{
             background: surfaceBg,
@@ -818,7 +818,7 @@ export function BiasAssistantWidget() {
               </div>
               <div className="min-w-0">
                 <div className="font-bold text-sm text-white truncate">
-                  {isAr ? 'مستشار Bias الذكي' : 'Bias AI Advisor'}
+                  {isAr ? 'مستشار WBIAS AI الذكي' : 'WBIAS AI Advisor'}
                 </div>
                 <div className="text-[11px] text-slate-400 truncate">
                   {isAr
@@ -887,7 +887,7 @@ export function BiasAssistantWidget() {
                     onClick={() => handleNavigateRoute('/marketing')}
                     className="bias-chat-offline-btn bg-white/10 hover:bg-white/15 text-white border border-white/10"
                   >
-                    {isAr ? 'قسم Bias Marketing' : 'Bias Marketing'}
+                    {isAr ? 'قسم WBIAS Digital' : 'WBIAS Digital'}
                   </button>
                   <button
                     type="button"
@@ -1005,8 +1005,8 @@ export function BiasAssistantWidget() {
                       </div>
                       <div className="text-[11px] text-emerald-100/80">
                         {isAr
-                          ? 'سيتواصل معك فريق Bias خلال 24–48 ساعة عمل.'
-                          : 'The Bias team will reach out within 24–48 business hours.'}
+                          ? 'سيتواصل معك فريق WBIAS خلال 24–48 ساعة عمل.'
+                          : 'The WBIAS team will reach out within 24–48 business hours.'}
                       </div>
                     </div>
                   </div>
@@ -1128,8 +1128,8 @@ export function BiasAssistantWidget() {
                       ? 'جاري الإرسال...'
                       : 'Submitting...'
                     : isAr
-                      ? 'تأكيد وإرسال الطلب لفريق Bias'
-                      : 'Confirm & Send to Bias Team'}
+                      ? 'تأكيد وإرسال الطلب لفريق WBIAS'
+                      : 'Confirm & Send to WBIAS Team'}
                 </button>
               </form>
             )}

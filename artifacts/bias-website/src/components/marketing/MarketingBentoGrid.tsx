@@ -51,7 +51,7 @@ export function MarketingBentoGrid({
             </span>
             <span className="bm-bento-live-pill">
               <span className="bm-pulse-dot" />
-              <span>Bias AI</span>
+              <span>WBIAS AI</span>
             </span>
           </div>
 
@@ -62,8 +62,8 @@ export function MarketingBentoGrid({
           </h3>
           <p className="bm-bento-desc">
             {isAr
-              ? 'داخل Bias.tech، لا يتوقف العمل عند نقرة الإعلان — نمضي بالعميل من الحملة إلى التأهيل والتسجيل في لوحة التحكم تلقائياً.'
-              : 'Inside Bias.tech, execution continues beyond the ad click—routing every inquiry cleanly through AI qualification and automated CRM tracking.'}
+              ? 'داخل WBIAS، لا يتوقف العمل عند نقرة الإعلان — نمضي بالعميل من الحملة إلى التأهيل والتسجيل في لوحة التحكم تلقائياً.'
+              : 'Inside WBIAS, execution continues beyond the ad click—routing every inquiry cleanly through AI qualification and automated CRM tracking.'}
           </p>
 
           {/* Animated Node Pipeline */}

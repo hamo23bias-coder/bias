@@ -129,7 +129,13 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       <div className="bx-brand-row">
         <Link href="/admin/dashboard" className="bx-brand" aria-label="WBias Control Center">
           <span className="bx-brand-mark">
-            <img src={`${import.meta.env.BASE_URL}logo-b.webp`} alt="" width={22} height={22} />
+            <img
+              src={`${import.meta.env.BASE_URL}brand/wbias-mark.webp`}
+              alt=""
+              width={28}
+              height={28}
+              decoding="async"
+            />
           </span>
           {(!collapsed || isMobileDrawer) && (
             <span className="bx-brand-text" dir="ltr">

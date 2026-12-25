@@ -102,10 +102,11 @@ export function Navbar() {
           >
             <span className="bhd-logo-mark">
               <img
-                src={`${import.meta.env.BASE_URL}logo-b.webp`}
+                src={`${import.meta.env.BASE_URL}brand/wbias-mark.webp`}
                 alt=""
-                width={32}
-                height={32}
+                width={34}
+                height={34}
+                decoding="async"
                 className="bhd-logo-img"
               />
             </span>
@@ -234,10 +235,11 @@ export function Navbar() {
                 >
                   <span className="bhd-logo-mark">
                     <img
-                      src={`${import.meta.env.BASE_URL}logo-b.webp`}
+                      src={`${import.meta.env.BASE_URL}brand/wbias-mark.webp`}
                       alt=""
-                      width={28}
-                      height={28}
+                      width={32}
+                      height={32}
+                      decoding="async"
                       className="bhd-logo-img"
                     />
                   </span>

@@ -210,10 +210,11 @@ export function MarketingLayout({
             >
               <span className="bmx-logo-frame">
                 <img
-                  src={`${import.meta.env.BASE_URL}logo-b.webp`}
+                  src={`${import.meta.env.BASE_URL}brand/wbias-mark.webp`}
                   alt=""
-                  width={26}
-                  height={26}
+                  width={30}
+                  height={30}
+                  decoding="async"
                   className="bmx-logo-img"
                 />
               </span>
@@ -553,10 +554,12 @@ export function MarketingLayout({
               >
                 <span className="bmx-logo-frame">
                   <img
-                    src={`${import.meta.env.BASE_URL}logo-b.webp`}
+                    src={`${import.meta.env.BASE_URL}brand/wbias-mark.webp`}
                     alt=""
-                    width={26}
-                    height={26}
+                    width={30}
+                    height={30}
+                    loading="lazy"
+                    decoding="async"
                     className="bmx-logo-img"
                   />
                 </span>

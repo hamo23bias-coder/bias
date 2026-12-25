@@ -1334,6 +1334,23 @@ html[lang="en"] .b-footer { direction:ltr; }
 
 /* ── Misc ── */
 .adm-spinner-wrap { display: flex; align-items: center; justify-content: center; padding: 4rem; }
+.wbias-page-fallback {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.wbias-page-fallback-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.92;
+}
+
 .adm-loading-spinner {
   width: 36px; height: 36px;
   border: 2.5px solid rgba(56,102,255,.15);
@@ -11943,22 +11960,23 @@ html[dir="rtl"] .bhd-header.is-scrolled .bhd-bar {
 }
 
 .bhd-logo-mark {
-  width: 34px;
+  width: 44px;
   height: 34px;
+  padding: 3px 5px;
   border-radius: 10px;
-  background: linear-gradient(145deg, rgba(0, 180, 255, 0.16), rgba(56, 102, 255, 0.16));
-  border: 1px solid rgba(103, 232, 249, 0.3);
+  background: rgba(4, 11, 26, 0.62);
+  border: 1px solid rgba(103, 232, 249, 0.24);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 18px rgba(0, 195, 255, 0.18);
+  box-shadow: 0 0 18px rgba(0, 195, 255, 0.14);
   overflow: hidden;
   flex-shrink: 0;
 }
 
 .bhd-logo-img {
-  width: 26px;
-  height: 26px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
@@ -12540,6 +12558,15 @@ html[dir="rtl"] .bhd-cta-icon {
   align-items: center;
   gap: 0.6rem;
   text-decoration: none;
+  margin-bottom: 0.15rem;
+}
+
+.bft-lockup-img {
+  width: 148px;
+  height: auto;
+  aspect-ratio: 768 / 656;
+  object-fit: contain;
+  display: block;
 }
 
 .bft-wordmark {
@@ -12906,20 +12933,22 @@ html[dir="rtl"] .bmx-header.is-scrolled .bmx-header-bar {
 }
 
 .bmx-logo-frame {
-  width: 34px;
+  width: 42px;
   height: 34px;
+  padding: 3px 5px;
   border-radius: 10px;
-  background: linear-gradient(145deg, rgba(255, 107, 53, 0.22), rgba(217, 74, 26, 0.14));
-  border: 1px solid rgba(255, 107, 53, 0.48);
+  background: linear-gradient(145deg, rgba(255, 107, 53, 0.2), rgba(20, 12, 8, 0.72));
+  border: 1px solid rgba(255, 107, 53, 0.45);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 18px rgba(255, 107, 53, 0.2);
+  box-shadow: 0 0 18px rgba(255, 107, 53, 0.18);
+  flex-shrink: 0;
 }
 
 .bmx-logo-img {
-  width: 24px;
-  height: 24px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
@@ -14408,19 +14437,22 @@ html[dir="rtl"] .bmx-header.is-scrolled .bmx-header-bar {
 }
 
 .bx-brand-mark {
-  width: 34px;
+  width: 40px;
   height: 34px;
+  padding: 3px 5px;
   border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, rgba(0, 210, 255, 0.2), rgba(59, 130, 246, 0.16));
-  border: 1px solid rgba(0, 210, 255, 0.42);
-  box-shadow: 0 0 18px rgba(0, 210, 255, 0.16);
+  background: rgba(4, 11, 26, 0.72);
+  border: 1px solid rgba(0, 210, 255, 0.36);
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.14);
   flex-shrink: 0;
 }
 
 .bx-brand-mark img {
+  width: 100%;
+  height: 100%;
   display: block;
   object-fit: contain;
 }
@@ -15650,6 +15682,12 @@ html[dir="rtl"] .bmx-header.is-scrolled .bmx-header-bar {
   display: block;
 }
 
+.bx-media-thumb img.is-logo {
+  object-fit: contain;
+  padding: 1.15rem;
+  background: rgba(4, 11, 26, 0.65);
+}
+
 .bx-float-badge {
   position: absolute;
   top: 0.6rem;
@@ -15819,7 +15857,8 @@ html[dir="rtl"] .bmx-header.is-scrolled .bmx-header-bar {
   gap: 1rem;
 }
 
-.bx-login-brand { display: inline-flex; align-items: center; gap: 0.65rem; }
+.bx-login-brand { display: inline-flex; align-items: flex-end; gap: 0.5rem; }
+.bx-login-lockup { width: 132px; height: auto; aspect-ratio: 768 / 656; object-fit: contain; display: block; }
 .bx-login-card h1 { margin: 0.2rem 0 0; font-size: 1.4rem; font-weight: 900; color: #f8fafc; }
 .bx-login-sub { margin: -0.45rem 0 0.25rem; font-size: 0.8rem; color: #94a3b8; line-height: 1.6; }
 .bx-login-submit { width: 100%; min-height: 44px; margin-top: 0.25rem; }

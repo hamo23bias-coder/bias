@@ -151,19 +151,15 @@ export function Footer() {
               onClick={(e) => handleLinkClick(e, '/')}
               aria-label={isAr ? 'WBias الرئيسية' : 'WBias Home'}
             >
-              <span className="bhd-logo-mark">
-                <img
-                  src={`${import.meta.env.BASE_URL}logo-b.webp`}
-                  alt=""
-                  width={34}
-                  height={34}
-                  loading="lazy"
-                  className="bhd-logo-img"
-                />
-              </span>
-              <span className="bft-wordmark" dir="ltr">
-                <strong>WBias</strong>
-              </span>
+              <img
+                src={`${import.meta.env.BASE_URL}brand/wbias-lockup.webp`}
+                alt={isAr ? 'شعار WBIAS الرسمي' : 'WBIAS Official Logo'}
+                width={148}
+                height={126}
+                loading="lazy"
+                decoding="async"
+                className="bft-lockup-img"
+              />
             </a>
 
             <p className="bft-desc">{t('footer_desc')}</p>

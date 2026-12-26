@@ -78,3 +78,10 @@ export const adminAiRateLimiter = createRateLimiter({
   limit: 10,
   message: "Too many AI insights analyses requested. Please wait a few minutes.",
 });
+
+// General ceiling for authenticated admin API endpoints (defense-in-depth)
+export const adminRateLimiter = createRateLimiter({
+  windowMs: 60 * 1000, // 1 minute
+  limit: 120,
+  message: "Too many admin requests. Please slow down.",
+});

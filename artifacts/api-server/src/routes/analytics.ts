@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { Router, type IRouter } from "express";
 import { db, pageViewsTable, projectRequestsTable } from "@workspace/db";
 import { gte, sql, desc, count, countDistinct } from "drizzle-orm";
@@ -23,10 +24,11 @@ router.post(
       body: { path, referrer, sessionId },
     } = getValidated<TrackPageViewValidatedInput>(res);
 
-    const ip =
-      (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ??
-      req.socket.remoteAddress ??
-      null;
+    const rawIp = req.ip || req.socket.remoteAddress || null;
+    const utcDaySalt = new Date().toISOString().slice(0, 10);
+    const hashedIp = rawIp
+      ? `ip_${createHash("sha256").update(`${utcDaySalt}:${rawIp}`).digest("hex").slice(0, 16)}`
+      : null;
     const rawUserAgent = Array.isArray(req.headers["user-agent"])
       ? req.headers["user-agent"][0]
       : req.headers["user-agent"];
@@ -39,7 +41,7 @@ router.post(
       path,
       referrer: referrer ?? null,
       sessionId: sessionId ?? null,
-      ip,
+      ip: hashedIp,
       userAgent,
     });
 

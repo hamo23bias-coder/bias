@@ -20,7 +20,6 @@ import {
   checkQuotaCooldown,
   consumeDailyQuota,
   enforceConversationTokenBudget,
-  getDailyQuotaStatus,
   isDuplicateRecentRequest,
 } from "../lib/aiQuotaGuard";
 import {
@@ -28,6 +27,29 @@ import {
   retrieveKnowledgeContext,
   type PortfolioSnapshot,
 } from "../lib/biasKnowledge";
+import { verifyImageMagicBytes } from "../lib/imageValidation";
+
+const CANONICAL_ALLOWED_ROUTES = new Map<string, string>(
+  Object.keys(BIAS_VERIFIED_ROUTES).map((route) => [route, route]),
+);
+
+/**
+ * Strict allowlist sanitizer ensuring untrusted client-supplied paths can never
+ * inject instructions into systemInstruction. Returns the server-owned canonical
+ * route literal from BIAS_VERIFIED_ROUTES (never echoes client input).
+ */
+export function sanitizeCurrentPath(rawPath: string | undefined): string {
+  if (!rawPath) return "/";
+  const queryIdx = rawPath.indexOf("?");
+  const hashIdx = rawPath.indexOf("#");
+  const cutIdx =
+    queryIdx === -1 ? hashIdx : hashIdx === -1 ? queryIdx : Math.min(queryIdx, hashIdx);
+  let cleaned = (cutIdx === -1 ? rawPath : rawPath.slice(0, cutIdx)).trim() || "/";
+  while (cleaned.length > 1 && cleaned.endsWith("/")) {
+    cleaned = cleaned.slice(0, -1);
+  }
+  return CANONICAL_ALLOWED_ROUTES.get(cleaned) ?? "/";
+}
 
 const router: IRouter = Router();
 
@@ -192,10 +214,11 @@ function buildSystemInstruction(options: {
   portfolioText: string;
 }): string {
   const verifiedRouteList = Object.keys(BIAS_VERIFIED_ROUTES).join(", ");
+  const safeCurrentPath = sanitizeCurrentPath(options.currentPath);
 
   return [
     "You are the official AI Advisor & Business Assistant for WBIAS and its digital marketing division WBIAS Digital.",
-    `UI default language hint: ${options.lang === "ar" ? "Arabic" : "English"}. Current page path: ${options.currentPath}.`,
+    `UI default language hint: ${options.lang === "ar" ? "Arabic" : "English"}. Current verified page route: ${safeCurrentPath}.`,
     "Always reply in the same language and dialect style as the user's latest message (natural clear Arabic — understanding Gulf, Sudanese, Egyptian, Levantine, and MSA — or clear English). Switch smoothly if the user switches languages.",
     "",
     "STRICT TRUTH & SAFETY RULES:",
@@ -277,13 +300,11 @@ function writeSseEvent(res: Response, event: string, data: unknown): void {
   res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
 }
 
-// GET /api/assistant/status
+// GET /api/assistant/status (public — minimized operational metadata)
 router.get("/assistant/status", (_req: Request, res: Response): void => {
-  const daily = getDailyQuotaStatus("public");
   const cooldown = checkQuotaCooldown();
   res.json({
     available: isGeminiConfigured(),
-    model: GEMINI_MODEL,
     features: {
       streaming: true,
       multimodalImages: true,
@@ -294,8 +315,6 @@ router.get("/assistant/status", (_req: Request, res: Response): void => {
       maxOutputTokens: MAX_ASSISTANT_OUTPUT_TOKENS,
       perMinutePerIp: 15,
       perDayPerIp: 40,
-      quotaScope: daily.scope,
-      instanceDailyRemaining: daily.remaining,
       cooldownActive: cooldown.active,
     },
   });
@@ -338,9 +357,18 @@ router.post(
       return;
     }
 
-    const { messages, lang, currentPath, image } = parsed.data;
+    const { messages, lang, currentPath: rawCurrentPath, image } = parsed.data;
+    const currentPath = sanitizeCurrentPath(rawCurrentPath);
     const latestUserMsg = messages[messages.length - 1];
     const clientIp = req.ip || "unknown";
+
+    if (image && !verifyImageMagicBytes(image.mimeType, image.dataBase64)) {
+      res.status(400).json({
+        code: "INVALID_IMAGE_SIGNATURE",
+        error: "Uploaded image content does not match its declared MIME type.",
+      });
+      return;
+    }
 
     // Prevent accidental double-submits / UI loops from burning tokens twice
     if (

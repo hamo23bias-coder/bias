@@ -4,6 +4,41 @@ export { z, type ZodTypeAny, type ZodIssue };
 
 const INT32_MAX = 2_147_483_647;
 const SLUG_REGEX = /^[a-zA-Z0-9]+(?:[-_][a-zA-Z0-9]+)*$/;
+const NO_CRLF_REGEX = /^[^\r\n\u0000]*$/;
+const STRICT_EMAIL_REGEX = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
+
+function getUtf8ByteLength(value: string): number {
+  let bytes = 0;
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code <= 0x7f) bytes += 1;
+    else if (code <= 0x7ff) bytes += 2;
+    else if (code >= 0xd800 && code <= 0xdbff) {
+      bytes += 4;
+      i += 1;
+    } else bytes += 3;
+  }
+  return bytes;
+}
+
+export const singleLineText = (field: string, maxLen: number) =>
+  z
+    .string()
+    .trim()
+    .min(1, `${field} is required`)
+    .max(maxLen, `${field} must be at most ${maxLen} characters`)
+    .regex(NO_CRLF_REGEX, `${field} must not contain line breaks or control characters`);
+
+export const strictEmailSchema = z
+  .string()
+  .trim()
+  .min(3, "email is required")
+  .max(180, "email must be at most 180 characters")
+  .regex(NO_CRLF_REGEX, "email must not contain line breaks or control characters")
+  .refine(
+    (v) => !/[\s<>",;()\\]/.test(v) && !v.includes("..") && STRICT_EMAIL_REGEX.test(v),
+    "email must be a valid email address",
+  );
 
 export const AI_DEFAULT_MODEL = "gpt-4o-mini" as const;
 export const ALLOWED_AI_MODELS = [AI_DEFAULT_MODEL] as const;
@@ -236,6 +271,102 @@ export const ApiKeyIdParams = z
     id: positiveInt32IdSchema,
   })
   .strict();
+
+// ── Project Requests (Public Lead Form) ──────────────────────────────────────
+
+export const ProjectRequestSubmitBody = z
+  .object({
+    name: singleLineText("name", 120),
+    email: strictEmailSchema,
+    projectType: singleLineText("projectType", 120),
+    industry: singleLineText("industry", 120),
+    budget: z
+      .string()
+      .trim()
+      .max(80, "budget must be at most 80 characters")
+      .regex(NO_CRLF_REGEX, "budget must not contain line breaks")
+      .nullable()
+      .optional(),
+    goal: z
+      .string()
+      .trim()
+      .min(1, "goal is required")
+      .max(3000, "goal must be at most 3000 characters")
+      .refine((v) => !v.includes("\u0000"), "goal contains invalid characters"),
+    phone: z
+      .string()
+      .trim()
+      .max(40, "phone must be at most 40 characters")
+      .regex(NO_CRLF_REGEX, "phone must not contain line breaks")
+      .nullable()
+      .optional(),
+  })
+  .strict();
+
+// ── Authentication ───────────────────────────────────────────────────────────
+
+export const AdminLoginValidatedBody = z
+  .object({
+    email: strictEmailSchema,
+    password: z
+      .string()
+      .min(1, "password is required")
+      .refine(
+        (v) => getUtf8ByteLength(v) <= 72,
+        "password must be at most 72 bytes",
+      ),
+  })
+  .strict();
+
+// ── Admin Portfolio ──────────────────────────────────────────────────────────
+
+export const PortfolioIdParams = z
+  .object({
+    id: positiveInt32IdSchema,
+  })
+  .strict();
+
+export const PortfolioItemValidatedBody = z
+  .object({
+    title: singleLineText("title", 200),
+    description: z
+      .string()
+      .trim()
+      .min(1, "description is required")
+      .max(5000, "description must be at most 5000 characters")
+      .refine((v) => !v.includes("\u0000"), "description contains invalid characters"),
+    category: singleLineText("category", 80),
+    tags: z
+      .array(singleLineText("tag", 60))
+      .max(20, "tags must have at most 20 items")
+      .optional()
+      .default([]),
+    imageUrl: z
+      .union([z.literal(""), httpUrlSchema])
+      .optional()
+      .default(""),
+    featured: z.boolean().optional().default(false),
+    clientName: z
+      .string()
+      .trim()
+      .max(120, "clientName must be at most 120 characters")
+      .regex(NO_CRLF_REGEX, "clientName must not contain line breaks")
+      .nullable()
+      .optional(),
+    year: z
+      .number()
+      .int("year must be an integer")
+      .min(2000, "year must be >= 2000")
+      .max(2100, "year must be <= 2100")
+      .nullable()
+      .optional(),
+  })
+  .strict();
+
+export type ProjectRequestSubmitValidatedInput = z.infer<typeof ProjectRequestSubmitBody>;
+export type AdminLoginValidatedInput = z.infer<typeof AdminLoginValidatedBody>;
+export type PortfolioIdParamsValidatedInput = z.infer<typeof PortfolioIdParams>;
+export type PortfolioItemValidatedInput = z.infer<typeof PortfolioItemValidatedBody>;
 
 export type CreateBlogPostValidatedInput = z.infer<typeof CreateBlogPostBody>;
 export type UpdateBlogPostValidatedInput = z.infer<typeof UpdateBlogPostBody>;

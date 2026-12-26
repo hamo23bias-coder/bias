@@ -35,26 +35,34 @@ const adminInsightsBodySchema = z
   .strict()
   .optional();
 
+/**
+ * Redacts common PII patterns (emails and phone numbers) before passing free-text
+ * goal excerpts to an upstream LLM provider.
+ */
+function redactPiiText(text: string): string {
+  return text
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[REDACTED_EMAIL]")
+    .replace(/\+?\d[\d\s\-()]{6,}\d/g, "[REDACTED_PHONE]");
+}
+
 // GET /api/admin/ai/health
-// Zero-generation-token diagnostic by default; pass ?probe=generate for a minimal ThinkingLevel.LOW generation check.
+// Strictly read-only, zero-generation-token diagnostic check.
 router.get(
   "/admin/ai/health",
   requireAuth,
   requireAdmin,
-  async (req: AuthRequest, res: Response): Promise<void> => {
+  async (_req: AuthRequest, res: Response): Promise<void> => {
     const publicDaily = getDailyQuotaStatus("public");
     const adminDaily = getDailyQuotaStatus("admin");
     const cooldown = checkQuotaCooldown();
     const costCeiling = calculateTheoreticalMaxDailyCost();
     const dataPolicyNotice = GEMINI_4_HYDROGEN_PRICING.freeTier;
     const keyDiag = getGeminiKeyDiagnostic();
-    const runGenerateProbe = req.query.probe === "generate";
 
     if (!keyDiag.configured) {
       res.json({
         configured: false,
         keyStatus: keyDiag.status,
-        keyLength: keyDiag.keyLength,
         model: GEMINI_MODEL,
         modelVerified: false,
         errorCode: "GEMINI_API_KEY_MISSING",
@@ -73,46 +81,9 @@ router.get(
         10_000,
       );
 
-      let generationProbe:
-        | {
-            verified: boolean;
-            thinkingLevel: string;
-            usageMetadata?: unknown;
-            errorCode?: string;
-            upstreamReason?: string;
-          }
-        | undefined;
-
-      if (runGenerateProbe) {
-        try {
-          const gen = await withTimeout(
-            ai.models.generateContent({
-              model: GEMINI_MODEL,
-              contents: "Reply with exactly: OK",
-              config: { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },
-            }),
-            15_000,
-          );
-          generationProbe = {
-            verified: Boolean(gen.text && gen.text.trim().length > 0),
-            thinkingLevel: ThinkingLevel.LOW,
-            usageMetadata: gen.usageMetadata ?? undefined,
-          };
-        } catch (probeErr) {
-          const classifiedProbe = classifyGeminiError(probeErr);
-          generationProbe = {
-            verified: false,
-            thinkingLevel: ThinkingLevel.LOW,
-            errorCode: classifiedProbe.code,
-            upstreamReason: classifiedProbe.upstreamReason,
-          };
-        }
-      }
-
       res.json({
         configured: true,
         keyStatus: keyDiag.status,
-        keyLength: keyDiag.keyLength,
         model: GEMINI_MODEL,
         modelVerified: true,
         displayName: modelMeta.displayName ?? GEMINI_MODEL,
@@ -120,7 +91,6 @@ router.get(
         outputTokenLimit: modelMeta.outputTokenLimit ?? null,
         supportedActions: modelMeta.supportedActions ?? [],
         thinkingLevel: ThinkingLevel.LOW,
-        ...(generationProbe ? { generationProbe } : {}),
         dailyQuota: { public: publicDaily, admin: adminDaily },
         theoreticalPaidCostCeiling: costCeiling,
         dataPolicyNotice,
@@ -131,7 +101,6 @@ router.get(
       res.json({
         configured: true,
         keyStatus: keyDiag.status,
-        keyLength: keyDiag.keyLength,
         model: GEMINI_MODEL,
         modelVerified: false,
         errorCode: classified.code,
@@ -141,6 +110,50 @@ router.get(
         theoreticalPaidCostCeiling: costCeiling,
         dataPolicyNotice,
         cooldown,
+      });
+    }
+  },
+);
+
+// POST /api/admin/ai/health/probe
+// Active minimal generation probe moved off GET to enforce idempotency and rate limits.
+router.post(
+  "/admin/ai/health/probe",
+  requireAuth,
+  requireAdmin,
+  adminAiRateLimiter,
+  async (_req: AuthRequest, res: Response): Promise<void> => {
+    const keyDiag = getGeminiKeyDiagnostic();
+    if (!keyDiag.configured) {
+      res.status(503).json({
+        verified: false,
+        errorCode: "GEMINI_API_KEY_MISSING",
+      });
+      return;
+    }
+
+    try {
+      const ai = createGeminiClient();
+      const gen = await withTimeout(
+        ai.models.generateContent({
+          model: GEMINI_MODEL,
+          contents: "Reply with exactly: OK",
+          config: { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },
+        }),
+        15_000,
+      );
+      res.json({
+        verified: Boolean(gen.text && gen.text.trim().length > 0),
+        thinkingLevel: ThinkingLevel.LOW,
+        usageMetadata: gen.usageMetadata ?? undefined,
+      });
+    } catch (probeErr) {
+      const classifiedProbe = classifyGeminiError(probeErr);
+      res.status(classifiedProbe.statusCode).json({
+        verified: false,
+        thinkingLevel: ThinkingLevel.LOW,
+        errorCode: classifiedProbe.code,
+        upstreamReason: classifiedProbe.upstreamReason,
       });
     }
   },
@@ -210,11 +223,10 @@ router.post(
         .orderBy(desc(sql`cnt`))
         .limit(15);
 
-      // Select only bounded, privacy-minimized lead fields (omit raw email & phone from LLM prompt)
+      // Select only bounded, privacy-minimized lead fields (omit raw name, email & phone from LLM prompt)
       const recentLeads = await db
         .select({
           id: projectRequestsTable.id,
-          name: projectRequestsTable.name,
           projectType: projectRequestsTable.projectType,
           industry: projectRequestsTable.industry,
           budget: projectRequestsTable.budget,
@@ -261,12 +273,12 @@ router.post(
 
       const sanitizedLeads = recentLeads.map((l) => ({
         id: l.id,
-        clientLabel: l.name.slice(0, 60),
+        clientLabel: `Lead #${l.id}`,
         projectType: l.projectType.slice(0, 100),
         industry: l.industry.slice(0, 80),
         budget: l.budget ?? "غير محدد",
         status: l.status,
-        goalExcerpt: l.goal.slice(0, 220),
+        goalExcerpt: redactPiiText(l.goal.slice(0, 220)),
         createdAt: l.createdAt.toISOString().slice(0, 10),
       }));
 

@@ -20,6 +20,31 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+/**
+ * Removes CR, LF, NUL and control characters to prevent SMTP/header injection.
+ */
+export function sanitizeHeaderValue(value: string, maxLength = 200): string {
+  return value
+    .replace(/[\r\n\0\u0001-\u001f\u007f]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+/**
+ * Strict single-address validator blocking RFC 5322 comments, display names,
+ * quoted local parts, angle brackets, and delimiter characters exploited in
+ * nodemailer addressparser CVEs.
+ */
+const STRICT_EMAIL_REGEX = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
+
+export function isValidSingleEmail(value: string): boolean {
+  if (!value || value.length > 180) return false;
+  if (/[\r\n\0<>",;()\\\s]/.test(value)) return false;
+  if (value.includes("..")) return false;
+  return STRICT_EMAIL_REGEX.test(value);
+}
+
 function getSafeLeadUrl(leadId: number): string {
   const rawBase = process.env.ADMIN_DASHBOARD_URL?.trim();
   if (rawBase) {
@@ -67,24 +92,31 @@ function wrapHtmlDocument(title: string, innerHtml: string): string {
 }
 
 export async function sendProjectRequestConfirmation(to: string, name: string, projectType: string) {
+  const cleanTo = sanitizeHeaderValue(to, 180);
+  if (!isValidSingleEmail(cleanTo)) {
+    logger.warn("Invalid recipient address — skipping confirmation email");
+    return;
+  }
   const transport = createTransport();
   if (!transport) {
     logger.warn("SMTP not configured — skipping confirmation email");
     return;
   }
-  const safeName = escapeHtml(name);
-  const safeProjectType = escapeHtml(projectType);
+  const cleanName = sanitizeHeaderValue(name, 120);
+  const cleanProjectType = sanitizeHeaderValue(projectType, 120);
+  const safeName = escapeHtml(cleanName);
+  const safeProjectType = escapeHtml(cleanProjectType);
   const safeSupport = escapeHtml(SUPPORT_EMAIL);
   const subject = "تم استلام طلبك | WBIAS";
   try {
     await transport.sendMail({
       from: EMAIL_FROM,
-      to,
+      to: cleanTo,
       replyTo: CONTACT_EMAIL,
       subject,
       text: [
-        `شكراً ${name}!`,
-        `تم استلام طلبك بخصوص "${projectType}" بنجاح.`,
+        `شكراً ${cleanName}!`,
+        `تم استلام طلبك بخصوص "${cleanProjectType}" بنجاح.`,
         "سيتواصل معك فريقنا خلال 24 إلى 48 ساعة عمل.",
         `للمساعدة الفنية السريعة: ${SUPPORT_EMAIL}`,
         "فريق WBIAS - https://wbias.com",
@@ -113,17 +145,21 @@ export async function sendProjectRequestConfirmation(to: string, name: string, p
 export async function notifyAdminNewLead(leadId: number, name: string, email: string, projectType: string) {
   const transport = createTransport();
   if (!transport) return;
-  const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email);
-  const safeProjectType = escapeHtml(projectType);
+  const cleanName = sanitizeHeaderValue(name, 120);
+  const cleanEmail = sanitizeHeaderValue(email, 180);
+  const cleanProjectType = sanitizeHeaderValue(projectType, 120);
+  const safeReplyTo = isValidSingleEmail(cleanEmail) ? cleanEmail : undefined;
+  const safeName = escapeHtml(cleanName);
+  const safeEmail = escapeHtml(cleanEmail);
+  const safeProjectType = escapeHtml(cleanProjectType);
   const leadUrl = getSafeLeadUrl(leadId);
   const safeUrl = escapeHtml(leadUrl);
-  const subject = `طلب مشروع جديد #${leadId} - ${name}`;
+  const subject = sanitizeHeaderValue(`طلب مشروع جديد #${leadId} - ${cleanName}`, 180);
   try {
     await transport.sendMail({
       from: EMAIL_FROM,
       to: CONTACT_EMAIL,
-      replyTo: email,
+      ...(safeReplyTo ? { replyTo: safeReplyTo } : {}),
       subject,
       headers: {
         "X-Auto-Response-Suppress": "All",
@@ -131,9 +167,9 @@ export async function notifyAdminNewLead(leadId: number, name: string, email: st
       },
       text: [
         `طلب مشروع جديد #${leadId}`,
-        `الاسم: ${name}`,
-        `البريد الإلكتروني: ${email}`,
-        `نوع المشروع: ${projectType}`,
+        `الاسم: ${cleanName}`,
+        `البريد الإلكتروني: ${cleanEmail}`,
+        `نوع المشروع: ${cleanProjectType}`,
         `عرض الطلب في لوحة التحكم: ${leadUrl}`,
       ].join("\n"),
       html: wrapHtmlDocument(
@@ -172,22 +208,28 @@ export async function notifyAdminNewLead(leadId: number, name: string, email: st
 }
 
 export async function sendFollowUpEmail(to: string, name: string, leadId: number): Promise<boolean> {
+  const cleanTo = sanitizeHeaderValue(to, 180);
+  if (!isValidSingleEmail(cleanTo)) {
+    logger.warn({ leadId }, "Invalid recipient address — skipping follow-up email");
+    return false;
+  }
   const transport = createTransport();
   if (!transport) {
     logger.warn({ leadId }, "SMTP not configured — skipping follow-up email");
     return false;
   }
-  const safeName = escapeHtml(name);
+  const cleanName = sanitizeHeaderValue(name, 120);
+  const safeName = escapeHtml(cleanName);
   const safeSupport = escapeHtml(SUPPORT_EMAIL);
   const subject = "متابعة طلبك | WBIAS";
   try {
     await transport.sendMail({
       from: EMAIL_FROM,
-      to,
+      to: cleanTo,
       replyTo: CONTACT_EMAIL,
       subject,
       text: [
-        `مرحباً ${name}`,
+        `مرحباً ${cleanName}`,
         `لاحظنا أنك تقدمت بطلب مشروع (#${leadId}) قبل يومين ولم نتمكن من التواصل معك بعد.`,
         `نعتذر عن التأخير، يمكنك التواصل معنا مباشرة على ${SUPPORT_EMAIL} أو عبر الموقع https://wbias.com.`,
         "فريق WBIAS",

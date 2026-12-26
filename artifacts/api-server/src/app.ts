@@ -4,6 +4,9 @@ import cookieParser from "cookie-parser";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { getAllowedOrigins } from "./lib/origins";
+import { csrfOriginCheck } from "./middlewares/csrf";
+import { adminRateLimiter } from "./middlewares/rateLimit";
 import { securityHeaders } from "./middlewares/securityHeaders";
 
 const app: Express = express();
@@ -50,52 +53,6 @@ app.use(
     },
   }),
 );
-const PRODUCTION_ORIGINS = [
-  "https://wbias.com",
-  "https://www.wbias.com",
-  "https://bias-api-server.vercel.app",
-];
-const DEV_LOCALHOST_ORIGINS = [
-  "http://localhost:3000",
-  "http://localhost:4173",
-  "http://localhost:5173",
-  "http://127.0.0.1:3000",
-  "http://127.0.0.1:4173",
-  "http://127.0.0.1:5173",
-];
-
-function getAllowedOrigins(): Set<string> {
-  const allowed = new Set<string>(PRODUCTION_ORIGINS);
-
-  if (process.env.NODE_ENV !== "production") {
-    for (const origin of DEV_LOCALHOST_ORIGINS) {
-      allowed.add(origin);
-    }
-  }
-
-  for (const vercelHost of [
-    process.env.VERCEL_URL,
-    process.env.VERCEL_BRANCH_URL,
-    process.env.VERCEL_PROJECT_PRODUCTION_URL,
-  ]) {
-    const host = vercelHost?.trim().replace(/^https?:\/\//, "").replace(/\/+$/, "");
-    if (host) {
-      allowed.add(`https://${host}`);
-    }
-  }
-
-  const extraOrigins = (process.env.CORS_ORIGINS ?? "")
-    .split(",")
-    .map((origin) => origin.trim().replace(/\/+$/, ""))
-    .filter(Boolean);
-
-  for (const origin of extraOrigins) {
-    allowed.add(origin);
-  }
-
-  return allowed;
-}
-
 app.use(
   cors({
     origin(origin, callback) {
@@ -112,6 +69,12 @@ app.use(
 app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+
+// Defense-in-depth CSRF Origin/Fetch-Metadata verification on mutating requests
+app.use("/api", csrfOriginCheck);
+
+// General rate limit across all authenticated admin routes
+app.use("/api/admin", adminRateLimiter);
 
 app.use("/api", router);
 

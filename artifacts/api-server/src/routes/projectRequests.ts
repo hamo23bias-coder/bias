@@ -1,6 +1,10 @@
 import { Router, type IRouter } from "express";
 import { db, projectRequestsTable } from "@workspace/db";
-import { z, SubmitProjectRequestBody, SubmitProjectRequestResponse } from "@workspace/api-zod";
+import {
+  ProjectRequestSubmitBody,
+  SubmitProjectRequestResponse,
+  type ProjectRequestSubmitValidatedInput,
+} from "@workspace/api-zod";
 import { sendProjectRequestConfirmation, notifyAdminNewLead } from "../lib/email";
 import { projectRequestRateLimiter } from "../middlewares/rateLimit";
 import { validateRequest, getValidated } from "../middlewares/validate";
@@ -9,7 +13,7 @@ const router: IRouter = Router();
 
 const EMAIL_AWAIT_TIMEOUT_MS = 6_000;
 
-type SubmitProjectRequestInput = z.infer<typeof SubmitProjectRequestBody>;
+type SubmitProjectRequestInput = ProjectRequestSubmitValidatedInput;
 
 async function dispatchProjectEmails(
   leadId: number,
@@ -36,7 +40,7 @@ async function dispatchProjectEmails(
 router.post(
   "/project-requests",
   projectRequestRateLimiter,
-  validateRequest({ body: SubmitProjectRequestBody }),
+  validateRequest({ body: ProjectRequestSubmitBody }),
   async (req, res): Promise<void> => {
     const { body } = getValidated<SubmitProjectRequestInput>(res);
 
